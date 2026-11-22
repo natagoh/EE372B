@@ -15197,6 +15197,7 @@
 		(uuid "2001d783-ef6c-4d46-85ce-ddcbe2ca9afd")
 		(property "Reference" "R63"
 			(at 106.68 275.5899 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

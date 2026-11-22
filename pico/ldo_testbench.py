@@ -5,7 +5,7 @@ import sys, time
 # Pin map from ee372b-ldo-testbench.kicad_pcb
 PIN_CS, PIN_SCK, PIN_MOSI, PIN_MISO, PIN_DRDY = 1, 2, 3, 4, 6
 GATE_PINS = (16, 17, 18, 19, 20)            # VG0..VG4 -> Q1..Q5
-BRANCH_R  = (250.0, 125.0, 62.5, 31.6, 15.4) # R11, R13, R16||R18, R19, R20
+BRANCH_R  = (1000.0, 250.0, 125.0, 62.5, 31.6) # R11, R13, R16||R18, R19, R20
 
 VREF = 2.048  # ADS1220 internal reference
 
@@ -30,6 +30,7 @@ class ADS1220:
         self.regs = bytes([0x21, 0x00, 0x10, 0x00])
         self._xfer(bytes([0x43]) + self.regs)            # WREG addr 0, 4 regs
         readback = self._xfer(b'\x23', 4)                # RREG addr 0, 4 regs
+        print("readbackl", readback)
         if readback != self.regs:
             raise OSError("ADS1220 readback mismatch: %s" % readback.hex())
 
@@ -66,11 +67,28 @@ def set_load(code):
     for i, g in enumerate(gates):
         g.value((code >> i) & 1)
     
-    print(load_ohms(code))
-
 def load_ohms(code):
     g = sum(1 / BRANCH_R[i] for i in range(5) if (code >> i) & 1)
     return 1 / g if g else float("inf")
+
+def best_code_for_current(target_ma, v_nom=1.2):
+    """Load code whose current at v_nom V is closest to target_ma."""
+    best, best_err = 0, abs(target_ma)
+    for code in range(32):
+        r = load_ohms(code)
+        i = v_nom / r * 1e3 if code else 0.0
+        if abs(i - target_ma) < best_err:
+            best, best_err = code, abs(i - target_ma)
+    return best
+
+def read_row(adc, code, n_avg=4):
+    """One reading row for the given load code, same format as sweep()."""
+    v_out = adc.read_avg(0, n_avg)
+    v_bgr = adc.read_avg(1, n_avg)
+    v_ota = adc.read_avg(2, n_avg)
+    r = load_ohms(code)
+    i_ma = v_out / r * 1e3 if code else 0.0
+    print("%d,%.3f,%.6f,%.6f,%.6f,%.3f" % (code, r, v_out, v_bgr, v_ota, i_ma))
 
 def sweep(adc, settle_ms=20, n_avg=4):
     print("code,r_load_ohm,v_out,v_bgr,v_ota,i_load_mA")
@@ -89,15 +107,62 @@ def sweep(adc, settle_ms=20, n_avg=4):
     print("done")
 
 
-set_load(1)
-time.sleep_ms(settle_ms)
-set_load(0) 
+# settle_ms = 20
+# code=1
+# set_load(code)
+# r = load_ohms(code)
+# print(f"{r} ohms")
 
-# adc = ADS1220()
-# print("ready: send 's' to sweep, 'r' for a single read")
-# while True:
-#     cmd = sys.stdin.readline().strip()
-#     if cmd == "s":
-#         sweep(adc)
-#     elif cmd == "r":
-#         print([adc.read_volts(ch) for ch in (0, 1, 2)])
+adc = ADS1220()
+print("ready: 's' sweep, 'r' read, 'l<code>' set code, 'i<mA>' set current, 't' code 9 test")
+while True:
+    cmd = sys.stdin.readline().strip()
+    if cmd == "s":
+        sweep(adc)
+    elif cmd == "r":
+        v_out = adc.read_volts(0)
+        v_bgr = adc.read_volts(1)
+        v_ota = adc.read_volts(2)
+        print("v_out: %.3f, v_bgr: %.6f, v_ota: %.6f" % (v_out, v_bgr, v_ota))
+    elif cmd == 't':
+        code=9
+        set_load(code)
+        n_avg=4
+        v_out = adc.read_avg(0, n_avg)
+        v_bgr = adc.read_avg(1, n_avg)
+        v_ota = adc.read_avg(2, n_avg)
+        r = load_ohms(code)
+        i_ma = v_out / r * 1e3 if code else 0.0
+        print("%d,%.3f,%.6f,%.6f,%.6f,%.3f" % (code, r, v_out, v_bgr, v_ota, i_ma))
+    elif cmd.startswith("l"):
+        try:
+            code = int(cmd[1:])
+        except ValueError:
+            print("bad load command, use l<code> e.g. l9")
+            continue
+        if not 0 <= code <= 31:
+            print("code out of range (0-31)")
+            continue
+        set_load(code)
+        r = load_ohms(code)
+        n_avg=4
+        v_out = adc.read_avg(0, n_avg)
+        print("load code %d, R=%.1f ohm, %.1f mA at 1.2 V" % (code, r, v_out * 1000.0 / r if code else 0.0))
+        read_row(adc, code)
+    elif cmd.startswith("i"):
+        try:
+            target = float(cmd[1:])
+        except ValueError:
+            print("bad current, use i<mA> e.g. i20")
+            continue
+        if target < 0:
+            print("current must be >= 0")
+            continue
+        code = best_code_for_current(target)
+        set_load(code)
+        r = load_ohms(code)
+        n_avg=4
+        v_out = adc.read_avg(0, n_avg)
+        actual = v_out * 1000.0 / r if code else 0.0
+        print("load code %d, R=%.1f ohm, %.1f mA at 1.2 V (target %.1f mA)" % (code, r, actual, target))
+        read_row(adc, code)
