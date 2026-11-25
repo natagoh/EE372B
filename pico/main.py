@@ -5,7 +5,12 @@ import sys, time
 # Pin map from ee372b-ldo-testbench.kicad_pcb
 PIN_CS, PIN_SCK, PIN_MOSI, PIN_MISO, PIN_DRDY = 1, 2, 3, 4, 6
 GATE_PINS = (16, 17, 18, 19, 20)            # VG0..VG4 -> Q1..Q5
-BRANCH_R  = (1000.0, 250.0, 125.0, 62.5, 31.6) # R11, R13, R16||R18, R19, R20
+# Branch resistances, inferred from the 2026-11-21 load sweep (codes 0-15):
+# the four branches are (1000, 250, 125, 125) ohm -- bits 0-2 match the
+# old values, but bit 3 (R19) is ~125 ohm, NOT 62.5. Bit 4 (31.6) is
+# UNCONFIRMED, carried over from the earlier file; the DMM check will
+# settle it. See load_bank_mapping_check_2026-11-21.md.
+BRANCH_R  = (1000.0, 250.0, 125.0, 125.0, 31.6) # R11, R13, R16||R18, R19, R20
 
 VREF = 2.048  # ADS1220 internal reference
 
@@ -90,6 +95,33 @@ def read_row(adc, code, n_avg=4):
     i_ma = v_out / r * 1e3 if code else 0.0
     print("%d,%.3f,%.6f,%.6f,%.6f,%.3f" % (code, r, v_out, v_bgr, v_ota, i_ma))
 
+def step_load(code_lo=1, code_hi=13, cycles=10, dwell_ms=500):
+    """Toggle the load between code_lo and code_hi for `cycles` round
+    trips (code_lo -> code_hi -> code_lo), printing a short line at each
+    step. Ends at code_lo. Default is code 1 (~1.2 mA) <-> code 13
+    (~20.4 mA). No ADC reads inside the loop -- the Pico logger is too
+    slow to capture the transient, so watch VOUT on the scope; the
+    dwell only sets how long each level is held. Use 'r' before/after
+    for the DC endpoints."""
+    def _ma(code):
+        r = load_ohms(code)
+        return 1200.0 / r if code else 0.0
+    print("step: code %d (~%.1f mA) <-> code %d (~%.1f mA), %d cycles, %d ms dwell"
+          % (code_lo, _ma(code_lo), code_hi, _ma(code_hi), cycles, dwell_ms))
+    set_load(code_lo)
+    time.sleep_ms(dwell_ms)
+    try:
+        for _ in range(cycles):
+            set_load(code_hi)
+            print("hi: code %d" % code_hi)
+            time.sleep_ms(dwell_ms)
+            set_load(code_lo)
+            print("lo: code %d" % code_lo)
+            time.sleep_ms(dwell_ms)
+    finally:
+        set_load(code_lo)   # always end at the low (regulating) load
+    print("done")
+
 def sweep(adc, settle_ms=20, n_avg=4):
     print("code,r_load_ohm,v_out,v_bgr,v_ota,i_load_mA")
     try:
@@ -114,7 +146,7 @@ def sweep(adc, settle_ms=20, n_avg=4):
 # print(f"{r} ohms")
 
 adc = ADS1220()
-print("ready: 's' sweep, 'r' read, 'l<code>' set code, 'i<mA>' set current, 't' code 9 test")
+print("ready: 's' sweep, 'r' read, 'l<code>' set code, 'i<mA>' set current, 'load_step' load step, 't' code 9 test")
 while True:
     cmd = sys.stdin.readline().strip()
     if cmd == "s":
@@ -145,9 +177,7 @@ while True:
             continue
         set_load(code)
         r = load_ohms(code)
-        n_avg=4
-        v_out = adc.read_avg(0, n_avg)
-        print("load code %d, R=%.1f ohm, %.1f mA at 1.2 V" % (code, r, v_out * 1000.0 / r if code else 0.0))
+        print("load code %d, R=%.1f ohm, %.1f mA at 1.2 V" % (code, r, 1200.0 / r if code else 0.0))
         read_row(adc, code)
     elif cmd.startswith("i"):
         try:
@@ -161,8 +191,26 @@ while True:
         code = best_code_for_current(target)
         set_load(code)
         r = load_ohms(code)
-        n_avg=4
-        v_out = adc.read_avg(0, n_avg)
-        actual = v_out * 1000.0 / r if code else 0.0
+        actual = 1200.0 / r if code else 0.0
         print("load code %d, R=%.1f ohm, %.1f mA at 1.2 V (target %.1f mA)" % (code, r, actual, target))
         read_row(adc, code)
+    elif cmd == "load_step" or cmd.startswith("load_step ") or cmd == "p" or cmd.startswith("p "):
+        # load_step [cycles] [dwell_ms] -- toggle code 1 (~1.2 mA) <-> code 13 (~20.4 mA)
+        # 'p' is a shorthand for the same command.
+        parts = cmd.split()
+        cycles, dwell_ms = 10, 500
+        try:
+            if len(parts) > 1:
+                cycles = int(parts[1])
+            if len(parts) > 2:
+                dwell_ms = int(parts[2])
+        except ValueError:
+            print("bad step command, use load_step [cycles] [dwell_ms] e.g. load_step 10 500")
+            continue
+        if cycles < 1:
+            print("cycles must be >= 1")
+            continue
+        if dwell_ms < 10:
+            print("dwell must be >= 10 ms")
+            continue
+        step_load(1, 13, cycles, dwell_ms)

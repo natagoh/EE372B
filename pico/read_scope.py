@@ -5,7 +5,7 @@ Read channels 1 AND 2 from an Agilent/Keysight oscilloscope over RS-232 (SCPI)
 from a SINGLE acquisition, so the two traces are time-aligned.
 
 Install:   pip install pyserial matplotlib
-Run:       python read_scope_both.py --port /dev/cu.usbserial-ABB83W3S --baud 9600
+Run:       python read_scope.py --port /dev/cu.usbserial-ABB83W3S --baud 9600
 """
 
 import argparse
@@ -67,7 +67,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--port", required=True)
     p.add_argument("--baud", type=int, default=9600)
-    p.add_argument("--points", type=int, default=1000)
+    p.add_argument("--points", type=int, default=2000)
     p.add_argument("--out", default="both_channels.csv")
     p.add_argument("--no-plot", action="store_true")
     p.add_argument("--rtscts", action="store_true", help="enable hardware handshake")
