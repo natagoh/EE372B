@@ -1,6 +1,6 @@
 # EE372B LDO testbench: sweep the binary-weighted load and read the ADS1220
 from machine import Pin, SPI
-import sys, time
+import sys, time, select
 
 # Pin map from ee372b-ldo-testbench.kicad_pcb
 PIN_CS, PIN_SCK, PIN_MOSI, PIN_MISO, PIN_DRDY = 1, 2, 3, 4, 6
@@ -145,10 +145,33 @@ def sweep(adc, settle_ms=20, n_avg=4):
 # r = load_ohms(code)
 # print(f"{r} ohms")
 
-adc = ADS1220()
+# Retry: right after a hard reset / power-up the ADS1220 can read back all
+# zeros (seen 2026-11-27 after `mpremote reset`); a short wait fixes it.
+for _attempt in range(20):
+    try:
+        adc = ADS1220()
+        break
+    except OSError as e:
+        print("ADS1220 init failed (%s), retrying" % e)
+        time.sleep_ms(250)
+else:
+    raise OSError("ADS1220 not responding after 20 tries - load left OFF")
 print("ready: 's' sweep, 'r' read, 'l<code>' set code, 'i<mA>' set current, 'load_step' load step, 't' code 9 test")
+# Standalone: apply BOOT_CMD once at power-up (1 mA load), then wait for
+# commands from the laptop (e.g. "i5\n" from psrr_sweep.py --loads).
+BOOT_CMD = "i1"
+_poll = select.poll()
+_poll.register(sys.stdin, select.POLLIN)
+pending = BOOT_CMD
 while True:
-    cmd = sys.stdin.readline().strip()
+    if pending is not None:
+        cmd, pending = pending, None
+    else:
+        if not _poll.poll(100):
+            continue
+        cmd = sys.stdin.readline().strip()
+        if not cmd:
+            continue
     if cmd == "s":
         sweep(adc)
     elif cmd == "r":
