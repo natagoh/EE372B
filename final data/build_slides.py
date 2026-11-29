@@ -268,8 +268,10 @@ def build():
         prs, "Load transient", "Load steps for each output capacitance", "load_step_cout",
         [("±31 mV", "DC step between load levels, every C_OUT"),
          ("15–30 ms", "recovery after each edge")],
-        ["Same captures as the overlay, one panel per C_OUT on a shared scale."],
-        "Light load 1.219 V, heavy load 1.188 V in all five runs.", landscape=False)
+        ["Same captures as the overlay, one panel per C_OUT on a shared scale.",
+         "Only 10 µF and 11 µF ring after the load is released."],
+        "Light load 1.219 V, heavy load 1.188 V in all five runs. Each capture shifted so its "
+        "first load-on edge is at t = 0.")
 
     # 12 line transient ---------------------------------------------------------------
     content_slide(

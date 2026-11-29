@@ -7,7 +7,7 @@ Plot the LDO load transient captures (scope, ch2 = VOUT).
 
 Writes
   plots/load_transient.png   load_trans_10uF.csv: one load release at 25 us/sample
-  plots/load_step_cout.png   load_step_<C>.csv: 500 ms overview per C_OUT, 500 us/sample
+  plots/load_step_cout.png   load_step_<C>.csv: one panel per C_OUT in a 3 x 2 grid, 500 us/sample
   plots/load_step_cout_overlay.png   the same captures superimposed on one graph
 (each also as .pdf) and prints the levels / peaks.
 
@@ -37,7 +37,8 @@ from matplotlib.ticker import MaxNLocator
 from matplotlib.lines import Line2D
 
 from plot_style import (GRID, HERE, PLOTS_DIR, SERIES, TEXT_2, apply_style, axis_labels,
-                        legend_box, new_figure, ramp_for, save_figure, title_block)
+                        helvetica_bold, legend_box, new_figure, ramp_for, save_figure,
+                        title_block)
 
 CLIP_GREY = "#9c9c9c"
 COUT_FILES = ["load_step_1nF.csv", "load_step_100nF.csv", "load_step_1uF.csv",
@@ -119,43 +120,70 @@ def cout_label(name):
     return rf"$C_{{\mathrm{{OUT}}}}$ = {val} {unit}"
 
 
-def plot_cout(paths, out_dir, show):
-    data = [(p, *read_vout(p)) for p in paths]
-    fig, axes = plt.subplots(len(data), 1, sharex=True, sharey=True,
-                             figsize=(7, 1.55 * len(data) + 1.6), dpi=150)
+def plot_cout(paths, out_dir, show, ncols=3):
+    """One panel per C_OUT in a grid (3 columns): shared axes, each capture shifted so its
+    first load-on edge is at t = 0 and cropped to the window all captures cover. The
+    spare cell (if any) is left blank."""
+    data = []
+    for p in paths:
+        t, v = read_vout(p)
+        e = first_load_on(t, v)
+        data.append((p, [tt - e for tt in t], v, e))
+    lo_x = max(x[0] for _, x, _, _ in data)
+    hi_x = min(x[-1] for _, x, _, _ in data)
+    nrows = -(-len(data) // ncols)
+    fig, axes = plt.subplots(nrows, ncols, sharex=True, sharey=True,
+                             figsize=(11, 3.0 * nrows + 1.0), dpi=150, squeeze=False)
     fig.patch.set_facecolor("white")
-    fig.subplots_adjust(left=0.13, right=0.97, top=0.9, bottom=0.08, hspace=0.12)
-    all_v = [vv for _, _, v in data for vv in v]
+    fig.subplots_adjust(left=0.075, right=0.985, top=0.85, bottom=0.11, wspace=0.08,
+                        hspace=0.22)
+    all_v = [vv for _, _, v, _ in data for vv in v]
     span = max(all_v) - min(all_v)
+    flat = [ax for row in axes for ax in row]
     print()
-    for ax, (p, t, v) in zip(axes, data):
+    for ax, (p, x, v, _) in zip(flat, data):
         ax.grid(True, which="major", color=GRID, lw=0.8)
         ax.set_axisbelow(True)
-        ax.plot(t, v, "-", color=SERIES, lw=1.0, zorder=3)
+        keep = [(xx, vv) for xx, vv in zip(x, v) if lo_x <= xx <= hi_x]
+        ax.plot([a for a, _ in keep], [b for _, b in keep], "-", color=SERIES, lw=1.0,
+                zorder=3)
         top, bot = clip_levels(v)
         for lvl in (top, bot):
             if lvl is not None:
                 ax.axhline(lvl, color=CLIP_GREY, lw=0.8, ls="--", zorder=2)
-        ax.text(0.01, 0.92, cout_label(os.path.basename(p)), transform=ax.transAxes,
-                ha="left", va="top", fontsize=8.5)
-        ax.set_ylim(min(all_v) - 0.06 * span, max(all_v) + 0.06 * span)
-        ax.yaxis.set_major_locator(MaxNLocator(nbins=3))
-        ax.yaxis.set_major_formatter(lambda y, _: f"{y:.1f}")
+        # panel label above the plot area, so it never covers data
+        ax.set_title(cout_label(os.path.basename(p)), loc="left", fontsize=10.5,
+                     color="black", pad=4)
         hi = st.median([vv for vv in v if vv > 1.21])
         lo_ = st.median([vv for vv in v if 1.17 < vv < 1.205])
         print(f"   {os.path.basename(p):22s} light {hi:.4f} V, heavy {lo_:.4f} V, "
               f"step {(hi - lo_) * 1e3:.1f} mV; clipped samples top "
               f"{v.count(top) if top else 0}, bottom {v.count(bot) if bot else 0}")
-    axis_labels(axes[-1], "Time (ms)", "")
-    axes[-1].xaxis.set_major_locator(MaxNLocator(nbins=10))
-    mid = axes[len(axes) // 2]
-    axis_labels(mid, "", r"$\mathbf{V_{OUT}}$ (V)")
-    title_block(axes[0], "LDO load steps vs output capacitance",
-                r"load toggling ~1.2 mA $\leftrightarrow$ ~20 mA every 100 ms, "
-                r"scope at 500 $\mathrm{\mu}$s/sample")
-    fig.text(0.01, 0.012, "dashed grey: scope range limits (peaks clipped). At 500 "
-             r"$\mathrm{\mu}$s/sample the recovery (10-20 ms) is resolved, the sharp edges "
-             "are not.", fontsize=7, color=TEXT_2)
+    for ax in flat[len(data):]:          # spare grid cell: leave blank
+        ax.axis("off")
+    ax0 = flat[0]
+    ax0.set_xlim(lo_x, hi_x)
+    ax0.set_ylim(min(all_v) - 0.06 * span, max(all_v) + 0.06 * span)
+    ax0.xaxis.set_major_locator(MaxNLocator(nbins=5))
+    ax0.yaxis.set_major_locator(MaxNLocator(nbins=4))
+    ax0.yaxis.set_major_formatter(lambda y, _: f"{y:.1f}")
+    # axis titles: V_OUT on the left column, time under the bottom of each column
+    for r in range(nrows):
+        axis_labels(axes[r][0], "", r"$\mathbf{V_{OUT}}$ (V)")
+    for c in range(ncols):
+        col = [axes[r][c] for r in range(nrows) if r * ncols + c < len(data)]
+        if col:
+            col[-1].tick_params(labelbottom=True)
+            axis_labels(col[-1], "Time from first load step (ms)",
+                        col[-1].get_ylabel())
+    # figure-level title/subtitle (panel titles sit on each axes)
+    fig.text(0.5, 0.965, "LDO load steps vs output capacitance", ha="center", va="top",
+             fontproperties=helvetica_bold(), fontsize=13, color="#191919")
+    fig.text(0.5, 0.925, r"load toggling ~1.2 mA $\leftrightarrow$ ~20 mA every 100 ms, "
+             r"scope at 500 $\mathrm{\mu}$s/sample", ha="center", va="top", fontsize=8.5,
+             color=TEXT_2)
+    fig.text(0.01, 0.012, "source: " + ", ".join(os.path.basename(p) for p in paths),
+             fontsize=7, color=TEXT_2)
     save_figure(fig, "load_step_cout", out_dir, show, tight=False)
 
 
