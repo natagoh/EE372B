@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""
+Plot the LDO load transient captures (scope, ch2 = VOUT).
+
+    python plot_load_transient.py
+    python plot_load_transient.py --show
+
+Writes
+  plots/load_transient.png   load_trans_10uF.csv: one load release at 25 us/sample
+  plots/load_step_cout.png   load_step_<C>.csv: 500 ms overview per C_OUT, 500 us/sample
+  plots/load_step_cout_overlay.png   the same captures superimposed on one graph
+(each also as .pdf) and prints the levels / peaks.
+
+What the captures contain (checked from the data)
+-------------------------------------------------
+  * ch2 is VOUT: ~1.189 V at heavy load and ~1.220 V at light load. That 31 mV gap
+    matches a ~20 mA <-> ~1.2 mA step (Pico load codes 13 <-> 1) at the measured
+    1.40 mV/mA load regulation. The load current itself was not recorded.
+  * ch1 is not used: flat 6.2 V in load_step_*, and in load_trans_10uF it only
+    flickers between 0 and -0.16 V (one scope LSB) with no relation to the step.
+  * The scope's vertical range clipped the peaks: the top value (1.769 V) and the
+    bottom value (0.350 V) repeat over many samples in every file. True overshoot /
+    undershoot are larger than shown. Clip levels are drawn as dashed grey lines.
+  * load_step_* sample every 500 us: the 10-20 ms recoveries (and the ringing with
+    10-11 uF) are resolved, the sub-ms edges are not. Load toggles every 100 ms.
+"""
+
+import argparse
+import csv
+import os
+import re
+import statistics as st
+
+import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
+
+from matplotlib.lines import Line2D
+
+from plot_style import (GRID, HERE, PLOTS_DIR, SERIES, TEXT_2, apply_style, axis_labels,
+                        legend_box, new_figure, ramp_for, save_figure, title_block)
+
+CLIP_GREY = "#9c9c9c"
+COUT_FILES = ["load_step_1nF.csv", "load_step_100nF.csv", "load_step_1uF.csv",
+              "load_step_10uF.csv", "load_step_11uF.csv"]
+
+
+def read_vout(path):
+    with open(path, newline="") as fh:
+        rows = list(csv.reader(fh))[1:]
+    t = [float(r[0]) * 1e3 for r in rows]          # ms
+    v = [float(r[2]) for r in rows]                # ch2 = VOUT
+    return t, v
+
+
+def clip_levels(v, min_repeats=2):
+    """Top/bottom values that repeat at the extremes = scope range limits (or None)."""
+    hi, lo = max(v), min(v)
+    return (hi if v.count(hi) >= min_repeats else None,
+            lo if v.count(lo) >= min_repeats else None)
+
+
+def draw_clips(ax, top, bot, x_text):
+    for lvl, va, dy in ((top, "bottom", 2), (bot, "top", -2)):
+        if lvl is None:
+            continue
+        ax.axhline(lvl, color=CLIP_GREY, lw=0.9, ls="--", zorder=2)
+        ax.annotate(f"scope range limit ({lvl:.2f} V): trace clipped", (x_text, lvl),
+                    xytext=(0, dy), textcoords="offset points", ha="right", va=va,
+                    fontsize=7.5, color=TEXT_2)
+
+
+def plot_detail(path, out_dir, show):
+    t, v = read_vout(path)
+    top, bot = clip_levels(v)
+    i0 = next(i for i in range(1, len(v)) if v[i] - v[i - 1] > 0.05)   # step instant
+    t0 = t[i0 - 1]
+    x = [tt - t0 for tt in t]
+    before = st.mean(v[: max(1, i0 - 5)])
+    after = st.mean([vv for tt, vv in zip(x, v) if tt > x[-1] - 10])
+    i_min = min(range(i0, len(v)), key=lambda i: v[i])
+    clip_t = [xx for xx, vv in zip(x, v) if top is not None and vv >= top - 1e-6]
+
+    fig, ax = new_figure()
+    ax.plot(x, v, "-", color=SERIES, lw=1.4, zorder=3)
+    draw_clips(ax, top, None, x[-1])
+    ax.annotate(f"{before:.3f} V (heavy load)", (x[0], before), xytext=(4, -6),
+                textcoords="offset points", ha="left", va="top", fontsize=8.5)
+    ax.annotate(f"{after:.3f} V (light load)", (x[-1], after), xytext=(0, -8),
+                textcoords="offset points", ha="right", va="top", fontsize=8.5)
+    ax.annotate(f"{v[i_min]:.2f} V", (x[i_min], v[i_min]), xytext=(8, 0),
+                textcoords="offset points", ha="left", va="center", fontsize=8.5)
+    ax.annotate(f"≥ +{(top - before) * 1e3:.0f} mV (clipped)", (x[i0 + 4], top),
+                xytext=(10, -34), textcoords="offset points", ha="left", va="top",
+                fontsize=8.5)
+
+    span = max(v) - min(v)
+    ax.set_ylim(min(v) - 0.08 * span, max(v) + 0.1 * span)
+    ax.set_xlim(x[0], x[-1])
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=10))
+    axis_labels(ax, "Time from load step (ms)", r"$\mathbf{V_{OUT}}$ (V)")
+    title_block(ax, "LDO load transient",
+                r"$C_{\mathrm{OUT}}$ = 10 $\mathrm{\mu}$F, load released (~20 mA $\rightarrow$ "
+                r"~1.2 mA), scope at 25 $\mathrm{\mu}$s/sample")
+    fig.text(0.01, 0.01, f"source: {os.path.basename(path)} (ch2)", fontsize=7, color=TEXT_2)
+    save_figure(fig, "load_transient", out_dir, show)
+
+    print(f"\n== {os.path.basename(path)}")
+    print(f"   VOUT before {before:.4f} V (heavy load), after {after:.4f} V (light load), "
+          f"DC step {(after - before) * 1e3:+.1f} mV")
+    if top is not None:
+        print(f"   overshoot >= {(top - before) * 1e3:.0f} mV: {len(clip_t)} samples at the "
+              f"{top:.4f} V range limit, between t = {clip_t[0]:.2f} and {clip_t[-1]:.2f} ms")
+    print(f"   undershoot to {v[i_min]:.4f} V at t = {x[i_min]:.2f} ms")
+
+
+def cout_label(name):
+    m = re.search(r"_([\d.]+)([pnum]?F)\.csv$", name)
+    val, unit = m.group(1), m.group(2).replace("u", r"$\mathrm{\mu}$")
+    return rf"$C_{{\mathrm{{OUT}}}}$ = {val} {unit}"
+
+
+def plot_cout(paths, out_dir, show):
+    data = [(p, *read_vout(p)) for p in paths]
+    fig, axes = plt.subplots(len(data), 1, sharex=True, sharey=True,
+                             figsize=(7, 1.55 * len(data) + 1.6), dpi=150)
+    fig.patch.set_facecolor("white")
+    fig.subplots_adjust(left=0.13, right=0.97, top=0.9, bottom=0.08, hspace=0.12)
+    all_v = [vv for _, _, v in data for vv in v]
+    span = max(all_v) - min(all_v)
+    print()
+    for ax, (p, t, v) in zip(axes, data):
+        ax.grid(True, which="major", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+        ax.plot(t, v, "-", color=SERIES, lw=1.0, zorder=3)
+        top, bot = clip_levels(v)
+        for lvl in (top, bot):
+            if lvl is not None:
+                ax.axhline(lvl, color=CLIP_GREY, lw=0.8, ls="--", zorder=2)
+        ax.text(0.01, 0.92, cout_label(os.path.basename(p)), transform=ax.transAxes,
+                ha="left", va="top", fontsize=8.5)
+        ax.set_ylim(min(all_v) - 0.06 * span, max(all_v) + 0.06 * span)
+        ax.yaxis.set_major_locator(MaxNLocator(nbins=3))
+        ax.yaxis.set_major_formatter(lambda y, _: f"{y:.1f}")
+        hi = st.median([vv for vv in v if vv > 1.21])
+        lo_ = st.median([vv for vv in v if 1.17 < vv < 1.205])
+        print(f"   {os.path.basename(p):22s} light {hi:.4f} V, heavy {lo_:.4f} V, "
+              f"step {(hi - lo_) * 1e3:.1f} mV; clipped samples top "
+              f"{v.count(top) if top else 0}, bottom {v.count(bot) if bot else 0}")
+    axis_labels(axes[-1], "Time (ms)", "")
+    axes[-1].xaxis.set_major_locator(MaxNLocator(nbins=10))
+    mid = axes[len(axes) // 2]
+    axis_labels(mid, "", r"$\mathbf{V_{OUT}}$ (V)")
+    title_block(axes[0], "LDO load steps vs output capacitance",
+                r"load toggling ~1.2 mA $\leftrightarrow$ ~20 mA every 100 ms, "
+                r"scope at 500 $\mathrm{\mu}$s/sample")
+    fig.text(0.01, 0.012, "dashed grey: scope range limits (peaks clipped). At 500 "
+             r"$\mathrm{\mu}$s/sample the recovery (10-20 ms) is resolved, the sharp edges "
+             "are not.", fontsize=7, color=TEXT_2)
+    save_figure(fig, "load_step_cout", out_dir, show, tight=False)
+
+
+def first_load_on(t, v):
+    """Time of the first load-application edge: VOUT drops > 0.1 V in one sample
+    from its light-load level (> 1.21 V)."""
+    for i in range(1, len(v)):
+        if v[i - 1] - v[i] > 0.1 and v[i - 1] > 1.21:
+            return t[i - 1]
+    raise SystemExit("no load-on edge found")
+
+
+def plot_cout_overlay(paths, out_dir, show):
+    """All C_OUT captures superimposed. The captures were triggered separately, so each
+    is shifted to put its first load-on edge at t = 0, then cropped to the common window."""
+    data = []
+    for p in paths:
+        t, v = read_vout(p)
+        e = first_load_on(t, v)
+        data.append((p, [tt - e for tt in t], v, e))
+    lo_x = max(x[0] for _, x, _, _ in data)
+    hi_x = min(x[-1] for _, x, _, _ in data)
+
+    fig, ax = new_figure(figsize=(7.5, 4.8))
+    colors = ramp_for(len(data))
+    entries, names, all_v = [], [], []
+    for k, ((p, x, v, _), c) in enumerate(zip(data, colors)):
+        keep = [(xx, vv) for xx, vv in zip(x, v) if lo_x <= xx <= hi_x]
+        all_v += [vv for _, vv in keep]
+        # light (small C) lines drawn on top so they are not hidden under the dark ones
+        ax.plot([a for a, _ in keep], [b for _, b in keep], "-", color=c, lw=1.1,
+                zorder=10 + len(data) - k)
+        entries.append(Line2D([], [], color=c, lw=1.6))
+        names.append(cout_label(os.path.basename(p)))
+    tops = [clip_levels(v)[0] for _, _, v, _ in data]
+    bots = [clip_levels(v)[1] for _, _, v, _ in data]
+    for lvl in {round(l, 4) for l in tops + bots if l is not None}:
+        ax.axhline(lvl, color=CLIP_GREY, lw=0.9, ls="--", zorder=2)
+    span = max(all_v) - min(all_v)
+    ax.set_ylim(min(all_v) - 0.05 * span, max(all_v) + 0.08 * span)
+    ax.set_xlim(lo_x, hi_x)
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=10))
+    ax.yaxis.set_major_formatter(lambda y, _: f"{y:.1f}")
+    axis_labels(ax, "Time from first load step (ms)", r"$\mathbf{V_{OUT}}$ (V)")
+    title_block(ax, "LDO load steps vs output capacitance",
+                r"load toggling ~1.2 mA $\leftrightarrow$ ~20 mA every 100 ms, "
+                r"scope at 500 $\mathrm{\mu}$s/sample")
+    # legend in the quiet stretch between the load-on edge at 200 ms and release at 300 ms
+    x_anchor = (215 - lo_x) / (hi_x - lo_x)
+    legend_box(ax, entries, names, loc="lower left", bbox_to_anchor=(x_anchor, 0.03))
+    shifts = ", ".join(f"{e:+.1f}" for *_, e in data)
+    fig.text(0.01, 0.035, "dashed grey: scope range limits (peaks clipped). Separate captures, "
+             f"each shifted so its first load-on edge is at t = 0 (shifts {shifts} ms).",
+             fontsize=7, color=TEXT_2)
+    fig.text(0.01, 0.01, "source: " + ", ".join(os.path.basename(p) for p in paths),
+             fontsize=7, color=TEXT_2)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    save_figure(fig, "load_step_cout_overlay", out_dir, show, tight=False)
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Plot LDO load transient captures.")
+    ap.add_argument("--detail", default=os.path.join(HERE, "load_trans_10uF.csv"),
+                    help="high-resolution capture (default load_trans_10uF.csv)")
+    ap.add_argument("--out", default=PLOTS_DIR, help="output folder")
+    ap.add_argument("--show", action="store_true", help="open plot windows too")
+    args = ap.parse_args()
+    apply_style(args.show)
+
+    plot_detail(args.detail, args.out, args.show)
+    paths = [os.path.join(HERE, f) for f in COUT_FILES if os.path.exists(os.path.join(HERE, f))]
+    if paths:
+        plot_cout(paths, args.out, args.show)
+        plot_cout_overlay(paths, args.out, args.show)
+
+
+if __name__ == "__main__":
+    main()

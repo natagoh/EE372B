@@ -35,64 +35,22 @@ Use --no-flag to turn both heuristics off.
 
 import argparse
 import csv
-import glob
 import math
-import os
 import statistics
 from collections import defaultdict
 
-import matplotlib
-import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-from matplotlib import font_manager
-from matplotlib.font_manager import FontProperties
 from matplotlib.ticker import EngFormatter
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-
-# Ordinal one-hue ramp (light = low current, dark = high current). Checked on
-# white: lightness strictly decreasing, adjacent OKLab dE >= 8.3 (x100),
-# lightest step 2.06:1 contrast (ordinal floor 2:1).
-RAMP = ["#84b9f3", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
-TEXT = "#191919"
-TEXT_2 = "#666666"
-GRID = "#e6e6e6"
+from plot_style import (PLOTS_DIR, TEXT_2, GRID, apply_style, axis_labels, legend_box,
+                        new_figure, newest, ramp_for, save_figure, source_note,
+                        title_block)
 
 SPIKE_DB = 6.0      # dip depth vs neighbour median to call a spike
 SPIKE_WIDTH = 2     # max dip width (points) to call a spike
 BG_RATIO = 0.6      # VOUT spread < BG_RATIO * VIN spread -> background-limited
 SPOT_FREQS = [10e3, 20e3, 50e3, 100e3, 200e3, 500e3, 1e6]
 LOWER_BOUND_WORDS = ("lower bound", "noise floor", "bottom of screen", "baseline")
-
-
-def helvetica_bold():
-    """FontProperties for Helvetica Bold.
-
-    matplotlib only indexes the first face of /System/Library/Fonts/Helvetica.ttc
-    (Regular), so Bold (face 1) is extracted to a temp folder at run time and
-    registered. Nothing is copied into this project. Falls back to the default
-    bold if fontTools or the system font is missing."""
-    import tempfile
-    ttc = "/System/Library/Fonts/Helvetica.ttc"
-    out = os.path.join(tempfile.gettempdir(), "plot_psrr_fonts", "Helvetica-Bold.ttf")
-    try:
-        if not os.path.exists(out):
-            from fontTools.ttLib import TTCollection
-            os.makedirs(os.path.dirname(out), exist_ok=True)
-            TTCollection(ttc).fonts[1].save(out)
-        font_manager.fontManager.addfont(out)
-        return FontProperties(fname=out)
-    except Exception as e:                       # pragma: no cover - fallback only
-        print(f"(Helvetica Bold unavailable: {e}; using default bold)")
-        return FontProperties(family="Helvetica", weight="bold")
-
-
-def ramp_for(n):
-    """n colours from the ramp, spread over its full range, in order."""
-    if n == 1:
-        return [RAMP[2]]
-    idx = [round(i * (len(RAMP) - 1) / (n - 1)) for i in range(n)]
-    return [RAMP[i] for i in idx]
 
 
 def fnum(x):
@@ -183,20 +141,7 @@ def classify(groups, use_flags):
 
 
 def plot(groups, has_corr, src, out_dir, show):
-    plt.rcParams.update({
-        "font.family": "Helvetica", "font.size": 10,
-        # math text ($V_{\mathrm{OUT}}$) in Helvetica too, so it matches the labels
-        "mathtext.fontset": "custom", "mathtext.rm": "Helvetica",
-        "mathtext.it": "Helvetica:italic", "mathtext.bf": "Helvetica:bold",
-        # axes, ticks and tick numbers in black
-        "axes.edgecolor": "black", "axes.labelcolor": "black", "axes.linewidth": 0.9,
-        "xtick.color": "black", "ytick.color": "black",
-        "xtick.labelcolor": "black", "ytick.labelcolor": "black",
-        "text.color": TEXT,
-        "axes.spines.top": False, "axes.spines.right": False,
-    })
-    fig, ax = plt.subplots(figsize=(7, 4.8), dpi=150)
-    fig.patch.set_facecolor("white")
+    fig, ax = new_figure()
     colors = ramp_for(len(groups))
 
     for (load, pts), c in zip(groups.items(), colors):
@@ -211,26 +156,18 @@ def plot(groups, has_corr, src, out_dir, show):
                 color=c, mec=c, zorder=4)
         lb = [p for p in ok if p["kind"] in ("lower", "spike")]
         ax.plot([p["f"] for p in lb], [p["psrr"] for p in lb], "v", ms=4,
-                mfc="white", mec=c, mew=1.0, zorder=5)
+                mfc="none", mec=c, mew=1.0, zorder=5)
 
     ax.set_xscale("log")
     ax.xaxis.set_major_formatter(EngFormatter(unit="Hz", sep=""))
-    ax.grid(True, which="major", color=GRID, lw=0.8)
     ax.grid(True, which="minor", axis="x", color=GRID, lw=0.4)
-    ax.set_axisbelow(True)
-    bold = helvetica_bold()
-    ax.set_xlabel("Frequency", fontproperties=bold, fontsize=10.5)
-    ax.set_ylabel("PSRR (dB)" + (", baseline-corrected" if has_corr else ""),
-                  fontproperties=bold, fontsize=10.5)
-    ax.set_title("LDO PSRR vs frequency and load", loc="center", fontproperties=bold,
-                 fontsize=13, color=TEXT, pad=18)
+    axis_labels(ax, "Frequency", "PSRR (dB)" + (", baseline-corrected" if has_corr else ""))
     # sweep density from the data itself: points per load over the decades covered
     pts0 = max(groups.values(), key=len)
     f_lo, f_hi = pts0[0]["f"], pts0[-1]["f"]
     ppd = (len(pts0) - 1) / math.log10(f_hi / f_lo) if f_hi > f_lo else float("nan")
-    sub = f"100 mVpp ripple on 1.8V, {ppd:.0f} points per decade"
-    ax.text(0.5, 1.02, sub, ha="center",
-            transform=ax.transAxes, fontsize=8.5, color=TEXT_2)
+    title_block(ax, "LDO PSRR vs frequency and load",
+                f"100 mVpp ripple on 1.8V, {ppd:.0f} points per decade")
 
     # One framed legend inside the plot (bottom-right is empty in this data):
     # each load as a line+dot sample, then the lower-bound marker.
@@ -238,23 +175,12 @@ def plot(groups, has_corr, src, out_dir, show):
     entries = [Line2D([], [], color=h.get_color(), lw=1.2, marker="o", ms=3.5)
                for h in handles]
     names = [f"{lab} load" for lab in labels]
-    entries.append(Line2D([], [], ls="none", marker="v", ms=5, mfc="white", mec=TEXT_2,
+    entries.append(Line2D([], [], ls="none", marker="v", ms=5, mfc="none", mec=TEXT_2,
                           mew=1.0))
     names.append(r"lower bound ($V_{\mathrm{OUT}}$ near noise floor)")
-    leg = ax.legend(entries, names, loc="lower right", frameon=True, fancybox=False,
-                    fontsize=8, handlelength=2.6, borderpad=0.6, labelspacing=0.45,
-                    framealpha=1.0)
-    leg.get_frame().set_edgecolor("black")
-    leg.get_frame().set_linewidth(0.6)
-    fig.text(0.01, 0.01, f"source: {os.path.basename(src)}", fontsize=7, color=TEXT_2)
-    fig.tight_layout()
-
-    os.makedirs(out_dir, exist_ok=True)
-    for ext in ("png", "pdf"):
-        fig.savefig(os.path.join(out_dir, f"psrr.{ext}"), dpi=200, facecolor="white")
-    print(f"Saved {os.path.join(out_dir, 'psrr.png')} and .pdf")
-    if show:
-        plt.show()
+    legend_box(ax, entries, names, loc="lower right")
+    source_note(fig, src)
+    save_figure(fig, "psrr", out_dir, show)
 
 
 def table(groups):
@@ -282,20 +208,16 @@ def table(groups):
 def main():
     ap = argparse.ArgumentParser(description="Plot PSRR vs frequency per load.")
     ap.add_argument("csv", nargs="?", help="psrr_sweep.py CSV (default: newest psrr_*.csv here)")
-    ap.add_argument("--out", default=os.path.join(HERE, "plots"), help="output folder")
+    ap.add_argument("--out", default=PLOTS_DIR, help="output folder")
     ap.add_argument("--no-flag", action="store_true",
                     help="plot every point as measured (no lower-bound / spike heuristics)")
     ap.add_argument("--show", action="store_true", help="open a plot window too")
     args = ap.parse_args()
 
-    src = args.csv
+    src = args.csv or newest("psrr_*.csv")
     if not src:
-        cands = sorted(glob.glob(os.path.join(HERE, "psrr_*.csv")), key=os.path.getmtime)
-        if not cands:
-            raise SystemExit("No psrr_*.csv found next to this script; pass one as an argument.")
-        src = cands[-1]
-    if not args.show:
-        matplotlib.use("Agg")
+        raise SystemExit("No psrr_*.csv found next to this script; pass one as an argument.")
+    apply_style(args.show)
 
     groups, has_corr = load_csv(src)
     classify(groups, use_flags=not args.no_flag)
