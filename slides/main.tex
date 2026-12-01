@@ -1,0 +1,228 @@
+% EE372B LDO characterization -- Beamer deck built from the IEEE-style plots.
+% Build: ./build.sh   (copies ../final data/plots/ieee/*.pdf into figures/, then latexmk)
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme[progressbar=frametitle,numbering=fraction]{metropolis}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\sisetup{per-mode=symbol, detect-all}
+\graphicspath{{figures/}}
+
+\newcommand{\Vout}{V_{\mathrm{OUT}}}
+\newcommand{\Vin}{V_{\mathrm{IN}}}
+\newcommand{\Vbgr}{V_{\mathrm{BGR}}}
+\newcommand{\Vota}{V_{\mathrm{OTA}}}
+\newcommand{\Cout}{C_{\mathrm{OUT}}}
+\newcommand{\Iload}{I_{\mathrm{LOAD}}}
+\newcommand{\Rout}{R_{\mathrm{OUT}}}
+
+% figure on the left, bullet points on the right
+\newcommand{\figleft}[3][0.60]{%
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{#1\textwidth}
+      \centering\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{#2}
+    \end{column}
+    \begin{column}{\dimexpr\textwidth-#1\textwidth-0.03\textwidth\relax}
+      \small #3
+    \end{column}
+  \end{columns}}
+
+\title{EE372B LDO Characterization}
+\subtitle{Load \& line regulation, load \& line transients, PSRR}
+\date{November 2026}
+\institute{Stanford University}
+
+\begin{document}
+
+\maketitle
+
+% ------------------------------------------------------------------------------------
+\begin{frame}{Results at a glance}
+  \centering\footnotesize
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}l p{0.47\textwidth} p{0.31\textwidth}@{}}
+    \toprule
+    Metric & Result & Conditions \\
+    \midrule
+    Load regulation  & \SI{-1.40}{\milli\volt\per\milli\ampere} ($\Rout \approx \SI{1.40}{\ohm}$)
+                     & $\Vin = \SI{1.8}{V}$, \SIrange{1.2}{24.9}{\milli\ampere} \\
+    Line regulation  & \SIrange{37}{43}{\milli\volt\per\volt}
+                     & $\Vin = \SIrange{1.6}{1.8}{V}$, \SIrange{1.2}{19}{\milli\ampere} \\
+    Dropout          & \SI{0.32}{V} at \SI{1.2}{\milli\ampere} $\rightarrow$ \SI{0.47}{V} at \SI{24.9}{\milli\ampere}
+                     & 1\,\% drop in $\Vout$ \\
+    Line transient   & $+\SI{109}{}\,/\,{-}\SI{83}{\milli\volt}$ ($\Cout=\SI{10}{\micro F}$)
+                     & \SI{100}{\milli\volt} $\Vin$ step, \SI{1.2}{\milli\ampere} \\
+    Load transient   & $+\SI{580}{\milli\volt}$ (peak \SI{1.77}{V}); undershoot to \SI{0.98}{V}
+                     & \SI{20}{} $\rightarrow$ \SI{1.2}{\milli\ampere}, \SI{10}{\micro F} \\
+    PSRR             & \SIrange{24}{35}{dB} at \SI{10}{kHz}; $\geq$\SIrange{45}{60}{dB} above \SI{300}{kHz}
+                     & \SI{100}{\milli\volt}pp on \SI{1.8}{V} \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.6em}
+  \footnotesize RC snubber ($\SI{100}{nF} \parallel (\SI{10}{\micro F} + \SI{124}{\ohm})$):
+  removes the ringing after a load release and after line steps at light load.
+\end{frame}
+
+% ------------------------------------------------------------------------------------
+\section{Load regulation}
+
+\begin{frame}{$\Vout$ droops \SI{1.40}{\milli\volt} per \si{\milli\ampere} of load}
+  \figleft{load_regulation}{
+    \begin{itemize}
+      \item Slope \SI{-1.40}{\milli\volt\per\milli\ampere} over \SIrange{1.2}{24.9}{\milli\ampere}
+            ($\Rout \approx \SI{1.40}{\ohm}$, $R^2 = 0.9999$)
+      \item \SI{-33}{\milli\volt} ($-2.7\,\%$), identical for all three $\Cout$
+      \item Above $\sim\SI{35}{\milli\ampere}$: dropout / current limit, $\Vout$ collapses
+      \item No load: $\Vout$ floats to \SI{1.41}{V} (pass device off)
+    \end{itemize}}
+\end{frame}
+
+\begin{frame}{The OTA drives harder with load; the reference stays put}
+  \begin{columns}[t,onlytextwidth]
+    \begin{column}{0.48\textwidth}\centering
+      \includegraphics[width=\linewidth]{load_regulation_vbgr}\\[0.4em]
+      \small $\Vbgr$ moves only $\sim\SI{0.17}{\milli\volt}$ (0.014\,\%) over the whole sweep
+    \end{column}
+    \begin{column}{0.48\textwidth}\centering
+      \includegraphics[width=\linewidth]{load_regulation_vota}\\[0.4em]
+      \small $\Vota$ falls \SI{1.23}{} $\rightarrow$ \SI{0.52}{V} up to \SI{25}{\milli\ampere},
+      then pins near \SI{0}{V}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{All three voltages against load}
+  \figleft[0.42]{load_regulation_all}{
+    \begin{itemize}
+      \item $\Vout$ tracks the reference until $\Vota$ runs out of drive at $\sim\SI{35}{\milli\ampere}$
+      \item The bandgap is independent of load
+      \item $\Cout$ has no effect on any DC level
+    \end{itemize}}
+\end{frame}
+
+% ------------------------------------------------------------------------------------
+\section{Line regulation \& dropout}
+
+\begin{frame}{Line regulation at seven loads}
+  \figleft{line_regulation}{
+    \begin{itemize}
+      \item \SIrange{37}{43}{\milli\volt\per\volt} over $\Vin = \SIrange{1.6}{1.8}{V}$
+      \item Dropout (1\,\% drop): \SI{0.32}{V} at \SI{1.2}{\milli\ampere},
+            \SI{0.39}{V} at \SI{19}{\milli\ampere}, \SI{0.47}{V} at \SI{24.9}{\milli\ampere}
+      \item Knee moves from $\Vin \approx \SI{1.53}{V}$ to \SI{1.64}{V} with load
+    \end{itemize}}
+\end{frame}
+
+\begin{frame}{What limits dropout changes with load}
+  \figleft[0.42]{line_regulation_all}{
+    \begin{itemize}
+      \item $\leq\SI{14}{\milli\ampere}$: \textbf{bandgap-limited} --- $\Vbgr$ sags below
+            $\Vin \approx \SI{1.5}{V}$ and $\Vout$ follows; $\Vota$ still has drive
+      \item $\geq\SI{19}{\milli\ampere}$: \textbf{pass-device-limited} --- $\Vota$ hits
+            $\sim\SI{0.04}{V}$ and the knee rises to \SIrange{1.57}{1.64}{V}
+      \item $\Vbgr$ itself is identical at every load
+    \end{itemize}}
+\end{frame}
+
+% ------------------------------------------------------------------------------------
+\section{Load transient}
+
+\begin{frame}{Load release, $\Cout = \SI{10}{\micro F}$}
+  \figleft{load_transient}{
+    \begin{itemize}
+      \item \SI{20}{} $\rightarrow$ \SI{1.2}{\milli\ampere}: $+\SI{580}{\milli\volt}$,
+            $\Vout$ pinned just below $\Vin$ for $\sim\SI{8}{ms}$
+      \item Undershoot to \SI{0.98}{V}, rings 3--4 times, settles in $\sim\SI{30}{ms}$
+      \item Slow loop: crossover $\sim\SIrange{100}{200}{Hz}$ (from the ringing period)
+    \end{itemize}}
+\end{frame}
+
+\begin{frame}{Load release with the RC snubber}
+  \figleft{load_transient_snubber124}{
+    \begin{itemize}
+      \item $\Cout = \SI{100}{nF} \parallel (\SI{10}{\micro F} + \SI{124}{\ohm})$,
+            zero at $\sim\SI{128}{Hz}$
+      \item Same $+\SI{576}{\milli\volt}$ peak (limited by $\Vin$)
+      \item Undershoot only to \SI{1.09}{V}, one small rebound, settles in $\sim\SI{20}{ms}$
+    \end{itemize}}
+\end{frame}
+
+\begin{frame}{Load steps vs output capacitance}
+  \centering
+  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{load_step_cout}
+
+  \footnotesize Load toggled \SI{1.2}{} $\leftrightarrow$ \SI{20}{\milli\ampere} every \SI{100}{ms}.
+  \SI{10}{} and \SI{11}{\micro F} ring after release; the snubber and $\leq\SI{1}{\micro F}$ do not.
+  Flat bottoms at \SI{0.35}{V} (\SI{1}{nF}--\SI{11}{\micro F}) are probably scope clipping.
+\end{frame}
+
+\begin{frame}{Load steps superimposed}
+  \figleft{load_step_cout_overlay}{
+    \begin{itemize}
+      \item Load-on dip ($\sim\SI{0.3}{V}$, \SI{15}{ms} recovery) is the same for every $\Cout$
+      \item Release: ringing only with \SIrange{10}{11}{\micro F} and no damping
+      \item Captures aligned on their first load-on edge
+    \end{itemize}}
+\end{frame}
+
+% ------------------------------------------------------------------------------------
+\section{Line transient}
+
+\begin{frame}{Line transient, $\Cout = \SI{10}{\micro F}$}
+  \figleft[0.50]{line_transient}{
+    \begin{itemize}
+      \item \SI{97}{\milli\volt} $\Vin$ step (\SI{0.7}{ms} rise)
+      \item $\Vout$: $+\SI{129}{}\,/\,{-}\SI{150}{\milli\volt}$
+      \item Settled shift \SI{39}{\milli\volt\per\volt}, matching line regulation
+      \item $\Vin$ and $\Vout$ separate captures, aligned on the rising edge
+    \end{itemize}}
+\end{frame}
+
+\begin{frame}{Line transient vs load, $\Cout = \SI{10}{\micro F}$}
+  \figleft[0.52]{line_transient_multiload_20261129-173135}{
+    \begin{itemize}
+      \item CH1 $=\Vin$, CH2 $=\Vout$, same acquisition
+      \item Spike \SIrange{107}{127}{\milli\volt}; ringing after the edge at \SI{1.2}{\milli\ampere}
+      \item $\Vin$ sags $\sim\SI{10}{\milli\volt\per\milli\ampere}$ through the buffer;
+            dashed line: CH1 range limit
+    \end{itemize}}
+\end{frame}
+
+\begin{frame}{Line transient with the RC snubber}
+  \begin{columns}[t,onlytextwidth]
+    \begin{column}{0.48\textwidth}\centering
+      \includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{line_transient_multiload_snubber124}\\
+      \small Buffer normal mode
+    \end{column}
+    \begin{column}{0.48\textwidth}\centering
+      \includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{line_transient_multiload_snubber124_widebw}\\
+      \small Buffer wide-bandwidth mode (adds \SI{14.3}{\milli\ampere})
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Effect of the snubber on the line transient}
+  \centering
+  \includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{line_transient_esr_compare}
+
+  \small At \SI{1.2}{\milli\ampere}: spike $+\SI{109}{} \rightarrow +\SI{86}{\milli\volt}$,
+  ringing after the rise \SI{86}{} $\rightarrow$ \SI{28}{\milli\volt} p-p,
+  falling-edge dip $-\SI{83}{} \rightarrow -\SI{69}{\milli\volt}$
+\end{frame}
+
+% ------------------------------------------------------------------------------------
+\section{PSRR}
+
+\begin{frame}{PSRR vs frequency and load}
+  \figleft{psrr}{
+    \begin{itemize}
+      \item $\mathrm{PSRR} = 20\log_{10}(\Vin/\Vout)$, \SI{100}{\milli\volt}pp on \SI{1.8}{V}
+      \item \SIrange{24}{35}{dB} at \SI{10}{kHz}, falling with load
+      \item $\sim\SI{20}{dB}$/decade rise to \SI{70}{kHz}: output-capacitor filtering,
+            loop bandwidth below \SI{10}{kHz}
+      \item Triangles: lower bounds ($\Vout$ at the noise floor, or bench
+            interference at \SI{76}{kHz} harmonics)
+    \end{itemize}}
+\end{frame}
+
+\end{document}
