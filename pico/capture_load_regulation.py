@@ -70,21 +70,32 @@ class Pico:
         time.sleep(0.2)
         self.ser.reset_input_buffer()
 
-    def load_row(self, code, timeout=5.0):
-        """Send l<code>, return (code, r_ohm, v_out, v_bgr, v_ota, i_ma) from read_row."""
-        self.ser.reset_input_buffer()
-        self.ser.write(f"l{code}\n".encode())
-        t0, buf = time.time(), b""
-        while time.time() - t0 < timeout:
-            buf += self.ser.read(4096)
-            *lines, buf = buf.split(b"\n")
-            for ln in lines:
-                m = ROW_RE.match(ln.decode("utf-8", "replace").strip())
-                if m:
-                    return (int(m.group(1)), float(m.group(2)), float(m.group(3)),
-                            float(m.group(4)), float(m.group(5)), float(m.group(6)))
-        raise RuntimeError(f"Pico did not answer 'l{code}'. Is main.py running "
-                           "(disconnect VSCodium, press reset)?")
+    def load_row(self, code, timeout=5.0, retries=3):
+        """Send l<code>, return (code, r_ohm, v_out, v_bgr, v_ota, i_ma) from read_row.
+        Retries a command that gets no row back (e.g. the Pico was still booting); if it
+        never answers, the error shows what the Pico did send."""
+        seen = []
+        for attempt in range(retries):
+            self.ser.reset_input_buffer()
+            self.ser.write(f"l{code}\n".encode())
+            t0, buf = time.time(), b""
+            while time.time() - t0 < timeout:
+                buf += self.ser.read(4096)
+                *lines, buf = buf.split(b"\n")
+                for ln in lines:
+                    text = ln.decode("utf-8", "replace").strip()
+                    if text:
+                        seen.append(text)
+                    m = ROW_RE.match(text)
+                    if m:
+                        return (int(m.group(1)), float(m.group(2)), float(m.group(3)),
+                                float(m.group(4)), float(m.group(5)), float(m.group(6)))
+            if attempt < retries - 1:
+                print(f"  (no reply to 'l{code}', retrying)")
+                time.sleep(1.0)
+        got = " | ".join(seen[-4:]) if seen else "nothing"
+        raise RuntimeError(f"Pico did not answer 'l{code}' after {retries} tries (it sent: "
+                           f"{got}). Is main.py running (disconnect VSCodium, press reset)?")
 
     def close(self):
         self.ser.close()

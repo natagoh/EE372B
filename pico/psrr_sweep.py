@@ -240,7 +240,7 @@ nan = float("nan")
 def recover(fg, sa, ser):
     """After a timeout: clear the GPIB/USB sessions and the scope's serial buffer."""
     for fn in (lambda: sa.inst.clear(), lambda: fg.clear(),
-               lambda: ser.reset_input_buffer() if ser else None):
+               lambda: ser.reset_input_buffer()):
         try:
             fn()
         except Exception:
@@ -250,57 +250,13 @@ def recover(fg, sa, ser):
 
 # ---------------------------------------------------------------- one PSRR sweep
 
-def baseline_pass(fg, sa, freqs, args, label="", retries=2):
-    """VOUT at every f with NO ripple: generator held at plain DC (same offset), so
-    anything the analyzer sees at f is interference / pickup / analyzer noise,
-    not ripple coming through the LDO. Returns {f: baseline dBm or nan}."""
-    fg.write(f"APPLy:DC DEF,DEF,{args.offset}")
-    time.sleep(1.0)
-    print(f"\n--- Baseline (generator at {args.offset} V DC, no ripple) {label}")
-    out, ref = {}, args.sa_ref
-    for i, f in enumerate(freqs):
-        b = nan
-        for attempt in range(retries + 1):
-            try:
-                b, _, ref = sa_measure(sa, f, args.sa_span, ref)
-                break
-            except (pyvisa.errors.VisaIOError, ValueError) as e:
-                print(f"{f:10.4g}  baseline attempt {attempt + 1} failed: {type(e).__name__}: {e}")
-                recover(fg, sa, None)
-        out[f] = b
-        print(f"   {f:10.4g} Hz  baseline {b:8.2f} dBm" + ("  (bottom of screen)" if b <= ref - 79 else ""),
-              end="\n" if (i % 4 == 3 or i == len(freqs) - 1) else "")
-    # back to the ripple sine for the main pass
-    fg.write(f"APPLy:SINusoid {freqs[0]:.6g},{args.vpp},{args.offset}")
-    time.sleep(1.0)
-    return out
-
-
-def correct_for_baseline(s_dbm, b_dbm):
-    """Margin S-B and the background-corrected VOUT level.
-    > 10 dB : background negligible (< 0.5 dB) -> use S
-    3-10 dB : subtract background power        -> corrected
-    < 3 dB  : reading is mostly background      -> S is only an upper bound on VOUT"""
-    if b_dbm is None or math.isnan(b_dbm):
-        return nan, s_dbm, ""
-    margin = s_dbm - b_dbm
-    if margin > 10:
-        return margin, s_dbm, ""
-    if margin >= 3:
-        corr = 10 * math.log10(10 ** (s_dbm / 10) - 10 ** (b_dbm / 10))
-        return margin, corr, f"baseline-corrected ({margin:.1f} dB above background)"
-    return margin, s_dbm, (f"within {margin:.1f} dB of no-ripple baseline "
-                           "(interference/noise; PSRR is a lower bound)")
-
-
-def sweep(fg, sa, ser, freqs, args, label="", pico=None, emit=None, retries=2, baseline=None):
+def sweep(fg, sa, ser, freqs, args, label="", pico=None, emit=None, retries=2):
     scale = pick_scale(args.vpp / 2)
     ref = args.sa_ref
     rows = []
     dc_hdr = f" {'VOUT dc':>8} {'V_BGR':>8} {'V_OTA':>8}" if pico else ""
-    bl_hdr = f" {'base dBm':>9} {'margin':>7} {'PSRRcor':>8}" if baseline else ""
     print(f"{'f (Hz)':>10} {'Vin pk':>10} {'Vout pk':>11} {'Vout dBm':>9} {'PSRR dB':>8}"
-          f"{bl_hdr}{dc_hdr}  {label}")
+          f"{dc_hdr}  {label}")
     for f in freqs:
         for attempt in range(retries + 1):
             stage = "generator"
@@ -321,11 +277,9 @@ def sweep(fg, sa, ser, freqs, args, label="", pico=None, emit=None, retries=2, b
                 err = e
                 print(f"{f:10.4g}  attempt {attempt + 1} failed at {stage}: {type(e).__name__}: {e}")
                 recover(fg, sa, ser)
-        b_dbm = baseline.get(f, nan) if baseline else nan
         if err is not None:
             row = [f, nan, nan, nan, nan, nan, scale,
-                   f"FAILED after {retries + 1} tries at {stage}: {type(err).__name__}", "", "", "",
-                   b_dbm, nan, nan, nan]
+                   f"FAILED after {retries + 1} tries at {stage}: {type(err).__name__}", "", "", ""]
             rows.append(row)
             if emit:
                 emit(row)
@@ -333,25 +287,19 @@ def sweep(fg, sa, ser, freqs, args, label="", pico=None, emit=None, retries=2, b
 
         vout = dbm_to_vpk(dbm)
         psrr = 20 * math.log10(vin / vout)
-        margin, corr_dbm, bnote = correct_for_baseline(dbm, b_dbm)
-        psrr_corr = 20 * math.log10(vin / dbm_to_vpk(corr_dbm))
         if dbm <= ref - 79:
             note = "VOUT at bottom of screen (PSRR is a lower bound; lower --sa-ref)"
-        elif baseline:
-            note = bnote          # baseline replaces the trace-median noise-floor guess
         elif dbm < floor + 6:
             note = "VOUT near noise floor (PSRR is a lower bound)"
         else:
             note = ""
         dc_txt = (f" {dc[0]:8.4f} {dc[1]:8.4f} {dc[2]:8.4f}" if pico else "")
-        bl_txt = (f" {b_dbm:9.2f} {margin:7.1f} {psrr_corr:8.1f}" if baseline else "")
-        row = [f, vin, vout, dbm, floor, psrr, scale, note, *dc,
-               b_dbm, margin, corr_dbm, psrr_corr]
+        row = [f, vin, vout, dbm, floor, psrr, scale, note, *dc]
         rows.append(row)
         if emit:
             emit(row)   # written + flushed now, so a crash later can't lose it
         print(f"{f:10.4g} {vin*1e3:8.3f}mV {vout*1e3:9.4f}mV {dbm:9.2f} {psrr:8.1f}"
-              f"{bl_txt}{dc_txt}  {note}")
+              f"{dc_txt}  {note}")
     return rows
 
 
@@ -381,9 +329,6 @@ def main():
     p.add_argument("--loads", help="comma-separated load currents in mA, e.g. 1,2,5,10,20 "
                                    "(needs --pico-port)")
     p.add_argument("--load-settle", type=float, default=1.0, help="wait after a load change (s)")
-    p.add_argument("--baseline", choices=["per-load", "none"], default="per-load",
-                   help="per-load: before each load, measure VOUT at every f with the\n"
-                        "generator at plain DC (no ripple) to spot interference (default)")
     p.add_argument("--keep-dropout", action="store_true",
                    help="sweep loads even when the LDO is not regulating (default: skip)")
     p.add_argument("--reg-tol", type=float, default=0.03,
@@ -478,8 +423,7 @@ def main():
                 "vbgr_dc_v", "vota_dc_v", "regulating",
                 "freq_hz", "vin_pk_v", "vout_pk_v", "vout_dbm", "sa_floor_dbm",
                 "psrr_db", "ch1_v_per_div", "note",
-                "vout_dc_pt_v", "vbgr_dc_pt_v", "vota_dc_pt_v",
-                "baseline_dbm", "margin_db", "vout_corr_dbm", "psrr_corr_db"])
+                "vout_dc_pt_v", "vbgr_dc_pt_v", "vota_dc_pt_v"])
     fh.flush()
     n_rows = [0]
 
@@ -521,16 +465,13 @@ def main():
                           "low (VIN buffer\n    current-limited or sagging under load?). "
                           "Check DC VIN at the pin; use --keep-dropout to sweep anyway.")
                     w.writerow([info[k] for k in keys] + [""] * 7
-                               + ["skipped: not regulating"] + [""] * 7)
+                               + ["skipped: not regulating"] + [""] * 3)
                     fh.flush()
                     results.append((info, []))
                     continue
             rows = []
             results.append((info, rows))
-            base = (baseline_pass(fg, sa, freqs, args, label)
-                    if args.baseline == "per-load" else None)
-            rows.extend(sweep(fg, sa, ser, freqs, args, label, pico, emitter(info),
-                              baseline=base))
+            rows.extend(sweep(fg, sa, ser, freqs, args, label, pico, emitter(info)))
     except KeyboardInterrupt:
         print("\nStopped early - data so far is already saved.")
     except Exception as e:
@@ -559,18 +500,16 @@ def main():
         import matplotlib.pyplot as plt
         for info, rows in swept:
             lbl = f"{info['i_ma']:.2f} mA" if info["i_ma"] != "" else "PSRR"
-            ps = [r[14] if args.baseline == "per-load" else r[5] for r in rows]
-            line, = plt.semilogx([r[0] for r in rows], ps, "o-",
+            line, = plt.semilogx([r[0] for r in rows], [r[5] for r in rows], "o-",
                                  ms=3, label=lbl)
-            lb = [r for r in rows if "lower bound" in r[7]]
+            lb = [r for r in rows if r[7] and not r[7].startswith("FAILED")]
             if lb:
-                k = 14 if args.baseline == "per-load" else 5
-                plt.semilogx([r[0] for r in lb], [r[k] for r in lb], "v", ms=5,
+                plt.semilogx([r[0] for r in lb], [r[5] for r in lb], "v", ms=5,
                              color=line.get_color(), mfc="none")
-        plt.plot([], [], "kv", mfc="none", label="lower bound (VOUT ~ background)")
+        plt.plot([], [], "kv", mfc="none", label="lower bound (VOUT at noise floor)")
         plt.legend()
         plt.xlabel("Frequency (Hz)")
-        plt.ylabel("PSRR (dB)" + (", baseline-corrected" if args.baseline == "per-load" else ""))
+        plt.ylabel("PSRR (dB)")
         plt.title(f"LDO PSRR, {args.vpp*1e3:.0f} mVpp ripple on {args.offset} V")
         plt.grid(True, which="both")
         plt.tight_layout()

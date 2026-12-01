@@ -13,19 +13,27 @@ to settle its own output after a step, and the LDO at light load takes
 is discharge-limited with no load). Default dwell is 0.5 s per step; 0.2 s
 is the floor, and only with >= 5 mA of load.
 
-Load: dropout depends on load current, so a curve is only meaningful at a
-stated load. This script does NOT set the Pico's load-bank code — set the
-load you want on the Pico first (code 0 = no load is the cleanest first
-curve), pass it as --load-code so it is recorded in the CSV, and repeat
-the sweep at another load if you want dropout vs load.
+Load: dropout depends on load current, so each curve is at a stated load.
+The script sets the Pico load-bank code itself ('l<code>' command; needs
+main.py with the stdin command loop, VSCodium disconnected):
+  --load-code N        one load (default 0 = no load)
+  --load-codes 1,2,4   several loads in one run: for each code, VIN goes back
+                       to the top of the range, the load is switched and
+                       allowed to settle (--load-settle), then VIN is swept.
+                       All loads go into one CSV (load_code, r_load_ohm,
+                       i_load_mA columns).
+Readings come from re-sending 'l<code>' at each step (same load, fresh
+4-sample average, VOUT/V_BGR/V_OTA to 6 decimals). Codes > 15 (31.6 ohm
+branch, ~38-63 mA) are refused unless --allow-high.
+Load currents per code (corrected branch values, VOUT ~1.2 V):
+  1: 1.2 mA  2: 4.9  3: 6.1  4: 9.7  5: 10.9  6: 14.4  7: 15.6
+  12: 19.1  13: 20.3  14: 23.6  15: 24.9   (8-11 repeat 4-7)
 
 Two modes:
-  auto   (default): talks to the Pico over USB-serial, sends 'r', parses
-         the "v_out: ..., v_bgr: ..., v_ota: ..." line. Needs --pico-port
-         (find it with `ls /dev/cu.usbserial*` — a different port from
-         the supply's adapter and the scope's).
-  manual (--manual): no Pico connection. At each step it pauses and you
-         type the logger reading in yourself.
+  auto   (default): talks to the Pico over USB-serial. Needs --pico-port
+         (find it with `ls /dev/cu.usbmodem*`).
+  manual (--manual): no Pico connection, single load only. At each step it
+         pauses and you type the logger reading in yourself.
 
 The supply side reuses control_supply_rs232.py: RS-232, pyvisa-py backend,
 9600 baud, 8 data bits, no parity, 2 stop bits (E3648A fixed), "select"
@@ -35,8 +43,8 @@ is turned OFF at the end unless --leave-on is given.
 Install: pip install pyvisa pyvisa-py pyserial
 
 Examples:
-  python dropout_sweep.py --pico-port /dev/cu.usbserial-YYYY --load-code 0
-  python dropout_sweep.py --pico-port /dev/cu.usbserial-YYYY --load-code 1 --down
+  python dropout_sweep.py --pico-port /dev/cu.usbmodem101 --load-codes 1,2,4,6,12,14,15 --vin-start 1.0 --vin-stop 1.8 --step 0.01 --down
+  python dropout_sweep.py --pico-port /dev/cu.usbmodem101 --load-code 1 --down
   python dropout_sweep.py --manual --load-code 0
   python dropout_sweep.py --port /dev/cu.usbserial-BG04DBY1 --pico-port /dev/cu.usbmodem11201 --vin-start 1.0 --vin-stop 1.8 --step 0.01 --dwell 0.5 --down
 """
@@ -51,6 +59,8 @@ from datetime import datetime
 
 import pyvisa
 import serial
+
+from capture_load_regulation import MAX_SAFE_CODE, Pico, parse_codes
 
 
 class Supply:
@@ -99,36 +109,6 @@ class Supply:
                 break
             errs.append(e)
         return errs
-
-
-READ_RE = re.compile(
-    r"v_out:\s*([0-9.]+).*?v_bgr:\s*([0-9.]+).*?v_ota:\s*([0-9.]+)"
-)
-
-# sets the pico at load code 9 (20mA output load)
-def pico_write(ser):
-    ser.reset_input_buffer()
-    ser.write(b"i1\r\n")
-
-def pico_read(ser, timeout=3.0):
-    """Send 'r' to the Pico logger and parse its single-read line.
-
-    Returns (v_out, v_bgr, v_ota) or None on timeout / no match.
-    """
-    ser.reset_input_buffer()
-    ser.write(b"r\r\n")
-    deadline = time.time() + timeout
-    buf = b""
-    while time.time() < deadline:
-        chunk = ser.read(256)
-        if chunk:
-            buf += chunk
-            m = READ_RE.search(buf.decode(errors="ignore"))
-            if m:
-                return tuple(float(x) for x in m.groups())
-        else:
-            time.sleep(0.05)
-    return None
 
 
 def manual_read(vin):
@@ -208,7 +188,16 @@ def main():
     p.add_argument("--manual", action="store_true",
                    help="no Pico connection; type each logger reading in by hand")
     p.add_argument("--load-code", type=int, default=0,
-                   help="Pico load-bank code in effect (recorded only; this script does not set it)")
+                   help="single load-bank code (used when --load-codes is not given); "
+                        "set on the Pico unless --manual")
+    p.add_argument("--load-codes", default=None,
+                   help="sweep VIN at each of these load codes, e.g. '1,2,4,6,12,14,15' "
+                        "(1.2, 4.9, 9.7, 14.4, 19.1, 23.6, 24.9 mA). One CSV, load_code column. "
+                        "Readings via the Pico 'l<code>' command (VOUT to 6 decimals).")
+    p.add_argument("--load-settle", type=float, default=1.0,
+                   help="wait after switching the load code, at the top VIN (s)")
+    p.add_argument("--allow-high", action="store_true",
+                   help=f"allow load codes > {MAX_SAFE_CODE} (31.6 ohm branch, ~38-63 mA)")
     p.add_argument("--out", default=None,
                    help="CSV output path (default dropout_sweep_YYYYMMDD-HHMMSS.csv)")
     p.add_argument("--leave-on", action="store_true",
@@ -220,6 +209,15 @@ def main():
               "~90 ms to settle and the LDO ~200 ms at light load. "
               "Using 0.2 s.")
         args.dwell = 0.2
+
+    codes = parse_codes(args.load_codes) if args.load_codes else [args.load_code]
+    if any(not 0 <= c <= 31 for c in codes):
+        sys.exit("Load codes must be 0-31.")
+    if any(c > MAX_SAFE_CODE for c in codes) and not args.allow_high:
+        sys.exit(f"Codes > {MAX_SAFE_CODE} use the 31.6 ohm branch (~38-63 mA), beyond what this "
+                 "LDO has been tested at. Add --allow-high if you're sure.")
+    if args.manual and len(codes) > 1:
+        sys.exit("--load-codes needs the Pico connection (not --manual).")
 
     if not args.manual and not args.pico_port:
         sys.exit("Give --pico-port for the Pico logger, or --manual to type "
@@ -250,67 +248,83 @@ def main():
     print("Supply:", sup.q("*IDN?"))
 
     # --- Pico logger (plain serial, auto mode only) ---
-    ser = None
+    pico = None
     if not args.manual:
-        try:
-            ser = serial.Serial(args.pico_port, args.pico_baud, timeout=0.2)
-        except serial.SerialException as e:
-            sys.exit(f"Could not open Pico port {args.pico_port}: {e}\n"
-                     "Find it with `ls /dev/cu.usbserial*`, or use --manual.")
-        print(f"Pico logger on {args.pico_port} at {args.pico_baud} baud")
+        pico = Pico(args.pico_port)        # exits with a hint if the port is busy
+        print(f"Pico logger on {args.pico_port}")
 
     steps = vin_steps(args.vin_start, args.vin_stop, args.step, args.down)
+    v_top = max(steps)
     print(f"Sweeping VIN {steps[0]:.2f} -> {steps[-1]:.2f} V in {args.step:.2f} V "
-          f"steps, dwell {args.dwell} s, load code {args.load_code} "
-          f"(recorded only — set it on the Pico first)")
-    print("vin_set,vin_meas,i_mA,v_out,v_bgr,v_ota,dropout_V")
+          f"steps, dwell {args.dwell} s, load codes {codes}")
 
     rows = []
     fieldnames = ["vin_set", "vin_meas", "i_supply_mA", "v_out", "v_bgr",
-                  "v_ota", "dropout_V", "load_code"]
+                  "v_ota", "dropout_V", "load_code", "r_load_ohm", "i_load_mA"]
     try:
         with open(out_path, "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=fieldnames)
             w.writeheader()
-            sup.set_output(1, steps[0], args.i1)
+            if pico is not None:
+                # make sure the Pico answers before powering anything (load -> first code)
+                pico.load_row(codes[0])
+                print(f"Pico answering (load code {codes[0]})")
+            sup.set_output(1, v_top, args.i1)
             sup.output(True)
             print("Output ON")
 
-            # set pico output load
-            pico_write(ser)
-            print("Pico load SET")
-            v_out, v_bgr, v_ota = pico_read(ser)
-            print(f"{v_out:.4f},{v_bgr:.4f},{v_ota:.4f}")
-
-            for vin in steps:
-                sup.set_output(1, vin, args.i1)
+            for code in codes:
+                # switch the load at the top of the VIN range, then let it settle
+                sup.set_output(1, v_top, args.i1)
                 time.sleep(args.dwell)
-                if args.manual:
-                    reading = manual_read(vin)
-                else:
-                    reading = pico_read(ser)
+                r_ohm = None
+                if pico is not None:
+                    _, r_ohm, *_ = pico.load_row(code)
+                    time.sleep(args.load_settle)
+                print(f"\n== load code {code}"
+                      + (f" ({r_ohm:g} ohm)" if r_ohm else " (set by hand, --manual)"))
+                print("vin_set,v_out,v_bgr,v_ota,i_load_mA,dropout_V")
+
+                for vin in steps:
+                    sup.set_output(1, vin, args.i1)
+                    time.sleep(args.dwell)
+                    i_ma = float("nan")
+                    if args.manual:
+                        reading = manual_read(vin)
+                    else:
+                        try:
+                            # re-sending the same code doesn't change the load; it returns a
+                            # fresh 4-sample-average reading with VOUT to 6 decimals
+                            _, r_ohm, v_out, v_bgr, v_ota, _ = pico.load_row(code)
+                            reading = (v_out, v_bgr, v_ota)
+                        except RuntimeError as e:
+                            print(f"  no Pico reading at VIN={vin}: {e}")
+                            reading = None
                     if reading is None:
-                        print(f"  no Pico reading at VIN={vin} "
-                              "(check port/baud, or use --manual)")
-                if reading is None:
-                    v_out = v_bgr = v_ota = float("nan")
-                else:
-                    v_out, v_bgr, v_ota = reading
-                row = {
-                    "vin_set": vin,
-                    "v_out": round(v_out, 6),
-                    "v_bgr": round(v_bgr, 6),
-                    "v_ota": round(v_ota, 6),
-                    "dropout_V": round(vin - v_out, 4)
-                    if v_out == v_out else float("nan"),
-                    "load_code": args.load_code,
-                }
-                rows.append(row)
-                w.writerow(row)
-                f.flush()
-                print(f"{vin:.2f},"
-                      f"{v_out:.4f},{v_bgr:.4f},{v_ota:.4f},"
-                      f"{row['dropout_V']:.4f}")
+                        v_out = v_bgr = v_ota = float("nan")
+                    else:
+                        v_out, v_bgr, v_ota = reading
+                        if r_ohm and r_ohm != float("inf"):
+                            i_ma = v_out / r_ohm * 1e3
+                        elif r_ohm == float("inf"):
+                            i_ma = 0.0
+                    row = {
+                        "vin_set": vin,
+                        "v_out": round(v_out, 6),
+                        "v_bgr": round(v_bgr, 6),
+                        "v_ota": round(v_ota, 6),
+                        "dropout_V": round(vin - v_out, 4)
+                        if v_out == v_out else float("nan"),
+                        "load_code": code,
+                        "r_load_ohm": r_ohm if r_ohm is not None else "",
+                        "i_load_mA": round(i_ma, 4) if i_ma == i_ma else "",
+                    }
+                    rows.append(row)
+                    w.writerow(row)
+                    f.flush()
+                    print(f"{vin:.2f},{v_out:.6f},{v_bgr:.6f},{v_ota:.6f},"
+                          f"{i_ma:.3f},{row['dropout_V']:.4f}")
+                sup.set_output(1, v_top, args.i1)   # back to the top before the next code
     except KeyboardInterrupt:
         print("\nInterrupted — turning output off.")
     finally:
@@ -325,11 +339,24 @@ def main():
         except Exception:
             pass
         inst.close()
-        if ser is not None:
-            ser.close()
+        if pico is not None:
+            try:
+                pico.load_row(1)
+                print("Pico load back to code 1 (~1.2 mA)")
+            except Exception as e:
+                print(f"Could not reset Pico load: {e}")
+            pico.close()
 
     print(f"\nSaved {len(rows)} rows to {out_path}")
-    res = dropout_analysis(rows)
+    for code in codes:
+        sub = [r for r in rows if r["load_code"] == code]
+        if not sub:
+            continue
+        print(f"code {code}: ", end="")
+        report(dropout_analysis(sub))
+
+
+def report(res):
     if res is None:
         print("Not enough good readings to find the knee.")
     elif res["knee_vin"] is None:
