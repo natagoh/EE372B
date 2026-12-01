@@ -18,9 +18,13 @@ What the captures contain (checked from the data)
     1.40 mV/mA load regulation. The load current itself was not recorded.
   * ch1 is not used: flat 6.2 V in load_step_*, and in load_trans_10uF it only
     flickers between 0 and -0.16 V (one scope LSB) with no relation to the step.
-  * The scope's vertical range clipped the peaks: the top value (1.769 V) and the
-    bottom value (0.350 V) repeat over many samples in every file. True overshoot /
-    undershoot are larger than shown. Clip levels are drawn as dashed grey lines.
+  * Flat TOPS (~1.769 V) are real: on load release VOUT is pinned just below VIN. A
+    0.2 V/div capture (range 0.4-2.0 V, no samples at the range ends) peaks at the same
+    1.769 V with the same plateau.
+  * Flat BOTTOMS at exactly 0.350 V in load_step_1nF..11uF are probably scope clipping:
+    the unclipped load_step_snubber124_wide.csv (0.25 V/div, 0.1-2.1 V) dips to a
+    ROUNDED minimum of ~0.30 V, so the true load-on dips there are likely deeper.
+    Both plots carry a footnote saying so.
   * load_step_* sample every 500 us: the 10-20 ms recoveries (and the ringing with
     10-11 uF) are resolved, the sub-ms edges are not. Load toggles every 100 ms.
 """
@@ -36,25 +40,47 @@ from matplotlib.ticker import MaxNLocator
 
 from matplotlib.lines import Line2D
 
-from plot_style import (GRID, HERE, PLOTS_DIR, SERIES, TEXT_2, apply_style, axis_labels,
+from plot_style import (add_style_args, GRID, HERE, PLOTS_DIR, SERIES, TEXT_2, apply_style, axis_labels,
                         helvetica_bold, legend_box, new_figure, ramp_for, save_figure,
                         title_block)
 
 CLIP_GREY = "#9c9c9c"
 COUT_FILES = ["load_step_1nF.csv", "load_step_100nF.csv", "load_step_1uF.csv",
-              "load_step_10uF.csv", "load_step_11uF.csv"]
+              "load_step_10uF.csv", "load_step_11uF.csv",
+              # 0.25 V/div capture; load_step_snubber124.csv was taken at a ~1.18-1.26 V
+              # range and really clipped (83 samples at the ADC range ends)
+              "load_step_snubber124_wide.csv"]
+# load-release detail captures (25 us/sample) besides load_trans_10uF.csv:
+# file -> (subtitle C_OUT label, output plot name)
+CLIP_NOTE = ("Flat bottoms at 0.35 V (1 nF-11 " + r"$\mathrm{\mu}$" + "F captures) are probably scope clipping; "
+             "the unclipped snubber capture dips to ~0.30 V.")
+DETAIL_CAPTURES = {
+    # 0.2 V/div capture (no clipping); load_trans_snubber124.csv is the earlier 0.1 V/div
+    # capture whose overshoot clipped at 1.60 V
+    "load_trans_snubber124_wide.csv":
+        (r"$C_{\mathrm{OUT}}$ = 100 nF ‖ (10 $\mathrm{\mu}$F + 124 Ω)", "load_transient_snubber124"),
+}
+# captures not named load_step_<value>F.csv: file -> panel / legend label
+EXTRA_LABELS = {
+    "load_step_snubber124_wide.csv":
+        r"$C_{\mathrm{OUT}}$ = 100 nF ‖ (10 $\mathrm{\mu}$F + 124 Ω)",
+}
 
 
 def read_vout(path):
     with open(path, newline="") as fh:
-        rows = list(csv.reader(fh))[1:]
+        rows = [r for r in csv.reader(fh) if r and not r[0].startswith("#")][1:]
     t = [float(r[0]) * 1e3 for r in rows]          # ms
     v = [float(r[2]) for r in rows]                # ch2 = VOUT
     return t, v
 
 
 def clip_levels(v, min_repeats=2):
-    """Top/bottom values that repeat at the extremes = scope range limits (or None)."""
+    """Scope range limits, if known. Repeated extreme values are NOT evidence of clipping
+    here (VOUT is physically pinned near VIN on load release), and the CSVs don't keep
+    the raw ADC codes, so no clipping is inferred: returns (None, None).
+    capture_load_transient.py reports real range-end samples when it captures."""
+    return None, None
     hi, lo = max(v), min(v)
     return (hi if v.count(hi) >= min_repeats else None,
             lo if v.count(lo) >= min_repeats else None)
@@ -70,7 +96,7 @@ def draw_clips(ax, top, bot, x_text):
                     fontsize=7.5, color=TEXT_2)
 
 
-def plot_detail(path, out_dir, show):
+def plot_detail(path, out_dir, show, cout_label=None, name="load_transient"):
     t, v = read_vout(path)
     top, bot = clip_levels(v)
     i0 = next(i for i in range(1, len(v)) if v[i] - v[i - 1] > 0.05)   # step instant
@@ -90,31 +116,38 @@ def plot_detail(path, out_dir, show):
                 textcoords="offset points", ha="right", va="top", fontsize=8.5)
     ax.annotate(f"{v[i_min]:.2f} V", (x[i_min], v[i_min]), xytext=(8, 0),
                 textcoords="offset points", ha="left", va="center", fontsize=8.5)
-    ax.annotate(f"≥ +{(top - before) * 1e3:.0f} mV (clipped)", (x[i0 + 4], top),
-                xytext=(10, -34), textcoords="offset points", ha="left", va="top",
-                fontsize=8.5)
+    i_pk = max(range(i0, len(v)), key=lambda i: v[i])
+    import plot_style
+    sep = "\n" if plot_style.IEEE else " "     # two lines at IEEE column width
+    ax.annotate(f"+{(v[i_pk] - before) * 1e3:.0f} mV{sep}(peak {v[i_pk]:.2f} V)",
+                (x[i_pk], v[i_pk]), textcoords="data", ha="left", va="center", fontsize=8.5,
+                # under the plateau, right after the edge: empty in every capture
+                xytext=(x[i0] + 0.6, before + 0.72 * (v[i_pk] - before)))
 
     span = max(v) - min(v)
     ax.set_ylim(min(v) - 0.08 * span, max(v) + 0.1 * span)
     ax.set_xlim(x[0], x[-1])
     ax.xaxis.set_major_locator(MaxNLocator(nbins=10))
     axis_labels(ax, "Time from load step (ms)", r"$\mathbf{V_{OUT}}$ (V)")
+    dt_us = (t[1] - t[0]) * 1e3
     title_block(ax, "LDO load transient",
-                r"$C_{\mathrm{OUT}}$ = 10 $\mathrm{\mu}$F, load released (~20 mA $\rightarrow$ "
-                r"~1.2 mA), scope at 25 $\mathrm{\mu}$s/sample")
-    fig.text(0.01, 0.01, f"source: {os.path.basename(path)} (ch2)", fontsize=7, color=TEXT_2)
-    save_figure(fig, "load_transient", out_dir, show)
+                (cout_label or r"$C_{\mathrm{OUT}}$ = 10 $\mathrm{\mu}$F")
+                + r", load released (~20 mA $\rightarrow$ ~1.2 mA), scope at "
+                + f"{dt_us:.0f} " + r"$\mathrm{\mu}$s/sample")
+    fig.text(0.01, 0.01, f"source: {os.path.basename(path)}", fontsize=7, color=TEXT_2)
+    save_figure(fig, name, out_dir, show)
 
     print(f"\n== {os.path.basename(path)}")
     print(f"   VOUT before {before:.4f} V (heavy load), after {after:.4f} V (light load), "
           f"DC step {(after - before) * 1e3:+.1f} mV")
-    if top is not None:
-        print(f"   overshoot >= {(top - before) * 1e3:.0f} mV: {len(clip_t)} samples at the "
-              f"{top:.4f} V range limit, between t = {clip_t[0]:.2f} and {clip_t[-1]:.2f} ms")
+    print(f"   overshoot +{(v[i_pk] - before) * 1e3:.0f} mV: peak {v[i_pk]:.4f} V at "
+          f"t = {x[i_pk]:.2f} ms")
     print(f"   undershoot to {v[i_min]:.4f} V at t = {x[i_min]:.2f} ms")
 
 
 def cout_label(name):
+    if name in EXTRA_LABELS:
+        return EXTRA_LABELS[name]
     m = re.search(r"_([\d.]+)([pnum]?F)\.csv$", name)
     val, unit = m.group(1), m.group(2).replace("u", r"$\mathrm{\mu}$")
     return rf"$C_{{\mathrm{{OUT}}}}$ = {val} {unit}"
@@ -157,8 +190,7 @@ def plot_cout(paths, out_dir, show, ncols=3):
         hi = st.median([vv for vv in v if vv > 1.21])
         lo_ = st.median([vv for vv in v if 1.17 < vv < 1.205])
         print(f"   {os.path.basename(p):22s} light {hi:.4f} V, heavy {lo_:.4f} V, "
-              f"step {(hi - lo_) * 1e3:.1f} mV; clipped samples top "
-              f"{v.count(top) if top else 0}, bottom {v.count(bot) if bot else 0}")
+              f"step {(hi - lo_) * 1e3:.1f} mV; VOUT range {min(v):.3f}-{max(v):.3f} V")
     for ax in flat[len(data):]:          # spare grid cell: leave blank
         ax.axis("off")
     ax0 = flat[0]
@@ -182,16 +214,24 @@ def plot_cout(paths, out_dir, show, ncols=3):
     fig.text(0.5, 0.925, r"load toggling ~1.2 mA $\leftrightarrow$ ~20 mA every 100 ms, "
              r"scope at 500 $\mathrm{\mu}$s/sample", ha="center", va="top", fontsize=8.5,
              color=TEXT_2)
+    fig.text(0.01, 0.034, CLIP_NOTE, fontsize=7, color=TEXT_2)
     fig.text(0.01, 0.012, "source: " + ", ".join(os.path.basename(p) for p in paths),
              fontsize=7, color=TEXT_2)
     save_figure(fig, "load_step_cout", out_dir, show, tight=False)
 
 
 def first_load_on(t, v):
-    """Time of the first load-application edge: VOUT drops > 0.1 V in one sample
-    from its light-load level (> 1.21 V)."""
-    for i in range(1, len(v)):
-        if v[i - 1] - v[i] > 0.1 and v[i - 1] > 1.21:
+    """Time of the first load-application edge: the first falling crossing of the midpoint
+    between the light-load and heavy-load VOUT levels (90th / 10th percentiles). Scales
+    with the capture, so it works for 1 V dips and for ~30 mV steps alike. Assumes the
+    capture starts at light load (true for every load_step_* file)."""
+    s = sorted(v)
+    hi, lo = s[int(0.9 * (len(s) - 1))], s[int(0.1 * (len(s) - 1))]
+    mid = (hi + lo) / 2
+    dt = t[1] - t[0]
+    hold = max(3, int(round(1.5 / dt)))   # must stay below mid >= 1.5 ms (t in ms): not noise
+    for i in range(1, len(v) - hold):
+        if v[i - 1] >= mid > v[i] and all(x < mid for x in v[i:i + hold]):
             return t[i - 1]
     raise SystemExit("no load-on edge found")
 
@@ -226,21 +266,22 @@ def plot_cout_overlay(paths, out_dir, show):
     ax.set_ylim(min(all_v) - 0.05 * span, max(all_v) + 0.08 * span)
     ax.set_xlim(lo_x, hi_x)
     ax.xaxis.set_major_locator(MaxNLocator(nbins=10))
+    ax.yaxis.set_major_locator(MaxNLocator(nbins=6, steps=[1, 2, 5, 10]))
     ax.yaxis.set_major_formatter(lambda y, _: f"{y:.1f}")
     axis_labels(ax, "Time from first load step (ms)", r"$\mathbf{V_{OUT}}$ (V)")
     title_block(ax, "LDO load steps vs output capacitance",
                 r"load toggling ~1.2 mA $\leftrightarrow$ ~20 mA every 100 ms, "
                 r"scope at 500 $\mathrm{\mu}$s/sample")
-    # legend in the quiet stretch between the load-on edge at 200 ms and release at 300 ms
-    x_anchor = (215 - lo_x) / (hi_x - lo_x)
+    # legend in the quiet stretch after the first load-on recovery (~30-90 ms)
+    x_anchor = (30 - lo_x) / (hi_x - lo_x)
     legend_box(ax, entries, names, loc="lower left", bbox_to_anchor=(x_anchor, 0.03))
     shifts = ", ".join(f"{e:+.1f}" for *_, e in data)
-    fig.text(0.01, 0.035, "dashed grey: scope range limits (peaks clipped). Separate captures, "
-             f"each shifted so its first load-on edge is at t = 0 (shifts {shifts} ms).",
-             fontsize=7, color=TEXT_2)
+    fig.text(0.01, 0.058, "Separate captures, each shifted so its first load-on edge is at "
+             f"t = 0 (shifts {shifts} ms).", fontsize=7, color=TEXT_2)
+    fig.text(0.01, 0.035, CLIP_NOTE, fontsize=7, color=TEXT_2)
     fig.text(0.01, 0.01, "source: " + ", ".join(os.path.basename(p) for p in paths),
              fontsize=7, color=TEXT_2)
-    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.tight_layout(rect=(0, 0.075, 1, 1))
     save_figure(fig, "load_step_cout_overlay", out_dir, show, tight=False)
 
 
@@ -250,10 +291,16 @@ def main():
                     help="high-resolution capture (default load_trans_10uF.csv)")
     ap.add_argument("--out", default=PLOTS_DIR, help="output folder")
     ap.add_argument("--show", action="store_true", help="open plot windows too")
+    add_style_args(ap)
     args = ap.parse_args()
-    apply_style(args.show)
+    apply_style(args.show, ieee=args.ieee)
 
     plot_detail(args.detail, args.out, args.show)
+    # same plot for each other load-release detail capture
+    for fname, (label, name) in DETAIL_CAPTURES.items():
+        p = os.path.join(HERE, fname)
+        if os.path.exists(p):
+            plot_detail(p, args.out, args.show, cout_label=label, name=name)
     paths = [os.path.join(HERE, f) for f in COUT_FILES if os.path.exists(os.path.join(HERE, f))]
     if paths:
         plot_cout(paths, args.out, args.show)

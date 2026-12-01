@@ -39,7 +39,7 @@ from collections import defaultdict
 from matplotlib.lines import Line2D
 from matplotlib.ticker import MaxNLocator
 
-from plot_style import (HERE, PLOTS_DIR, SERIES, TEXT_2, apply_style, axis_labels,
+from plot_style import (add_style_args, HERE, PLOTS_DIR, SERIES, TEXT_2, apply_style, axis_labels,
                         legend_box, new_figure, newest, ramp_for, save_figure, tick_format,
                         title_block)
 
@@ -287,6 +287,7 @@ def main():
     ap.add_argument("--regulating-only", action="store_true",
                     help="leave out rows marked regulating=False (no load, dropout) entirely, "
                          "zooming in on the regulating range")
+    add_style_args(ap)
     args = ap.parse_args()
 
     srcs = args.csv or sorted(glob.glob(os.path.join(HERE, "loadreg_*.csv")))
@@ -295,7 +296,7 @@ def main():
         srcs = [p] if p else []
     if not srcs:
         raise SystemExit("No loadreg_*.csv or psrr_*.csv found; pass a CSV.")
-    apply_style(args.show)
+    apply_style(args.show, ieee=args.ieee)
 
     loaded = []
     kinds = set()

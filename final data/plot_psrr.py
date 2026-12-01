@@ -42,7 +42,7 @@ from collections import defaultdict
 from matplotlib.lines import Line2D
 from matplotlib.ticker import EngFormatter
 
-from plot_style import (PLOTS_DIR, TEXT_2, GRID, apply_style, axis_labels, legend_box,
+from plot_style import (add_style_args, PLOTS_DIR, TEXT_2, GRID, apply_style, axis_labels, legend_box,
                         new_figure, newest, ramp_for, save_figure, source_note,
                         title_block)
 
@@ -178,7 +178,16 @@ def plot(groups, has_corr, src, out_dir, show):
     entries.append(Line2D([], [], ls="none", marker="v", ms=5, mfc="none", mec=TEXT_2,
                           mew=1.0))
     names.append(r"lower bound ($V_{\mathrm{OUT}}$ near noise floor)")
-    legend_box(ax, entries, names, loc="lower right")
+    import plot_style
+    if plot_style.IEEE:
+        # column width: compact 2-column legend in the empty upper-left corner (lower right
+        # would cover the 151 kHz notch); the lower-bound meaning goes in the caption
+        names[-1] = "lower bound"
+        legend_box(ax, entries, names, loc="upper left", fontsize=5, ncol=2,
+                   handlelength=1.3, columnspacing=0.8, handletextpad=0.4, borderpad=0.3,
+                   labelspacing=0.2)
+    else:
+        legend_box(ax, entries, names, loc="lower right")
     source_note(fig, src)
     save_figure(fig, "psrr", out_dir, show)
 
@@ -212,12 +221,13 @@ def main():
     ap.add_argument("--no-flag", action="store_true",
                     help="plot every point as measured (no lower-bound / spike heuristics)")
     ap.add_argument("--show", action="store_true", help="open a plot window too")
+    add_style_args(ap)
     args = ap.parse_args()
 
     src = args.csv or newest("psrr_*.csv")
     if not src:
         raise SystemExit("No psrr_*.csv found next to this script; pass one as an argument.")
-    apply_style(args.show)
+    apply_style(args.show, ieee=args.ieee)
 
     groups, has_corr = load_csv(src)
     classify(groups, use_flags=not args.no_flag)

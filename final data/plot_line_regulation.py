@@ -39,7 +39,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.ticker import MaxNLocator
 
-from plot_style import (GRID, HERE, MARKERS, PLOTS_DIR, TEXT_2, apply_style, axis_labels,
+from plot_style import (add_style_args, GRID, HERE, MARKERS, PLOTS_DIR, TEXT_2, apply_style, axis_labels,
                         legend_box, new_figure, ramp_for, save_figure, tick_format,
                         title_block)
 
@@ -59,9 +59,33 @@ QUANTITIES = [
 XLABEL = r"Input voltage $\mathbf{V_{IN}}$ (V)"
 
 
-def load(path):
+def load_multi(path):
+    """Multi-load CSV (dropout_sweep.py --load-codes): one series per load_code,
+    labelled with the measured load current at the top of the VIN sweep.
+    Returns [(order_mA, label, pts)], or None for an old-format file."""
     with open(path, newline="") as fh:
         rows = [r for r in csv.DictReader(fh)]
+    if not rows or not rows[0].get("i_load_mA"):
+        return None
+    out = []
+    for c in sorted({r["load_code"] for r in rows}, key=int):
+        sub = [r for r in rows if r["load_code"] == c]
+        top = max(sub, key=lambda r: float(r["vin_set"]))
+        try:
+            i_ma = float(top["i_load_mA"])
+        except ValueError:
+            i_ma = float("nan")
+        label = "no load" if i_ma == 0 else f"{i_ma:.2f} mA load"
+        out.append((i_ma, label, _points(sub)))
+    return out
+
+
+def load(path):
+    with open(path, newline="") as fh:
+        return _points([r for r in csv.DictReader(fh)])
+
+
+def _points(rows):
     pts = []
     for r in rows:
         try:
@@ -113,10 +137,9 @@ def style_axes(ax, ys, key_label):
 def draw(ax, series, key, colors):
     ys = []
     for k, ((label, pts, _), c) in enumerate(zip(series, colors)):
-        mk = MARKERS[k % len(MARKERS)]
-        filled = k == 0
-        ax.plot([p["vin"] for p in pts], [p[key] for p in pts], "-" + mk, lw=1.2, ms=4.5,
-                color=c, mfc=c if filled else "none", mec=c, mew=1.1, zorder=4 + k)
+        # plain filled dots for every load: colour alone identifies the load
+        ax.plot([p["vin"] for p in pts], [p[key] for p in pts], "-o", lw=1.2, ms=3,
+                color=c, mfc=c, mec=c, zorder=4 + k)
         ys += [p[key] for p in pts]
     return ys
 
@@ -124,9 +147,7 @@ def draw(ax, series, key, colors):
 def legend_entries(series, colors):
     entries, names = [], []
     for k, ((label, _, _), c) in enumerate(zip(series, colors)):
-        mk = MARKERS[k % len(MARKERS)]
-        entries.append(Line2D([], [], color=c, lw=1.2, marker=mk, ms=5,
-                              mfc=c if k == 0 else "none", mec=c, mew=1.1))
+        entries.append(Line2D([], [], color=c, lw=1.2, marker="o", ms=4, mfc=c, mec=c))
         names.append(label)
     return entries, names
 
@@ -140,7 +161,7 @@ def plot_vout(series, out_dir, show):
     axis_labels(ax, XLABEL, QUANTITIES[0][1])
     title_block(ax, "LDO line regulation", "ADS1220 readings, VIN swept 1.8 V to 1.0 V")
     legend_box(ax, *legend_entries(series, colors), loc="lower right")
-    fig.text(0.01, 0.01, "source: " + ", ".join(os.path.basename(s) for *_, s in series),
+    fig.text(0.01, 0.01, "source: " + ", ".join(dict.fromkeys(os.path.basename(s) for *_, s in series)),
              fontsize=7, color=TEXT_2)
     save_figure(fig, "line_regulation", out_dir, show)
 
@@ -161,7 +182,7 @@ def plot_all(series, out_dir, show):
     title_block(axes[0], "LDO voltages vs input voltage",
                 "ADS1220 readings, VIN swept 1.8 V to 1.0 V")
     legend_box(axes[0], *legend_entries(series, colors), loc="lower right")
-    fig.text(0.01, 0.005, "source: " + ", ".join(os.path.basename(s) for *_, s in series),
+    fig.text(0.01, 0.005, "source: " + ", ".join(dict.fromkeys(os.path.basename(s) for *_, s in series)),
              fontsize=7, color=TEXT_2)
     save_figure(fig, "line_regulation_all", out_dir, show, tight=False)
 
@@ -176,18 +197,29 @@ def main():
     ap.add_argument("--drop-pct", type=float, default=1.0,
                     help="VOUT drop (%% of its 1.8 V value) that defines the dropout point")
     ap.add_argument("--show", action="store_true", help="open plot windows too")
+    add_style_args(ap)
     args = ap.parse_args()
 
-    srcs = args.csv or [os.path.join(HERE, f) for f in DEFAULT_FILES]
+    if args.csv:
+        srcs = args.csv
+    else:   # newest multi-load dropout sweep if there is one, else the Nov 21 pair
+        import glob
+        multi = [f for f in sorted(glob.glob(os.path.join(HERE, "dropout_sweep_*.csv")),
+                                   key=os.path.getmtime) if load_multi(f)]
+        srcs = [multi[-1]] if multi else [os.path.join(HERE, f) for f in DEFAULT_FILES]
     for s in srcs:
         if not os.path.exists(s):
             raise SystemExit(f"{s} not found")
-    apply_style(args.show)
+    apply_style(args.show, ieee=args.ieee)
 
     loaded = []
     for s in srcs:
-        order, label = series_info(s)
-        loaded.append((order, label, load(s), s))
+        multi = load_multi(s)
+        if multi:
+            loaded += [(order, label, pts, s) for order, label, pts in multi]
+        else:
+            order, label = series_info(s)
+            loaded.append((order, label, load(s), s))
     loaded.sort(key=lambda t: t[0])
     series = [(label, pts, s) for _, label, pts, s in loaded]
 

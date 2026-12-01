@@ -37,10 +37,31 @@ def ramp_for(n):
     """n colours from RAMP, spread over its full range, in order (light -> dark)."""
     if n == 1:
         return [SERIES]
-    return [RAMP[round(i * (len(RAMP) - 1) / (n - 1))] for i in range(n)]
+    if n <= len(RAMP):
+        return [RAMP[round(i * (len(RAMP) - 1) / (n - 1))] for i in range(n)]
+    # more series than ramp stops: interpolate, so no two series share a colour
+    # (neighbours get close in colour - pair them with distinct markers)
+    rgb = [tuple(int(h[k:k + 2], 16) for k in (1, 3, 5)) for h in RAMP]
+    out = []
+    for i in range(n):
+        pos = i * (len(rgb) - 1) / (n - 1)
+        j = min(int(pos), len(rgb) - 2)
+        f = pos - j
+        c = [round(a + (b - a) * f) for a, b in zip(rgb[j], rgb[j + 1])]
+        out.append("#%02x%02x%02x" % tuple(c))
+    return out
 
 
 _BOLD = None
+IEEE = False            # set by apply_style(ieee=True): SciencePlots 'science' + 'ieee'
+_DECOR = []             # title/subtitle artists, dropped in IEEE mode (captions carry them)
+
+
+def add_style_args(ap):
+    """Add --ieee to a script's argparse (IEEE/SciencePlots version -> plots/ieee/)."""
+    ap.add_argument("--ieee", action="store_true",
+                    help="IEEE style (SciencePlots science+ieee): column-width figure, serif "
+                         "fonts, no title; written to plots/ieee/")
 
 
 def helvetica_bold():
@@ -51,6 +72,8 @@ def helvetica_bold():
     registered. Nothing is copied into this project. Falls back to the default
     bold if fontTools or the system font is missing."""
     global _BOLD
+    if IEEE:
+        return FontProperties(family="serif")
     if _BOLD is not None:
         return _BOLD
     ttc = "/System/Library/Fonts/Helvetica.ttc"
@@ -68,10 +91,21 @@ def helvetica_bold():
     return _BOLD
 
 
-def apply_style(show=False):
-    """Set the shared rcParams. Call before creating any figure."""
+def apply_style(show=False, ieee=False):
+    """Set the shared rcParams. Call before creating any figure.
+    ieee=True: SciencePlots 'science' + 'ieee' (+ 'no-latex': labels use unicode such as
+    µ, Ω and ‖ that a LaTeX build would reject), Times-like serif text and math."""
+    global IEEE
     if not show:
         matplotlib.use("Agg")
+    if ieee:
+        import scienceplots  # noqa: F401  (registers the styles)
+        IEEE = True
+        plt.style.use(["science", "ieee", "no-latex"])
+        plt.rcParams.update({"font.family": "serif",
+                             "font.serif": ["Times New Roman", "Times", "STIXGeneral"],
+                             "mathtext.fontset": "stix", "axes.unicode_minus": False})
+        return
     helvetica_bold()   # registers the Bold face so mathtext bold can find it too
     plt.rcParams.update({
         "font.family": "Helvetica", "font.size": 10,
@@ -97,6 +131,12 @@ def new_figure(figsize=(7, 4.8)):
 
 def axis_labels(ax, xlabel, ylabel):
     """Bold Helvetica axis titles (mathtext like $V_{\\mathrm{OUT}}$ allowed)."""
+    if IEEE:   # $\mathbf{V_{OUT}}$ -> $V_{\mathrm{OUT}}$ (italic symbol, upright subscript)
+        import re
+        fix = lambda s: re.sub(r"\\mathbf\{(\w)_\{(\w+)\}\}", r"\1_{\\mathrm{\2}}", s)
+        ax.set_xlabel(fix(xlabel))
+        ax.set_ylabel(fix(ylabel))
+        return
     bold = helvetica_bold()
     ax.set_xlabel(xlabel, fontproperties=bold, fontsize=10.5)
     ax.set_ylabel(ylabel, fontproperties=bold, fontsize=10.5)
@@ -104,16 +144,26 @@ def axis_labels(ax, xlabel, ylabel):
 
 def title_block(ax, title, subtitle=None):
     """Bold centred title with an optional grey centred subtitle under it."""
+    if IEEE:            # IEEE figures carry title/subtitle in the caption
+        return
     ax.set_title(title, loc="center", fontproperties=helvetica_bold(), fontsize=13,
                  color=TEXT, pad=18 if subtitle else 8)
     if subtitle:
-        ax.text(0.5, 1.02, subtitle, ha="center", transform=ax.transAxes,
-                fontsize=8.5, color=TEXT_2)
+        _DECOR.append(ax.text(0.5, 1.02, subtitle, ha="center", transform=ax.transAxes,
+                              fontsize=8.5, color=TEXT_2))
 
 
 def legend_box(ax, handles, labels, loc="lower right", **kw):
     """One framed legend box inside the plot (square corners, black edge).
     Extra keyword args (e.g. bbox_to_anchor) go to ax.legend."""
+    if IEEE:
+        opts = dict(frameon=True, fancybox=False, framealpha=1.0, fontsize=6,
+                    handlelength=1.8, borderpad=0.35, labelspacing=0.25)
+        opts.update(kw)              # callers may override, e.g. fontsize=5, ncol=2
+        leg = ax.legend(handles, labels, loc=loc, **opts)
+        leg.get_frame().set_edgecolor("black")
+        leg.get_frame().set_linewidth(0.4)
+        return leg
     leg = ax.legend(handles, labels, loc=loc, frameon=True, fancybox=False,
                     fontsize=8, handlelength=2.6, borderpad=0.6, labelspacing=0.45,
                     framealpha=1.0, **kw)
@@ -126,13 +176,46 @@ def source_note(fig, src):
     fig.text(0.01, 0.01, f"source: {os.path.basename(src)}", fontsize=7, color=TEXT_2)
 
 
+def _to_ieee(fig):
+    """Convert a finished figure to IEEE column format in place: resize to single-column
+    (3.5 in) or, for wide multi-panel figures, double-column (7.16 in) width keeping the
+    aspect ratio; drop figure-level text (titles, notes, source lines) and subtitles;
+    no grid; scale text and line widths to the smaller size."""
+    import matplotlib.text as mtext
+    from matplotlib.lines import Line2D
+    w, h = fig.get_size_inches()
+    target = 7.16 if w > 8 else 3.5
+    k = target / w
+    for t in list(fig.texts) + [d for d in _DECOR if d.figure is fig]:
+        t.remove()
+    for ax in fig.axes:
+        ax.grid(False, which="both")
+        if ax.get_title(loc="center"):
+            ax.set_title("", loc="center")
+    for t in fig.findobj(mtext.Text):
+        t.set_fontsize(max(6.0, min(t.get_fontsize() * 0.85, 8.0)))
+    for ln in fig.findobj(Line2D):
+        ln.set_linewidth(max(0.5, ln.get_linewidth() * max(k, 0.55)))
+        if ln.get_markersize():
+            ln.set_markersize(max(1.2, ln.get_markersize() * max(k, 0.55) * 0.75))
+    fig.set_size_inches(target, h * k)
+    fig.tight_layout()
+
+
 def save_figure(fig, name, out_dir=PLOTS_DIR, show=False, tight=True):
-    """Save PNG + PDF. tight=False keeps margins the caller set (multi-panel figures)."""
-    if tight:
-        fig.tight_layout()
+    """Save PNG + PDF. tight=False keeps margins the caller set (multi-panel figures).
+    In IEEE mode the figure is converted (_to_ieee) and saved under <out_dir>/ieee/."""
+    if IEEE:
+        _to_ieee(fig)
+        out_dir = os.path.join(out_dir, "ieee")
+        dpi = 600
+    else:
+        if tight:
+            fig.tight_layout()
+        dpi = 200
     os.makedirs(out_dir, exist_ok=True)
     for ext in ("png", "pdf"):
-        fig.savefig(os.path.join(out_dir, f"{name}.{ext}"), dpi=200, facecolor="white")
+        fig.savefig(os.path.join(out_dir, f"{name}.{ext}"), dpi=dpi, facecolor="white")
     print(f"Saved {os.path.join(out_dir, name + '.png')} and .pdf")
     if show:
         plt.show()
@@ -144,7 +227,7 @@ def tick_format(span):
     return lambda v, _: f"{v:.{d}f}"
 
 
-MARKERS = ["o", "s", "^", "D", "v"]
+MARKERS = ["o", "s", "^", "D", "v", "P", "X", "h"]
 
 
 def newest(pattern):
