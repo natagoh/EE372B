@@ -1,11 +1,24 @@
 % EE372B LDO characterization -- Beamer deck built from the IEEE-style plots.
+% Each section: Cadence simulation slide first, then the lab measurements.
 % Build: ./build.sh   (copies ../final data/plots/ieee/*.pdf into figures/, then latexmk)
 \documentclass[aspectratio=169,10pt]{beamer}
-\usetheme[progressbar=frametitle,numbering=fraction]{metropolis}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\AtBeginSection[]{\begin{frame}\vfill\centering
+  \usebeamerfont{title}\insertsectionhead\par\vspace{0.3em}
+  \small Simulation first, then lab measurements\vfill\end{frame}}
 \usepackage{booktabs}
 \usepackage{siunitx}
 \sisetup{per-mode=symbol, detect-all}
 \graphicspath{{figures/}}
+\definecolor{simred}{HTML}{B3241F}
+\definecolor{labblue}{HTML}{1757AC}
+% frame titles use the same blue as the Lab tag (simulation titles override to red)
+\setbeamercolor{frametitle}{fg=labblue}
+\newcommand{\simtag}{\textcolor{simred}{\textbf{Simulation}}}
+\newcommand{\labtag}{\textcolor{labblue}{\textbf{Lab}}}
+
 
 \newcommand{\Vout}{V_{\mathrm{OUT}}}
 \newcommand{\Vin}{V_{\mathrm{IN}}}
@@ -27,7 +40,7 @@
   \end{columns}}
 
 \title{EE372B LDO Characterization}
-\subtitle{Load \& line regulation, load \& line transients, PSRR}
+\subtitle{Simulation vs lab: load \& line regulation, transients, PSRR}
 \date{November 2026}
 \institute{Stanford University}
 
@@ -39,22 +52,28 @@
 \begin{frame}{Results at a glance}
   \centering\footnotesize
   \renewcommand{\arraystretch}{1.15}
-  \begin{tabular}{@{}l p{0.47\textwidth} p{0.31\textwidth}@{}}
+  \begin{tabular}{@{}l p{0.24\textwidth} p{0.29\textwidth} p{0.24\textwidth}@{}}
     \toprule
-    Metric & Result & Conditions \\
+    Metric & Simulation & Lab & Conditions \\
     \midrule
-    Load regulation  & \SI{-1.40}{\milli\volt\per\milli\ampere} ($\Rout \approx \SI{1.40}{\ohm}$)
+    Load regulation  & \SI{-1.67}{\milli\volt\per\milli\ampere} ($\Rout \approx \SI{1.67}{\ohm}$)
+                     & \SI{-1.40}{\milli\volt\per\milli\ampere} ($\Rout \approx \SI{1.40}{\ohm}$)
                      & $\Vin = \SI{1.8}{V}$, \SIrange{1.2}{24.9}{\milli\ampere} \\
-    Line regulation  & \SIrange{37}{43}{\milli\volt\per\volt}
+    Line regulation  & \SIrange{37.7}{43}{\milli\volt\per\volt}
+                     & \SIrange{37}{43}{\milli\volt\per\volt}
                      & $\Vin = \SIrange{1.6}{1.8}{V}$, \SIrange{1.2}{19}{\milli\ampere} \\
-    Dropout          & \SI{0.32}{V} at \SI{1.2}{\milli\ampere} $\rightarrow$ \SI{0.47}{V} at \SI{24.9}{\milli\ampere}
-                     & 1\,\% drop in $\Vout$ \\
-    Line transient   & $+\SI{109}{}\,/\,{-}\SI{83}{\milli\volt}$ ($\Cout=\SI{10}{\micro F}$)
+    Dropout          & \SI{0.31}{} $\rightarrow$ \SI{0.50}{V}
+                     & \SI{0.32}{} $\rightarrow$ \SI{0.47}{V}
+                     & 1\,\% drop, \SI{1.2}{} $\rightarrow$ \SI{24.9}{\milli\ampere} \\
+    Line transient   & $+\SI{4.7}{\milli\volt}$, settles in $\sim\SI{0.5}{ms}$
+                     & $+\SI{109}{}\,/\,{-}\SI{83}{\milli\volt}$ spikes
                      & \SI{100}{\milli\volt} $\Vin$ step, \SI{1.2}{\milli\ampere} \\
-    Load transient   & $+\SI{580}{\milli\volt}$ (peak \SI{1.77}{V}); undershoot to \SI{0.98}{V}
+    Load transient   & --- (not simulated)
+                     & $+\SI{580}{\milli\volt}$; undershoot to \SI{0.98}{V}
                      & \SI{20}{} $\rightarrow$ \SI{1.2}{\milli\ampere}, \SI{10}{\micro F} \\
-    PSRR             & \SIrange{24}{35}{dB} at \SI{10}{kHz}; $\geq$\SIrange{45}{60}{dB} above \SI{300}{kHz}
-                     & \SI{100}{\milli\volt}pp on \SI{1.8}{V} \\
+    PSRR             & \SI{47}{dB} at \SI{10}{kHz}, \SI{42}{dB} at \SI{100}{kHz}
+                     & \SIrange{24}{35}{dB} at \SI{10}{kHz}; \SIrange{45}{60}{dB} above \SI{300}{kHz}
+                     & \SIrange{1.2}{19}{\milli\ampere} \\
     \bottomrule
   \end{tabular}
 
@@ -66,7 +85,19 @@
 % ------------------------------------------------------------------------------------
 \section{Load regulation}
 
-\begin{frame}{$\Vout$ droops \SI{1.40}{\milli\volt} per \si{\milli\ampere} of load}
+\begin{frame}{\textcolor{simred}{\textbf{Simulation}: $\Vout$ droops \SI{1.67}{\milli\volt} per \si{\milli\ampere}}}
+  \figleft{sim_load_regulation}{
+    \begin{itemize}
+      \item Slope \SI{-1.67}{\milli\volt\per\milli\ampere} over \SIrange{1.2}{24.9}{\milli\ampere}
+            ($\Rout \approx \SI{1.67}{\ohm}$); lab: \SI{1.40}{\ohm}
+      \item $\Vout = \SI{1.219}{V}$ at \SI{1}{\milli\ampere}
+      \item Collapses above $\sim\SI{32}{\milli\ampere}$ (lab $\sim\SI{35}{\milli\ampere}$);
+            the separate \SI{0.5}{\milli\ampere}-step run knees earlier, at $\sim\SI{27}{\milli\ampere}$
+      \item DC analysis: $\Cout$ = \SI{1}{nF}, \SI{100}{nF}, \SI{10}{\micro F} give identical curves
+    \end{itemize}}
+\end{frame}
+
+\begin{frame}{\labtag: $\Vout$ droops \SI{1.40}{\milli\volt} per \si{\milli\ampere} of load}
   \figleft{load_regulation}{
     \begin{itemize}
       \item Slope \SI{-1.40}{\milli\volt\per\milli\ampere} over \SIrange{1.2}{24.9}{\milli\ampere}
@@ -103,7 +134,20 @@
 % ------------------------------------------------------------------------------------
 \section{Line regulation \& dropout}
 
-\begin{frame}{Line regulation at seven loads}
+\begin{frame}{\textcolor{simred}{\textbf{Simulation}: line regulation at seven loads}}
+  \figleft{sim_line_regulation}{
+    \begin{itemize}
+      \item \SIrange{37.7}{43}{\milli\volt\per\volt} over $\Vin = \SIrange{1.6}{1.8}{V}$
+            ($\leq\SI{19}{\milli\ampere}$); lab \SIrange{37}{43}{\milli\volt\per\volt}
+      \item Dropout (1\,\% drop): \SI{0.31}{V} at \SI{1.2}{\milli\ampere},
+            \SI{0.39}{V} at \SI{19}{\milli\ampere}, \SI{0.50}{V} at \SI{24.9}{\milli\ampere}
+            --- lab \SIlist{0.32;0.39;0.47}{V}
+      \item At \SI{23.8}{} and \SI{24.9}{\milli\ampere} the LDO is still in dropout at
+            $\Vin = \SI{1.6}{V}$
+    \end{itemize}}
+\end{frame}
+
+\begin{frame}{\labtag: line regulation at seven loads}
   \figleft{line_regulation}{
     \begin{itemize}
       \item \SIrange{37}{43}{\milli\volt\per\volt} over $\Vin = \SIrange{1.6}{1.8}{V}$
@@ -126,6 +170,15 @@
 
 % ------------------------------------------------------------------------------------
 \section{Load transient}
+
+\begin{frame}{Load transient: \labtag\ only}
+  \begin{itemize}
+    \item No load-step simulation was exported --- the following slides are lab measurements
+    \item The simulated DC $\Rout$ (\SI{1.67}{\ohm}) predicts only $\sim\SI{32}{\milli\volt}$ of
+          settled shift for the \SI{1.2}{} $\leftrightarrow$ \SI{20}{\milli\ampere} step;
+          everything larger in the lab is the loop's transient response
+  \end{itemize}
+\end{frame}
 
 \begin{frame}{Load release, $\Cout = \SI{10}{\micro F}$}
   \figleft{load_transient}{
@@ -168,7 +221,19 @@
 % ------------------------------------------------------------------------------------
 \section{Line transient}
 
-\begin{frame}{Line transient, $\Cout = \SI{10}{\micro F}$}
+\begin{frame}{\textcolor{simred}{\textbf{Simulation}: line transient}}
+  \figleft[0.50]{sim_line_transient}{
+    \begin{itemize}
+      \item $\Vin$ square wave \SI{1.57}{} $\leftrightarrow$ \SI{1.67}{V} (ideal edges)
+      \item $\Vout$ shifts \SI{4.4}{\milli\volt} (\SI{44}{\milli\volt\per\volt}),
+            overshoot only $+\SI{0.3}{\milli\volt}$, settles in $\sim\SI{0.5}{ms}$
+      \item Same at \SI{1.2}{}, \SI{4.8}{}, \SI{9.8}{\milli\ampere}
+      \item Lab spikes (\SIrange{86}{129}{\milli\volt}) are $\sim$25$\times$ larger: board
+            parasitics and the $\Vin$ buffer, not captured in simulation
+    \end{itemize}}
+\end{frame}
+
+\begin{frame}{\labtag: line transient, $\Cout = \SI{10}{\micro F}$}
   \figleft[0.50]{line_transient}{
     \begin{itemize}
       \item \SI{97}{\milli\volt} $\Vin$ step (\SI{0.7}{ms} rise)
@@ -213,7 +278,20 @@
 % ------------------------------------------------------------------------------------
 \section{PSRR}
 
-\begin{frame}{PSRR vs frequency and load}
+\begin{frame}{\textcolor{simred}{\textbf{Simulation}: PSRR vs frequency and load}}
+  \figleft{sim_psrr}{
+    \begin{itemize}
+      \item \SI{47}{dB} at \SI{10}{kHz}, peak $\sim\SI{56}{dB}$ at \SI{25}{kHz},
+            \SI{42}{dB} at \SI{100}{kHz}
+      \item Falls to \SIrange{23}{41}{dB} at \SI{1}{MHz}, worse at heavier load
+      \item Lab trend is the opposite (\SIrange{24}{35}{dB} at \SI{10}{kHz}, rising to
+            \SIrange{45}{60}{dB}), consistent with the off-chip \SI{10}{\micro F} $\Cout$ filtering ripple --- check which $\Cout$ the sim used
+      \item The \SI{1.2}{dB} notch at \SI{398}{kHz} (\SI{1.2}{\milli\ampere}) is a single
+            point --- likely a simulation artefact; worth re-running
+    \end{itemize}}
+\end{frame}
+
+\begin{frame}{\labtag: PSRR vs frequency and load}
   \figleft{psrr}{
     \begin{itemize}
       \item $\mathrm{PSRR} = 20\log_{10}(\Vin/\Vout)$, \SI{100}{\milli\volt}pp on \SI{1.8}{V}

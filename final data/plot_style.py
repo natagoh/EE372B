@@ -33,15 +33,21 @@ SERIES = "#2370cd"     # colour for a single-series plot (middle of the ramp)
 FIT = "#666666"        # reference / fit lines
 
 
-def ramp_for(n):
-    """n colours from RAMP, spread over its full range, in order (light -> dark)."""
+# simulation plots use a red ramp so they never get confused with (blue) lab data
+SIM_RAMP = ["#f4a3a3", "#e8625f", "#d63a35", "#b3241f", "#7f1512"]
+SIM_SERIES = "#d63a35"
+
+
+def ramp_for(n, ramp=None):
+    """n colours from RAMP (or another ramp), spread over its full range, light -> dark."""
+    RAMP_ = ramp or RAMP
     if n == 1:
-        return [SERIES]
-    if n <= len(RAMP):
-        return [RAMP[round(i * (len(RAMP) - 1) / (n - 1))] for i in range(n)]
+        return [SIM_SERIES if ramp is SIM_RAMP else SERIES]
+    if n <= len(RAMP_):
+        return [RAMP_[round(i * (len(RAMP_) - 1) / (n - 1))] for i in range(n)]
     # more series than ramp stops: interpolate, so no two series share a colour
     # (neighbours get close in colour - pair them with distinct markers)
-    rgb = [tuple(int(h[k:k + 2], 16) for k in (1, 3, 5)) for h in RAMP]
+    rgb = [tuple(int(h[k:k + 2], 16) for k in (1, 3, 5)) for h in RAMP_]
     out = []
     for i in range(n):
         pos = i * (len(rgb) - 1) / (n - 1)

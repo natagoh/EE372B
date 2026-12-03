@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  1 DEC 2026 01:34
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  3 DEC 2026 01:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -699,200 +699,70 @@ y
 \beamer@dimb=\dimen294
 )
 (/usr/local/texlive/2025/texmf-dist/tex/latex/beamer/beamerouterthemedefault.st
-y)))
-(/usr/local/texlive/2025/texmf-dist/tex/latex/beamertheme-metropolis/beamerthem
-emetropolis.sty
-Package: beamerthememetropolis 2017/01/23 v1.2 Metropolis Beamer theme
-
-(/usr/local/texlive/2025/texmf-dist/tex/latex/pgfopts/pgfopts.sty
-Package: pgfopts 2014/07/10 v2.1a LaTeX package options with pgfkeys
-\pgfopts@list@add@a@toks=\toks46
-\pgfopts@list@add@b@toks=\toks47
-)
-(/usr/local/texlive/2025/texmf-dist/tex/latex/beamertheme-metropolis/beamerinne
-rthememetropolis.sty
-Package: beamerinnerthememetropolis 2017/01/23 Metropolis inner theme
-
-(/usr/local/texlive/2025/texmf-dist/tex/latex/tools/calc.sty
-Package: calc 2023/07/08 v4.3 Infix arithmetic (KKT,FJ)
-\calc@Acount=\count345
-\calc@Bcount=\count346
-\calc@Adimen=\dimen295
-\calc@Bdimen=\dimen296
-\calc@Askip=\skip66
-\calc@Bskip=\skip67
-LaTeX Info: Redefining \setlength on input line 80.
-LaTeX Info: Redefining \addtolength on input line 81.
-\calc@Ccount=\count347
-\calc@Cskip=\skip68
-)
-(/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
-(/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
-Package: pgf 2023-01-15 v3.1.10 (3.1.10)
-
-(/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.cod
-e.tex
-File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfnodeparttextbox=\box77
-)
-(/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.
-tex
-File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)
-(/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version
--0-65.sty
-Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
-\pgf@nodesepstart=\dimen297
-\pgf@nodesepend=\dimen298
-)
-(/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version
--1-18.sty
-Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
-))
-(/usr/local/texlive/2025/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
-(/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
-Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
-\pgffor@iter=\dimen299
-\pgffor@skip=\dimen300
-\pgffor@stack=\toks48
-\pgffor@toks=\toks49
-))
-(/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.cod
-e.tex
-Package: tikz 2023-01-15 v3.1.10 (3.1.10)
-
-(/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothan
-dlers.code.tex
-File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@plot@mark@count=\count348
-\pgfplotmarksize=\dimen301
-)
-\tikz@lastx=\dimen302
-\tikz@lasty=\dimen303
-\tikz@lastxsaved=\dimen304
-\tikz@lastysaved=\dimen305
-\tikz@lastmovetox=\dimen306
-\tikz@lastmovetoy=\dimen307
-\tikzleveldistance=\dimen308
-\tikzsiblingdistance=\dimen309
-\tikz@figbox=\box78
-\tikz@figbox@bg=\box79
-\tikz@tempbox=\box80
-\tikz@tempbox@bg=\box81
-\tikztreelevel=\count349
-\tikznumberofchildren=\count350
-\tikznumberofcurrentchild=\count351
-\tikz@fig@count=\count352
-
-(/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.cod
-e.tex
-File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfmatrixcurrentrow=\count353
-\pgfmatrixcurrentcolumn=\count354
-\pgf@matrix@numberofcolumns=\count355
-)
-\tikz@expandcount=\count356
-
-(/usr/local/texlive/2025/texmf-dist/tex/generic/pgf/frontendlayer/tikz/librarie
-s/tikzlibrarytopaths.code.tex
-File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)))
-\metropolis@titleseparator@linewidth=\skip69
-\metropolis@progressonsectionpage=\skip70
-\metropolis@progressonsectionpage@linewidth=\skip71
-\metropolis@blocksep=\skip72
-\metropolis@blockadjust=\skip73
-\metropolis@parskip=\skip74
-)
-(/usr/local/texlive/2025/texmf-dist/tex/latex/beamertheme-metropolis/beameroute
-rthememetropolis.sty
-Package: beamerouterthememetropolis 2017/01/23 Metropolis outer theme
-\metropolis@frametitle@padding=\skip75
-\metropolis@progressinheadfoot=\skip76
-\metropolis@progressinheadfoot@linewidth=\skip77
-)
-(/usr/local/texlive/2025/texmf-dist/tex/latex/beamertheme-metropolis/beamercolo
-rthememetropolis.sty
-Package: beamercolorthememetropolis 2017/01/23 Metropolis color theme
-)
-(/usr/local/texlive/2025/texmf-dist/tex/latex/beamertheme-metropolis/beamerfont
-thememetropolis.sty
-Package: beamerfontthememetropolis 2017/01/23 Metropolis font theme
-
-(/usr/local/texlive/2025/texmf-dist/tex/generic/iftex/ifxetex.sty
-Package: ifxetex 2019/10/25 v0.7 ifxetex legacy package. Use iftex instead.
-)
-(/usr/local/texlive/2025/texmf-dist/tex/generic/iftex/ifluatex.sty
-Package: ifluatex 2019/10/25 v1.5 ifluatex legacy package. Use iftex instead.
-)
-
-Package beamerthememetropolis Warning: You need to compile with XeLaTeX or LuaL
-aTeX to use the Fira fonts on input line 95.
-
-)) (/usr/local/texlive/2025/texmf-dist/tex/latex/booktabs/booktabs.sty
+y))) (/usr/local/texlive/2025/texmf-dist/tex/latex/booktabs/booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
-\heavyrulewidth=\dimen310
-\lightrulewidth=\dimen311
-\cmidrulewidth=\dimen312
-\belowrulesep=\dimen313
-\belowbottomsep=\dimen314
-\aboverulesep=\dimen315
-\abovetopsep=\dimen316
-\cmidrulesep=\dimen317
-\cmidrulekern=\dimen318
-\defaultaddspace=\dimen319
-\@cmidla=\count357
-\@cmidlb=\count358
-\@aboverulesep=\dimen320
-\@belowrulesep=\dimen321
-\@thisruleclass=\count359
-\@lastruleclass=\count360
-\@thisrulewidth=\dimen322
+\heavyrulewidth=\dimen295
+\lightrulewidth=\dimen296
+\cmidrulewidth=\dimen297
+\belowrulesep=\dimen298
+\belowbottomsep=\dimen299
+\aboverulesep=\dimen300
+\abovetopsep=\dimen301
+\cmidrulesep=\dimen302
+\cmidrulekern=\dimen303
+\defaultaddspace=\dimen304
+\@cmidla=\count345
+\@cmidlb=\count346
+\@aboverulesep=\dimen305
+\@belowrulesep=\dimen306
+\@thisruleclass=\count347
+\@lastruleclass=\count348
+\@thisrulewidth=\dimen307
 )
 (/usr/local/texlive/2025/texmf-dist/tex/latex/siunitx/siunitx.sty
 Package: siunitx 2025-02-27 v3.4.6 A comprehensive (SI) units package
-\l__siunitx_number_uncert_offset_int=\count361
-\l__siunitx_number_exponent_fixed_int=\count362
-\l__siunitx_number_min_decimal_int=\count363
-\l__siunitx_number_min_integer_int=\count364
-\l__siunitx_number_round_precision_int=\count365
-\l__siunitx_number_lower_threshold_int=\count366
-\l__siunitx_number_upper_threshold_int=\count367
-\l__siunitx_number_group_first_int=\count368
-\l__siunitx_number_group_size_int=\count369
-\l__siunitx_number_group_minimum_int=\count370
-\l__siunitx_angle_tmp_dim=\dimen323
-\l__siunitx_angle_marker_box=\box82
-\l__siunitx_angle_unit_box=\box83
-\l__siunitx_compound_count_int=\count371
+\l__siunitx_number_uncert_offset_int=\count349
+\l__siunitx_number_exponent_fixed_int=\count350
+\l__siunitx_number_min_decimal_int=\count351
+\l__siunitx_number_min_integer_int=\count352
+\l__siunitx_number_round_precision_int=\count353
+\l__siunitx_number_lower_threshold_int=\count354
+\l__siunitx_number_upper_threshold_int=\count355
+\l__siunitx_number_group_first_int=\count356
+\l__siunitx_number_group_size_int=\count357
+\l__siunitx_number_group_minimum_int=\count358
+\l__siunitx_angle_tmp_dim=\dimen308
+\l__siunitx_angle_marker_box=\box77
+\l__siunitx_angle_unit_box=\box78
+\l__siunitx_compound_count_int=\count359
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/translations/translations.sty
 Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages
  (CN)
 )
-\l__siunitx_table_tmp_box=\box84
-\l__siunitx_table_tmp_dim=\dimen324
-\l__siunitx_table_column_width_dim=\dimen325
-\l__siunitx_table_integer_box=\box85
-\l__siunitx_table_decimal_box=\box86
-\l__siunitx_table_uncert_box=\box87
-\l__siunitx_table_before_box=\box88
-\l__siunitx_table_after_box=\box89
-\l__siunitx_table_before_dim=\dimen326
-\l__siunitx_table_carry_dim=\dimen327
-\l__siunitx_unit_tmp_int=\count372
-\l__siunitx_unit_position_int=\count373
-\l__siunitx_unit_total_int=\count374
+\l__siunitx_table_tmp_box=\box79
+\l__siunitx_table_tmp_dim=\dimen309
+\l__siunitx_table_column_width_dim=\dimen310
+\l__siunitx_table_integer_box=\box80
+\l__siunitx_table_decimal_box=\box81
+\l__siunitx_table_uncert_box=\box82
+\l__siunitx_table_before_box=\box83
+\l__siunitx_table_after_box=\box84
+\l__siunitx_table_before_dim=\dimen311
+\l__siunitx_table_carry_dim=\dimen312
+\l__siunitx_unit_tmp_int=\count360
+\l__siunitx_unit_position_int=\count361
+\l__siunitx_unit_total_int=\count362
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/tools/array.sty
 Package: array 2024/10/17 v2.6g Tabular extension package (FMi)
-\col@sep=\dimen328
-\ar@mcellbox=\box90
-\extrarowheight=\dimen329
-\NC@list=\toks50
-\extratabsurround=\skip78
-\backup@length=\skip79
-\ar@cellbox=\box91
+\col@sep=\dimen313
+\ar@mcellbox=\box85
+\extrarowheight=\dimen314
+\NC@list=\toks46
+\extratabsurround=\skip66
+\backup@length=\skip67
+\ar@cellbox=\box86
 ))
 
 Package siunitx Info: Option "detect-all" has been deprecated in this release.
@@ -904,34 +774,34 @@ Package siunitx Info: Option "detect-all" has been deprecated in this release.
 (siunitx)             as a replacement.
 
 Package translations Info: No language package found. I am going to use `englis
-h' as default language. on input line 34.
+h' as default language. on input line 47.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count375
-\l__pdf_internal_box=\box92
+\l__color_backend_stack_int=\count363
+\l__pdf_internal_box=\box87
 )
 (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 34.
-LaTeX Font Info:    ... okay on input line 34.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -969,17 +839,17 @@ LaTeX Font Info:    ... okay on input line 34.
 
 (/usr/local/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count376
-\scratchdimen=\dimen330
-\scratchbox=\box93
-\nofMPsegments=\count377
-\nofMParguments=\count378
-\everyMPshowfont=\toks51
-\MPscratchCnt=\count379
-\MPscratchDim=\dimen331
-\MPnumerator=\count380
-\makeMPintoPDFobject=\count381
-\everyMPtoPDFconversion=\toks52
+\scratchcounter=\count364
+\scratchdimen=\dimen315
+\scratchbox=\box88
+\nofMPsegments=\count365
+\nofMParguments=\count366
+\everyMPshowfont=\toks47
+\MPscratchCnt=\count367
+\MPscratchDim=\dimen316
+\MPnumerator=\count368
+\makeMPintoPDFobject=\count369
+\everyMPtoPDFconversion=\toks48
 ) (/usr/local/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
@@ -989,64 +859,64 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring OFF on input line 34.
+Package hyperref Info: Link coloring OFF on input line 47.
 
 (./main.out) (./main.out)
 \@outlinefile=\write5
 \openout5 = `main.out'.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 34.
+(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 47.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 34.
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 47.
 \symnumbers=\mathgroup6
 \sympureletters=\mathgroup7
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/cmss/m/n --> OT1/cmr/m/n on input line 34.
-LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 34.
+(Font)                  OT1/cmss/m/n --> OT1/cmr/m/n on input line 47.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 34.
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 34.
-LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 34.
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 47.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> OT1/cmss/m/n on input line 34.
+(Font)                  OT1/cmss/m/n --> OT1/cmss/m/n on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> OT1/cmss/m/n on input line 34.
-LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 34.
+(Font)                  OT1/cmss/bx/n --> OT1/cmss/m/n on input line 47.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> OT1/cmss/m/it on input line 34.
+(Font)                  OT1/cmr/m/it --> OT1/cmss/m/it on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> OT1/cmss/m/it on input line 34.
-LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 34.
+(Font)                  OT1/cmr/bx/it --> OT1/cmss/m/it on input line 47.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 34.
+(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 34.
+(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 47.
 LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
-(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 34.
+(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 47.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 34.
+(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
-(Font)                  OT1/cmss/b/n --> OT1/cmr/b/n on input line 34.
+(Font)                  OT1/cmss/b/n --> OT1/cmr/b/n on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/cmss/b/n --> OT1/cmss/b/n on input line 34.
+(Font)                  OT1/cmss/b/n --> OT1/cmss/b/n on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 34.
+(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 34.
+(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 47.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> OT1/cmtt/b/n on input line 34.
-LaTeX Font Info:    Redeclaring symbol font `pureletters' on input line 34.
+(Font)                  OT1/cmtt/m/n --> OT1/cmtt/b/n on input line 47.
+LaTeX Font Info:    Redeclaring symbol font `pureletters' on input line 47.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `normal'
-(Font)                  OT1/cmss/m/it --> OT1/mathkerncmss/m/sl on input line 3
-4.
+(Font)                  OT1/cmss/m/it --> OT1/mathkerncmss/m/sl on input line 4
+7.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  OT1/cmss/b/it --> OT1/mathkerncmss/m/sl on input line 3
-4.
+(Font)                  OT1/cmss/b/it --> OT1/mathkerncmss/m/sl on input line 4
+7.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
 (Font)                  OT1/mathkerncmss/m/sl --> OT1/mathkerncmss/bx/sl on inp
-ut line 34.
+ut line 47.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/translator/translator-basic-dicti
 onary-English.dict
@@ -1078,35 +948,46 @@ File: translations-basic-dictionary-english.trsl (english translation file `tra
 nslations-basic-dictionary')
 )
 Package translations Info: loading dictionary `translations-basic-dictionary' f
-or `english'. on input line 34.
+or `english'. on input line 47.
  (./main.nav)
-Overfull \vbox (13.79993pt too high) detected at line 36
- []
-
-
 
 [1
 
 {/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
-LaTeX Font Info:    Trying to load font information for U+msa on input line 64.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 83.
 
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 64.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 83.
 
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on inp
-ut line 64.
+ut line 83.
 
 (/usr/local/texlive/2025/texmf-dist/tex/latex/sansmathaccent/ot1mathkerncmss.fd
 File: ot1mathkerncmss.fd 2020/01/31 Fontinst v1.933 font definitions for OT1/ma
 thkerncmss.
 )
+Underfull \hbox (badness 10000) in paragraph at lines 83--83
+[]|[][] \OT1/cmss/m/n/8 ($\OT1/mathkerncmss/m/sl/8 R[] \OMS/cmsy/m/n/8 ^^Y
+ []
+
+
+Underfull \hbox (badness 1490) in paragraph at lines 83--83
+[]|$\OT1/mathkerncmss/m/sl/8 V[] \OT1/cmss/m/n/8 = [] V [] [] V$,
+ []
+
+
+Underfull \hbox (badness 6016) in paragraph at lines 83--83
+[]|$\OT1/cmss/m/n/8 +[] []$, set-tles in $\OMS/cmsy/m/n/8 ^^X
+ []
+
+
 
 [2
 
@@ -1116,195 +997,233 @@ thkerncmss.
 [3
 
 ]
-<figures/load_regulation.pdf, id=59, 241.15025pt x 161.37477pt>
-File: figures/load_regulation.pdf Graphic file (type pdf)
-<use figures/load_regulation.pdf>
-Package pdftex.def Info: figures/load_regulation.pdf  used on input line 78.
-(pdftex.def)             Requested size: 239.01178pt x 159.94373pt.
+<figures/sim_load_regulation.pdf, id=59, 241.40376pt x 161.0931pt>
+File: figures/sim_load_regulation.pdf Graphic file (type pdf)
+<use figures/sim_load_regulation.pdf>
+Package pdftex.def Info: figures/sim_load_regulation.pdf  used on input line 98
+.
+(pdftex.def)             Requested size: 239.01624pt x 159.49985pt.
 
 
 [4
 
- <./figures/load_regulation.pdf>]
-<figures/load_regulation_vbgr.pdf, id=125, 241.11638pt x 161.37477pt>
-File: figures/load_regulation_vbgr.pdf Graphic file (type pdf)
-<use figures/load_regulation_vbgr.pdf>
-Package pdftex.def Info: figures/load_regulation_vbgr.pdf  used on input line 9
-2.
-(pdftex.def)             Requested size: 191.20082pt x 127.96976pt.
-<figures/load_regulation_vota.pdf, id=126, 241.15025pt x 161.37477pt>
-File: figures/load_regulation_vota.pdf Graphic file (type pdf)
-<use figures/load_regulation_vota.pdf>
-Package pdftex.def Info: figures/load_regulation_vota.pdf  used on input line 9
-2.
-(pdftex.def)             Requested size: 191.20082pt x 127.95251pt.
+ <./figures/sim_load_regulation.pdf>]
+<figures/load_regulation.pdf, id=135, 241.15025pt x 161.37477pt>
+File: figures/load_regulation.pdf Graphic file (type pdf)
+<use figures/load_regulation.pdf>
+Package pdftex.def Info: figures/load_regulation.pdf  used on input line 109.
+(pdftex.def)             Requested size: 239.01178pt x 159.94373pt.
 
 
 [5
 
- <./figures/load_regulation_vbgr.pdf> <./figures/load_regulation_vota.pdf>]
-<figures/load_regulation_all.pdf, id=243, 241.12843pt x 298.68776pt>
-File: figures/load_regulation_all.pdf Graphic file (type pdf)
-<use figures/load_regulation_all.pdf>
-Package pdftex.def Info: figures/load_regulation_all.pdf  used on input line 10
-1.
-(pdftex.def)             Requested size: 147.94908pt x 183.26575pt.
+ <./figures/load_regulation.pdf>]
+<figures/load_regulation_vbgr.pdf, id=195, 241.11638pt x 161.37477pt>
+File: figures/load_regulation_vbgr.pdf Graphic file (type pdf)
+<use figures/load_regulation_vbgr.pdf>
+Package pdftex.def Info: figures/load_regulation_vbgr.pdf  used on input line 1
+23.
+(pdftex.def)             Requested size: 191.20082pt x 127.96976pt.
+<figures/load_regulation_vota.pdf, id=196, 241.15025pt x 161.37477pt>
+File: figures/load_regulation_vota.pdf Graphic file (type pdf)
+<use figures/load_regulation_vota.pdf>
+Package pdftex.def Info: figures/load_regulation_vota.pdf  used on input line 1
+23.
+(pdftex.def)             Requested size: 191.20082pt x 127.95251pt.
 
 
 [6
 
- <./figures/load_regulation_all.pdf>]
+ <./figures/load_regulation_vbgr.pdf> <./figures/load_regulation_vota.pdf>]
+<figures/load_regulation_all.pdf, id=313, 241.12843pt x 298.68776pt>
+File: figures/load_regulation_all.pdf Graphic file (type pdf)
+<use figures/load_regulation_all.pdf>
+Package pdftex.def Info: figures/load_regulation_all.pdf  used on input line 13
+2.
+(pdftex.def)             Requested size: 158.02673pt x 195.74901pt.
+
 
 [7
 
-]
-<figures/line_regulation.pdf, id=319, 241.40376pt x 161.37477pt>
-File: figures/line_regulation.pdf Graphic file (type pdf)
-<use figures/line_regulation.pdf>
-Package pdftex.def Info: figures/line_regulation.pdf  used on input line 114.
-(pdftex.def)             Requested size: 239.01624pt x 159.77875pt.
-
+ <./figures/load_regulation_all.pdf>]
 
 [8
 
- <./figures/line_regulation.pdf>]
-<figures/line_regulation_all.pdf, id=381, 241.40376pt x 298.68776pt>
-File: figures/line_regulation_all.pdf Graphic file (type pdf)
-<use figures/line_regulation_all.pdf>
-Package pdftex.def Info: figures/line_regulation_all.pdf  used on input line 12
-5.
-(pdftex.def)             Requested size: 148.11801pt x 183.26575pt.
+]
+<figures/sim_line_regulation.pdf, id=390, 241.40376pt x 161.0931pt>
+File: figures/sim_line_regulation.pdf Graphic file (type pdf)
+<use figures/sim_line_regulation.pdf>
+Package pdftex.def Info: figures/sim_line_regulation.pdf  used on input line 14
+8.
+(pdftex.def)             Requested size: 239.01624pt x 159.49985pt.
 
 
 [9
 
- <./figures/line_regulation_all.pdf>]
+ <./figures/sim_line_regulation.pdf>]
+<figures/line_regulation.pdf, id=444, 241.40376pt x 161.37477pt>
+File: figures/line_regulation.pdf Graphic file (type pdf)
+<use figures/line_regulation.pdf>
+Package pdftex.def Info: figures/line_regulation.pdf  used on input line 158.
+(pdftex.def)             Requested size: 239.01624pt x 159.77875pt.
+
 
 [10
 
-]
-<figures/load_transient.pdf, id=466, 241.18341pt x 162.10939pt>
-File: figures/load_transient.pdf Graphic file (type pdf)
-<use figures/load_transient.pdf>
-Package pdftex.def Info: figures/load_transient.pdf  used on input line 138.
-(pdftex.def)             Requested size: 239.0152pt x 160.65204pt.
-LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <12> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 138.
-
-LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <8> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 138.
-
-LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <6> not available
-(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 138.
-
+ <./figures/line_regulation.pdf>]
+<figures/line_regulation_all.pdf, id=505, 241.40376pt x 298.68776pt>
+File: figures/line_regulation_all.pdf Graphic file (type pdf)
+<use figures/line_regulation_all.pdf>
+Package pdftex.def Info: figures/line_regulation_all.pdf  used on input line 16
+9.
+(pdftex.def)             Requested size: 158.20718pt x 195.74901pt.
 
 
 [11
 
- <./figures/load_transient.pdf>]
-<figures/load_transient_snubber124.pdf, id=525, 241.18341pt x 162.10939pt>
-File: figures/load_transient_snubber124.pdf Graphic file (type pdf)
-<use figures/load_transient_snubber124.pdf>
-Package pdftex.def Info: figures/load_transient_snubber124.pdf  used on input l
-ine 148.
-(pdftex.def)             Requested size: 239.0152pt x 160.65204pt.
-
+ <./figures/line_regulation_all.pdf>]
 
 [12
 
- <./figures/load_transient_snubber124.pdf>]
-<figures/load_step_cout.pdf, id=583, 505.86041pt x 317.22708pt>
-File: figures/load_step_cout.pdf Graphic file (type pdf)
-<use figures/load_step_cout.pdf>
-Package pdftex.def Info: figures/load_step_cout.pdf  used on input line 157.
-(pdftex.def)             Requested size: 263.01033pt x 164.93483pt.
-
+]
 
 [13
 
- <./figures/load_step_cout.pdf>]
-<figures/load_step_cout_overlay.pdf, id=640, 241.41756pt x 150.54619pt>
-File: figures/load_step_cout_overlay.pdf Graphic file (type pdf)
-<use figures/load_step_cout_overlay.pdf>
-Package pdftex.def Info: figures/load_step_cout_overlay.pdf  used on input line
- 166.
-(pdftex.def)             Requested size: 239.01515pt x 149.04807pt.
+]
+<figures/load_transient.pdf, id=600, 241.18341pt x 162.10939pt>
+File: figures/load_transient.pdf Graphic file (type pdf)
+<use figures/load_transient.pdf>
+Package pdftex.def Info: figures/load_transient.pdf  used on input line 191.
+(pdftex.def)             Requested size: 239.0152pt x 160.65204pt.
 
 
 [14
 
- <./figures/load_step_cout_overlay.pdf>]
+ <./figures/load_transient.pdf>]
+<figures/load_transient_snubber124.pdf, id=659, 241.18341pt x 162.10939pt>
+File: figures/load_transient_snubber124.pdf Graphic file (type pdf)
+<use figures/load_transient_snubber124.pdf>
+Package pdftex.def Info: figures/load_transient_snubber124.pdf  used on input l
+ine 201.
+(pdftex.def)             Requested size: 239.0152pt x 160.65204pt.
+
 
 [15
 
-]
-<figures/line_transient.pdf, id=706, 241.40376pt x 219.29135pt>
-File: figures/line_transient.pdf Graphic file (type pdf)
-<use figures/line_transient.pdf>
-Package pdftex.def Info: figures/line_transient.pdf  used on input line 179.
-(pdftex.def)             Requested size: 199.17897pt x 180.93431pt.
+ <./figures/load_transient_snubber124.pdf>]
+<figures/load_step_cout.pdf, id=718, 505.86041pt x 317.22708pt>
+File: figures/load_step_cout.pdf Graphic file (type pdf)
+<use figures/load_step_cout.pdf>
+Package pdftex.def Info: figures/load_step_cout.pdf  used on input line 210.
+(pdftex.def)             Requested size: 280.92566pt x 176.1696pt.
 
 
 [16
 
+ <./figures/load_step_cout.pdf>]
+<figures/load_step_cout_overlay.pdf, id=774, 241.41756pt x 150.54619pt>
+File: figures/load_step_cout_overlay.pdf Graphic file (type pdf)
+<use figures/load_step_cout_overlay.pdf>
+Package pdftex.def Info: figures/load_step_cout_overlay.pdf  used on input line
+ 219.
+(pdftex.def)             Requested size: 239.01515pt x 149.04807pt.
+
+
+[17
+
+ <./figures/load_step_cout_overlay.pdf>]
+
+[18
+
+]
+<figures/sim_line_transient.pdf, id=839, 241.37616pt x 204.2261pt>
+File: figures/sim_line_transient.pdf Graphic file (type pdf)
+<use figures/sim_line_transient.pdf>
+Package pdftex.def Info: figures/sim_line_transient.pdf  used on input line 234
+.
+(pdftex.def)             Requested size: 199.16724pt x 168.51352pt.
+
+
+[19
+
+ <./figures/sim_line_transient.pdf>]
+<figures/line_transient.pdf, id=896, 241.40376pt x 219.29135pt>
+File: figures/line_transient.pdf Graphic file (type pdf)
+<use figures/line_transient.pdf>
+Package pdftex.def Info: figures/line_transient.pdf  used on input line 244.
+(pdftex.def)             Requested size: 199.17897pt x 180.93431pt.
+
+
+[20
+
  <./figures/line_transient.pdf>]
-<figures/line_transient_multiload_20261129-173135.pdf, id=756, 241.40376pt x 20
+<figures/line_transient_multiload_20261129-173135.pdf, id=946, 241.40376pt x 20
 4.37852pt>
 File: figures/line_transient_multiload_20261129-173135.pdf Graphic file (type p
 df)
 <use figures/line_transient_multiload_20261129-173135.pdf>
 Package pdftex.def Info: figures/line_transient_multiload_20261129-173135.pdf  
-used on input line 189.
+used on input line 254.
 (pdftex.def)             Requested size: 207.14642pt x 175.3754pt.
 
 
-[17
+[21
 
  <./figures/line_transient_multiload_20261129-173135.pdf>]
-<figures/line_transient_multiload_snubber124.pdf, id=813, 241.40376pt x 204.092
-74pt>
+<figures/line_transient_multiload_snubber124.pdf, id=1003, 241.40376pt x 204.09
+274pt>
 File: figures/line_transient_multiload_snubber124.pdf Graphic file (type pdf)
 <use figures/line_transient_multiload_snubber124.pdf>
 Package pdftex.def Info: figures/line_transient_multiload_snubber124.pdf  used 
-on input line 202.
-(pdftex.def)             Requested size: 167.99797pt x 142.03244pt.
-<figures/line_transient_multiload_snubber124_widebw.pdf, id=814, 241.40376pt x 
-204.52347pt>
+on input line 267.
+(pdftex.def)             Requested size: 179.43898pt x 151.70515pt.
+<figures/line_transient_multiload_snubber124_widebw.pdf, id=1004, 241.40376pt x
+ 204.52347pt>
 File: figures/line_transient_multiload_snubber124_widebw.pdf Graphic file (type
  pdf)
 <use figures/line_transient_multiload_snubber124_widebw.pdf>
 Package pdftex.def Info: figures/line_transient_multiload_snubber124_widebw.pdf
-  used on input line 202.
-(pdftex.def)             Requested size: 167.64067pt x 142.02946pt.
+  used on input line 267.
+(pdftex.def)             Requested size: 179.0559pt x 151.70074pt.
 
 
-[18
+[22
 
  <./figures/line_transient_multiload_snubber124.pdf> <./figures/line_transient_
 multiload_snubber124_widebw.pdf>]
-<figures/line_transient_esr_compare.pdf, id=922, 505.91196pt x 193.6758pt>
+<figures/line_transient_esr_compare.pdf, id=1113, 505.91196pt x 193.6758pt>
 File: figures/line_transient_esr_compare.pdf Graphic file (type pdf)
 <use figures/line_transient_esr_compare.pdf>
 Package pdftex.def Info: figures/line_transient_esr_compare.pdf  used on input 
-line 211.
-(pdftex.def)             Requested size: 329.10905pt x 125.9912pt.
+line 276.
+(pdftex.def)             Requested size: 351.52673pt x 134.57324pt.
 
 
-[19
+[23
 
  <./figures/line_transient_esr_compare.pdf>]
 
-[20
+[24
 
 ]
-<figures/psrr.pdf, id=991, 241.44252pt x 161.74805pt>
-File: figures/psrr.pdf Graphic file (type pdf)
-<use figures/psrr.pdf>
-Package pdftex.def Info: figures/psrr.pdf  used on input line 226.
+<figures/sim_psrr.pdf, id=1181, 241.44252pt x 161.74805pt>
+File: figures/sim_psrr.pdf Graphic file (type pdf)
+<use figures/sim_psrr.pdf>
+Package pdftex.def Info: figures/sim_psrr.pdf  used on input line 292.
 (pdftex.def)             Requested size: 239.00671pt x 160.11623pt.
 
 
-[21
+[25
+
+ <./figures/sim_psrr.pdf>]
+<figures/psrr.pdf, id=1234, 241.44252pt x 161.74805pt>
+File: figures/psrr.pdf Graphic file (type pdf)
+<use figures/psrr.pdf>
+Package pdftex.def Info: figures/psrr.pdf  used on input line 304.
+(pdftex.def)             Requested size: 239.00671pt x 160.11623pt.
+
+
+[26
 
  <./figures/psrr.pdf>]
 \tf@nav=\write6
@@ -1325,34 +1244,40 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: DEF62D297D7E042E9168E7B09DDD2972;596.
  ) 
 Here is how much of TeX's memory you used:
- 29390 strings out of 473190
- 637033 string characters out of 5715801
- 956059 words of memory out of 5000000
- 52045 multiletter control sequences out of 15000+600000
- 582094 words of font info for 110 fonts, out of 8000000 for 9000
+ 25771 strings out of 473190
+ 544236 string characters out of 5715801
+ 878567 words of memory out of 5000000
+ 48495 multiletter control sequences out of 15000+600000
+ 574915 words of font info for 92 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 128i,18n,123p,1914b,1130s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 128i,18n,123p,397b,1115s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb>
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></
-usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr
-/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/lo
-cal/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local
-/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></usr/local/
-texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/local/te
-xlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/local/texl
-ive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></usr/local/tex
-live/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi12.pfb></usr/local/tex
-live/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi8.pfb></usr/local/texl
-ive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi9.pfb></usr/local/texli
-ve/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive
-/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2
+usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></us
+r/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/l
+ocal/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/loca
+l/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/t
+exlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/local/te
+xlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></usr/local/tex
+live/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/local/texli
+ve/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmss9.pfb></usr/local/texlive
+/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb></usr/local/texliv
+e/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi10.pfb></usr/local/texliv
+e/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi12.pfb></usr/local/texliv
+e/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi8.pfb></usr/local/texlive
+/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmssi9.pfb></usr/local/texlive/
+2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2
+025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/202
+5/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2025/
+texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2
 025/texmf-dist/fonts/type1/public/cm-super/sfss0800.pfb></usr/local/texlive/202
 5/texmf-dist/fonts/type1/public/cm-super/sfss0900.pfb></usr/local/texlive/2025/
-texmf-dist/fonts/type1/public/cm-super/sfsx1200.pfb>
-Output written on main.pdf (21 pages, 706847 bytes).
+texmf-dist/fonts/type1/public/cm-super/sfss1000.pfb></usr/local/texlive/2025/te
+xmf-dist/fonts/type1/public/cm-super/sfss1440.pfb>
+Output written on main.pdf (26 pages, 835728 bytes).
 PDF statistics:
- 1142 PDF objects out of 1200 (max. 8388607)
- 389 compressed objects within 4 object streams
- 48 named destinations out of 1000 (max. 500000)
- 163 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1411 PDF objects out of 1440 (max. 8388607)
+ 478 compressed objects within 5 object streams
+ 58 named destinations out of 1000 (max. 500000)
+ 183 words of extra memory for PDF output out of 10000 (max. 10000000)
 

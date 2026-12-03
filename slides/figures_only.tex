@@ -1,0 +1,56 @@
+% EE372B LDO deck, figures only: a one-line label per slide (measurement, sim / lab), no bullets.
+% Same figure order as main.tex: simulation then lab in each section.
+% Build: ./build.sh   (builds main.pdf and figures_only.pdf)
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+\setbeamersize{text margin left=0.3cm, text margin right=0.3cm}
+\graphicspath{{figures/}}
+\definecolor{simred}{HTML}{B3241F}
+\definecolor{labblue}{HTML}{1757AC}
+% frame titles use the same blue as the Lab tag (simulation titles override to red)
+\setbeamercolor{frametitle}{fg=labblue}
+\newcommand{\simtag}{\textcolor{simred}{\textbf{Simulation}}}
+\newcommand{\labtag}{\textcolor{labblue}{\textbf{Lab}}}
+% slide label: simulation slides are red throughout, lab slides keep the default title colour
+\newcommand{\simlabel}[1]{\textcolor{simred}{#1 \textbar\ \textbf{Simulation}}}
+\newcommand{\lablabel}[1]{#1 \textbar\ \labtag}
+
+
+\setbeamerfont{frametitle}{size=\normalsize}
+% \fig{file}{Measurement}{sim|lab}: one figure under a one-line label
+\newcommand{\fig}[3]{\begin{frame}[plain]{\csname #3label\endcsname{#2}}\centering
+  \vfill\includegraphics[width=\textwidth,height=0.80\paperheight,keepaspectratio]{#1}\vfill
+  \end{frame}}
+% \figpair{file1}{file2}{Measurement}{sim|lab}: two figures side by side
+\newcommand{\figpair}[4]{\begin{frame}[plain]{\csname #4label\endcsname{#3}}\centering\vfill
+  \includegraphics[width=0.495\textwidth,height=0.78\paperheight,keepaspectratio]{#1}\hfill
+  \includegraphics[width=0.495\textwidth,height=0.78\paperheight,keepaspectratio]{#2}\vfill
+  \end{frame}}
+
+\begin{document}
+% Load regulation
+\fig{sim_load_regulation}{Load regulation}{sim}
+\fig{load_regulation}{Load regulation}{lab}
+\figpair{load_regulation_vbgr}{load_regulation_vota}{Load regulation: V\textsubscript{BGR} and V\textsubscript{OTA}}{lab}
+\fig{load_regulation_all}{Load regulation: V\textsubscript{OUT}, V\textsubscript{BGR}, V\textsubscript{OTA}}{lab}
+% Line regulation & dropout
+\fig{sim_line_regulation}{Line regulation \& dropout}{sim}
+\fig{line_regulation}{Line regulation \& dropout}{lab}
+\fig{line_regulation_all}{Line regulation: V\textsubscript{OUT}, V\textsubscript{BGR}, V\textsubscript{OTA}}{lab}
+% Load transient (lab only)
+\fig{load_transient}{Load transient (release), C\textsubscript{OUT} = 10\,\textmu F}{lab}
+\fig{load_transient_snubber124}{Load transient (release), RC snubber}{lab}
+\fig{load_step_cout}{Load transient vs C\textsubscript{OUT}}{lab}
+\fig{load_step_cout_overlay}{Load transient vs C\textsubscript{OUT}, overlaid}{lab}
+% Line transient
+\fig{sim_line_transient}{Line transient}{sim}
+\fig{line_transient}{Line transient, C\textsubscript{OUT} = 10\,\textmu F}{lab}
+\fig{line_transient_multiload_20261129-173135}{Line transient vs load}{lab}
+\figpair{line_transient_multiload_snubber124}{line_transient_multiload_snubber124_widebw}{Line transient, RC snubber: buffer normal vs wide-bandwidth mode}{lab}
+\fig{line_transient_esr_compare}{Line transient, with vs without RC snubber}{lab}
+% PSRR
+\fig{sim_psrr}{PSRR}{sim}
+\fig{psrr}{PSRR}{lab}
+\end{document}
