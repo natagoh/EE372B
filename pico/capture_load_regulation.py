@@ -132,6 +132,8 @@ def main():
                     help=f"allow codes > {MAX_SAFE_CODE} (31.6 ohm branch, ~38-63 mA)")
     ap.add_argument("--out", help="CSV path (default: ../final data/loadreg_<timestamp>.csv)")
     args = ap.parse_args()
+    if args.vin > 1.8:
+        sys.exit(f"--vin {args.vin} V refused: the LDO input must not exceed 1.8 V.")
 
     codes = parse_codes(args.codes)
     if any(not 0 <= c <= 31 for c in codes):
