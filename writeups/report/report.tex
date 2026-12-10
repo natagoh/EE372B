@@ -225,7 +225,23 @@ output edge is not included. \todo{recapture with $\Vin$ on CH1 and $\Vbgr$ if p
 \end{figure}
 
 \subsection{Temperature}
-\todo{$\Vbgr$ and $\Vout$ vs temperature (spec asks for these in the datasheet)}
+The bandgap output was read while the board cooled from \SI{18.2}{} to
+\SI{4.4}{\celsius} and again after it warmed back to \SI{19.6}{\celsius}
+(Fig.~\ref{fig:bgrtemp}). Over the cooling sweep $\Vbgr$ spans only \SI{0.44}{mV}
+(\SIrange{1.22212}{1.22256}{V}), a box-method temperature coefficient of
+\SI{24}{ppm/\celsius}; the least-squares slope is \SI{+21}{\micro\volt\per\celsius}
+(\SI{+17}{ppm/\celsius}). The reading after warming is \SI{0.26}{mV} below the
+\SI{18.2}{\celsius} value, which suggests the sensor and the die were not yet at the same
+temperature. \todo{how temperature was applied and measured; $\Vout$ vs temperature;
+simulated TC for comparison}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{bgr_vs_temp}
+  \caption{Bandgap reference vs temperature. Line: cooling sweep; open marker: reading after
+  warming back up.}
+  \label{fig:bgrtemp}
+\end{figure}
 
 % ===================================================================================
 \section{Discussion}\label{sec:disc}
@@ -273,6 +289,7 @@ Table~\ref{tab:summary} summarizes the results.
     PSRR at \SI{10}{kHz} & \SI{47}{dB} & \SIrange{24}{35}{dB} \\
     PSRR at \SI{1}{MHz} & \SIrange{23}{41}{dB} & $\geq$\SI{52}{dB} \\
     Startup (1\,\%) & \todo{} & \SI{33.6}{ms} \\
+    $\Vbgr$ TC (\SIrange{4.4}{18.2}{\celsius}) & \todo{} & \SI{24}{ppm/\celsius} \\
     $I_Q$ & \todo{} & \todo{} \\
     \bottomrule
   \end{tabular}

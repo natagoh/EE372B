@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  10 DEC 2026 03:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  10 DEC 2026 03:29
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -586,13 +586,18 @@ File: ../figures/startup_scope.pdf Graphic file (type pdf)
 <use ../figures/startup_scope.pdf>
 Package pdftex.def Info: ../figures/startup_scope.pdf  used on input line 222.
 (pdftex.def)             Requested size: 252.0pt x 168.46602pt.
+<../figures/bgr_vs_temp.pdf, id=562, 241.37616pt x 162.19972pt>
+File: ../figures/bgr_vs_temp.pdf Graphic file (type pdf)
+<use ../figures/bgr_vs_temp.pdf>
+Package pdftex.def Info: ../figures/bgr_vs_temp.pdf  used on input line 240.
+(pdftex.def)             Requested size: 252.0pt x 169.33711pt.
 
 
 [3 <../figures/overlay_line_regulation.pdf> <../figures/load_transient.pdf>]
 
 LaTeX Font Warning: Font shape `TS1/ptm/m/sc' undefined
 (Font)              using `TS1/ptm/m/n' instead
-(Font)              for symbol `textmu' on input line 258.
+(Font)              for symbol `textmu' on input line 274.
 
 
 
@@ -613,13 +618,13 @@ Before submitting the final camera ready copy, remember to:
 
 
 
-[5
-
- <../figures/overlay_psrr.pdf> <../figures/startup_scope.pdf>] (./report.aux)
+[5 <../figures/overlay_psrr.pdf> <../figures/startup_scope.pdf> <../figures/bgr
+_vs_temp.pdf>] (./report.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
+
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
@@ -627,13 +632,13 @@ Package rerunfilecheck Info: File `report.out' has not changed.
 (rerunfilecheck)             Checksum: 73AC66054C084722122F4868799D742B;1705.
  ) 
 Here is how much of TeX's memory you used:
- 14989 strings out of 473190
- 295328 string characters out of 5715801
- 688537 words of memory out of 5000000
- 38058 multiletter control sequences out of 15000+600000
+ 15002 strings out of 473190
+ 295677 string characters out of 5715801
+ 688656 words of memory out of 5000000
+ 38070 multiletter control sequences out of 15000+600000
  682367 words of font info for 152 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,11n,83p,455b,1025s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,83p,455b,1031s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb
 ></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb><
 /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></u
@@ -653,10 +658,10 @@ fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type
 1/urw/times/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/tim
 es/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a
 .pfb>
-Output written on report.pdf (5 pages, 461851 bytes).
+Output written on report.pdf (5 pages, 480644 bytes).
 PDF statistics:
- 954 PDF objects out of 1000 (max. 8388607)
- 444 compressed objects within 5 object streams
- 32 named destinations out of 1000 (max. 500000)
- 156 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1009 PDF objects out of 1200 (max. 8388607)
+ 459 compressed objects within 5 object streams
+ 33 named destinations out of 1000 (max. 500000)
+ 161 words of extra memory for PDF output out of 10000 (max. 10000000)
 

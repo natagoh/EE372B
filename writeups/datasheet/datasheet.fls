@@ -371,6 +371,10 @@ INPUT ../figures/startup_scope.pdf
 INPUT ../figures/startup_scope.pdf
 INPUT ../figures/startup_scope.pdf
 INPUT ../figures/startup_scope.pdf
+INPUT ../figures/bgr_vs_temp.pdf
+INPUT ../figures/bgr_vs_temp.pdf
+INPUT ../figures/bgr_vs_temp.pdf
+INPUT ../figures/bgr_vs_temp.pdf
 INPUT datasheet.aux
 INPUT ./datasheet.out
 INPUT ./datasheet.out

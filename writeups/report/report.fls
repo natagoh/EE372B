@@ -301,6 +301,10 @@ INPUT ../figures/startup_scope.pdf
 INPUT ../figures/startup_scope.pdf
 INPUT ../figures/startup_scope.pdf
 INPUT ../figures/startup_scope.pdf
+INPUT ../figures/bgr_vs_temp.pdf
+INPUT ../figures/bgr_vs_temp.pdf
+INPUT ../figures/bgr_vs_temp.pdf
+INPUT ../figures/bgr_vs_temp.pdf
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/vf/adobe/times/ptmr8c.vf
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmrc8t.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/times/ptmrc8t.tfm

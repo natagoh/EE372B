@@ -16,7 +16,7 @@
 \DeclareSIUnit\ohm{\ensuremath{\Omega}}   % Helvetica (T1) has no Omega glyph
 
 \definecolor{tired}{HTML}{C00000}
-\definecolor{band}{HTML}{1757AC}
+\definecolor{band}{HTML}{5A5A5A}   % section-header bar (grey)
 \newcommand{\todo}[1]{\textcolor{tired}{\textbf{[TODO: #1]}}}
 \newcommand{\Vout}{V_{\mathrm{OUT}}}
 \newcommand{\Vin}{V_{\mathrm{IN}}}
@@ -198,6 +198,8 @@ simulation; ``Meas'' is the bench measurement of one part.\par\vspace{0.3em}
   $\Vout$ & $\Iload = \SI{1.2}{\milli\ampere}$ & 1.219 & 1.219 & V \\
   & No load & --- & 1.41 (floats) & V \\
   $\Vbgr$ & All loads & \todo{} & 1.223 & V \\
+  $\Vbgr$ temp.\ coefficient & \SIrange{4.4}{18.2}{\celsius}, box method & \todo{} & 24 & ppm/\si{\celsius} \\
+  & least-squares slope & & +21 (+17 ppm/\si{\celsius}) & \si{\micro\volt\per\celsius} \\
   $I_Q$ & No load & \todo{} & \todo{} & \si{\micro\ampere} \\
   Max output current & $\Vout$ within 1\,\% of nominal & $\sim$32 & $\sim$35 & mA \\
   Dropout $V_{\mathrm{DO}}$ & 1\,\% drop in $\Vout$, $\Iload = \SI{1.2}{\milli\ampere}$ & 0.31 & 0.32 & V \\
@@ -262,10 +264,9 @@ otherwise noted. Red curves are simulation, blue are measurement.\normalsize
   \captionof{figure}{Startup, $\Vout$ (flat sections are beyond the scope range).}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\linewidth}\centering
-  \fbox{\parbox[c][0.6\linewidth][c]{0.9\linewidth}{\centering
-    \todo{$\Vbgr$ and $\Vout$ vs temperature --- required by the spec;
-    no temperature data captured yet}}}
-  \captionof{figure}{$\Vbgr$ and $\Vout$ vs temperature.}
+  \includegraphics[width=\linewidth]{bgr_vs_temp}
+  \captionof{figure}{$\Vbgr$ vs temperature, \SIrange{4.4}{19.6}{\celsius}. Open marker:
+  reading after warming back up. \todo{$\Vout$ vs temperature}}
 \end{minipage}
 
 % ======================================================================= app info

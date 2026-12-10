@@ -3,7 +3,8 @@
 #   ./build.sh   -> datasheet/datasheet.pdf, report/report.pdf
 # Regenerate the plots first if the data changed (IEEE style is what gets copied):
 #   cd "../final data" && for f in plot_simulations plot_overlay plot_psrr plot_load_regulation \
-#       plot_line_regulation plot_line_transient plot_load_transient plot_startup_scope; do
+#       plot_line_regulation plot_line_transient plot_load_transient plot_startup_scope \
+#       plot_bgr_temp; do
 #       python $f.py --ieee; done
 set -euo pipefail
 cd "$(dirname "$0")"
