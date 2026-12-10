@@ -1,0 +1,299 @@
+% EE372B custom LDO -- bring-up report (DRAFT), IEEE conference format.
+% Build: ../build.sh  (copies the IEEE-style plots into ../figures/, then latexmk)
+% Red \todo{...} marks things still to fill in or confirm.
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{cite,amsmath,graphicx,booktabs,xcolor}
+\usepackage[detect-all]{siunitx}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/}}
+\sisetup{per-mode=symbol, range-phrase=--, range-units=single}
+
+\definecolor{tired}{HTML}{C00000}
+\newcommand{\todo}[1]{\textcolor{tired}{\textbf{[TODO: #1]}}}
+\newcommand{\Vout}{V_{\mathrm{OUT}}}
+\newcommand{\Vin}{V_{\mathrm{IN}}}
+\newcommand{\Vbgr}{V_{\mathrm{BGR}}}
+\newcommand{\Vota}{V_{\mathrm{OTA}}}
+\newcommand{\Cout}{C_{\mathrm{OUT}}}
+\newcommand{\Iload}{I_{\mathrm{LOAD}}}
+\newcommand{\Rout}{R_{\mathrm{OUT}}}
+
+\begin{document}
+
+\title{Bring-Up and Characterization of a\\1.2-V Low-Dropout Regulator}
+
+\author{\IEEEauthorblockN{\todo{Author names}}
+\IEEEauthorblockA{Department of Electrical Engineering, Stanford University\\
+Stanford, CA, USA}}
+
+\maketitle
+
+\begin{abstract}
+We report the bring-up of a custom low-dropout regulator (LDO) with an on-chip bandgap
+reference, packaged in a 32-pin QFN. A purpose-built test board combines the chip with a
+binary-weighted, MOSFET-switched load bank, a 24-bit ADC read by a Raspberry Pi Pico, and a
+buffered input path for line-transient and PSRR tests; bench instruments are scripted in
+Python. From a \SI{1.8}{V} input the regulator delivers \SI{1.219}{V} at
+\SI{1.2}{\milli\ampere} and stays in regulation to $\sim$\SI{35}{\milli\ampere}. Measured
+load regulation is \SI{-1.40}{\milli\volt\per\milli\ampere} (simulated $-1.67$), line
+regulation \SIrange{37}{43}{\milli\volt\per\volt} (simulated \SIrange{37.7}{43}{}), and
+dropout \SI{0.32}{V} at \SI{1.2}{\milli\ampere} rising to \SI{0.47}{V} at
+\SI{24.9}{\milli\ampere}, all within a few percent of simulation. Dynamic behaviour departs
+from simulation: line-step spikes are $\sim$25$\times$ the simulated \SI{4.7}{mV}, the slow
+loop produces a \SI{580}{mV} overshoot on load release, and PSRR rises with frequency rather
+than falling. We trace these differences to board-level parasitics, the input buffer and the
+off-chip output capacitor, and show that an RC snubber on the output damps the ringing.
+\end{abstract}
+
+\begin{IEEEkeywords}
+low-dropout regulator, bandgap reference, PSRR, silicon bring-up, test automation
+\end{IEEEkeywords}
+
+% ===================================================================================
+\section{Introduction}
+\todo{one paragraph: motivation for the chip, what the class flow was (design $\to$
+tape-out $\to$ package $\to$ bring-up), and the goals of the bring-up: verify regulation,
+measure every datasheet parameter, and compare with simulation.} Section~\ref{sec:chip}
+summarizes the chip, Sections~\ref{sec:pcb}--\ref{sec:assembly} the test board and its
+assembly, Section~\ref{sec:test} the measurements, and Section~\ref{sec:disc} the comparison
+with simulation.
+
+% ===================================================================================
+\section{Chip Overview}\label{sec:chip}
+The LDO regulates a \SIrange{1.5}{1.8}{V} input down to a fixed \SI{1.22}{V}. A bandgap
+reference ($\Vbgr = \SI{1.223}{V}$ measured) sets the output through an OTA error amplifier
+driving a \todo{PMOS} pass device; the measured OTA output falls from \SI{1.23}{V} to
+\SI{0.52}{V} as the load rises to \SI{25}{\milli\ampere}, consistent with a PMOS pass device
+whose gate is pulled down for more current. Three internal nodes are pinned out:
+\texttt{BGR\_VREF} (bandgap output), \texttt{OTA\_VREF} (error-amplifier reference input) and
+\texttt{OTA\_OUT} (pass-device gate drive), so the loop can run from an external reference
+and its internal state can be observed. \todo{custom features, process, die photo / layout
+figure, simulated loop bandwidth and phase margin}
+
+% ===================================================================================
+\section{PCB Design}\label{sec:pcb}
+Fig.~\ref{fig:sch} shows the test-board schematic. Its main blocks are:
+\begin{itemize}
+  \item \textbf{DUT and decoupling.} The QFN32 LDO (U2) with jumper-selectable output
+        capacitors ($\Cout$ = \SI{1}{nF} to \SI{10}{\micro F}, plus an RC-snubber option).
+  \item \textbf{Programmable load.} Five FDV305N MOSFETs (Q1--Q5) switch binary-weighted
+        resistors (\SI{1000}{}, \SI{250}{}, \SI{125}{}, \SI{125}{} and \SI{31.6}{\ohm}) from
+        the Pico's GPIO, giving 32 load codes from 0 to $\sim$\SI{38}{\milli\ampere}.
+  \item \textbf{Measurement.} An ADS1220 24-bit ADC (U3) reads $\Vout$, $\Vbgr$ and $\Vota$
+        against the LDO ground over SPI; it runs from the Pico's \SI{3.3}{V} rail.
+  \item \textbf{Input path.} A BUF634A buffer (U4) drives $\Vin$ from a function generator
+        (SMA), so line steps and PSRR ripple can be applied without the generator's
+        \SI{50}{\ohm} source dropping the DC level under load.
+  \item \textbf{Access.} SMA connectors for the input and output sense points and test points
+        on every internal node.
+\end{itemize}
+\todo{layout figure and design choices: ground plane, Kelvin sensing, placement of
+decoupling, why the buffer bandwidth jumper (JP3) exists}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth,page=1]{schematic}
+  \caption{Test-board schematic. \todo{crop or redraw so it is legible at this size}}
+  \label{fig:sch}
+\end{figure*}
+
+% ===================================================================================
+\section{Assembly and Power-Up}\label{sec:assembly}
+\todo{photo of the assembled board with the main components boxed and labelled
+(spec requirement)}
+
+\todo{issues found at power-up and how they were debugged.} Issues seen during
+characterization:
+\begin{itemize}
+  \item The ADC intermittently read back all zeros at start-up. Pin-level checks showed its
+        \texttt{DRDY} output clamped low and \texttt{MISO} undriven, i.e.\ an unpowered
+        ADS1220; re-seating the \SI{3.3}{V} supply link restored it. The firmware now
+        retries the register read-back and leaves the load off if the ADC never answers.
+  \item The IDE's MicroPython extension auto-reconnects to the Pico and halts the firmware,
+        which silently stopped automated runs; the scripts now detect a non-responding Pico.
+  \item A blocking scope acquisition with no trigger hung the oscilloscope; captures now use
+        single-shot acquisition with polling and fall back to auto-trigger on timeout.
+  \item With the generator driving $\Vin$ directly, its \SI{50}{\ohm} output resistance
+        dropped $\sim$\SI{50}{mV} per mA of load; the BUF634A buffer fixes the DC level,
+        but still sags $\sim$\SI{8}{}--\SI{10}{\milli\volt\per\milli\ampere}.
+\end{itemize}
+
+% ===================================================================================
+\section{Test Setup and Characterization}\label{sec:test}
+\subsection{Setup}
+The bench comprises an Agilent 33220A function generator ($\Vin$ DC, steps and ripple), an
+Agilent 54624A oscilloscope over RS-232, an HP 8591E spectrum analyzer over GPIB, an Agilent
+E3648A supply, and the on-board Pico/ADS1220 for DC readings and load switching. Python
+scripts drive each test and write one CSV per run; the input is never set above
+\SI{1.8}{V}. Limitations: the scope's 8-bit range clips large transients at fine V/div, the
+analyzer floor makes some high-frequency PSRR points lower bounds, the scripted load is a
+resistor bank rather than a current source, and all measurements are on one part at room
+temperature. \todo{photo of the bench}
+
+\subsection{DC regulation}
+Fig.~\ref{fig:ovl_load} overlays measured and simulated load regulation. Between
+\SI{1.2}{} and \SI{24.9}{\milli\ampere} the output falls \SI{1.40}{\milli\volt\per\milli\ampere}
+($\Rout = \SI{1.40}{\ohm}$, $R^2 = 0.9999$) against \SI{1.67}{\ohm} simulated, identical for
+all three $\Cout$; the bandgap moves only \SI{0.17}{mV} over the sweep. The lab part holds
+regulation to $\sim$\SI{35}{\milli\ampere}, slightly beyond the simulated $\sim$\SI{32}{}.
+Line regulation (Fig.~\ref{fig:ovl_line}) is \SIrange{37}{43}{\milli\volt\per\volt} measured
+and \SIrange{37.7}{43}{} simulated, and the dropout knee matches to within
+\SI{30}{mV} at every load.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{overlay_load_regulation}
+  \caption{Load regulation at $\Vin = \SI{1.8}{V}$: simulation (red) and measurement for three
+  output capacitors (blue).}
+  \label{fig:ovl_load}
+\end{figure}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{overlay_line_regulation}
+  \caption{Line regulation, one panel per load: simulation (red) and measurement (blue). Below
+  dropout the simulated output collapses because its load is an ideal current source; the
+  measured resistive load draws less current as $\Vout$ falls.}
+  \label{fig:ovl_line}
+\end{figure*}
+
+\subsection{Load transient}
+The Pico toggles the load between \SI{1.2}{} and \SI{20}{\milli\ampere} every
+\SI{100}{ms} while the scope captures $\Vout$ (Fig.~\ref{fig:loadtran}). Turning the load on
+dips the output by $\sim$\SI{0.3}{V} with a \SI{15}{ms} recovery, independent of $\Cout$.
+Releasing it drives the output \SI{580}{mV} high, pinned just below $\Vin$ for
+$\sim$\SI{8}{ms}, followed by an undershoot to \SI{0.98}{V} and 3--4 cycles of ringing that
+settle in $\sim$\SI{30}{ms}. The ringing period implies a loop crossover of only
+$\sim$\SIrange{100}{200}{Hz}. Adding \SI{124}{\ohm} in series with the \SI{10}{\micro F}
+output capacitor (with \SI{100}{nF} in parallel) places a zero near \SI{128}{Hz}: the
+undershoot then stops at \SI{1.09}{V} and the output settles in \SI{20}{ms}. No load-step
+simulation was available for comparison. \todo{add one if possible}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{load_transient}
+  \caption{Load release \SI{20}{} $\to$ \SI{1.2}{\milli\ampere}, $\Cout = \SI{10}{\micro F}$.}
+  \label{fig:loadtran}
+\end{figure}
+
+\subsection{Line transient}
+A \SI{100}{mV} step on $\Vin$ moves the simulated output by only \SI{4.4}{mV}
+(\SI{44}{\milli\volt\per\volt}), settling in \SI{0.5}{ms}. The measured settled shift agrees
+(\SI{39}{\milli\volt\per\volt}), but each edge produces a spike of \SIrange{86}{129}{mV}
+(Fig.~\ref{fig:ovl_linetran}), followed at light load by ringing. The RC snubber reduces the
+\SI{1.2}{\milli\ampere} spike from \SI{109}{} to \SI{86}{mV} and the ringing from
+\SI{86}{} to \SI{28}{mV} peak-to-peak.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{overlay_line_transient}
+  \caption{Line transient, change from the pre-step level: simulation (red) and measurement with
+  $\Cout = \SI{10}{\micro F}$ (blue). At \SI{4.8}{} and \SI{9.6}{\milli\ampere} the measured
+  pre-step $\Vin$ lies below the scope's CH1 range, so the measured $\Delta\Vin$ reads low.}
+  \label{fig:ovl_linetran}
+\end{figure*}
+
+\subsection{PSRR}
+A \SI{100}{mVpp} sine on the \SI{1.8}{V} input is measured at the $\Vin$ pin by a sine fit to
+the scope capture, and at $\Vout$ with the spectrum analyzer; PSRR is
+$20\log_{10}(V_{\mathrm{in}}/V_{\mathrm{out}})$. The measured PSRR (Fig.~\ref{fig:ovl_psrr})
+is \SI{35}{dB} at \SI{10}{kHz} and light load, falling to \SI{24}{dB} at
+\SI{19}{\milli\ampere}, then rises at $\sim$\SI{20}{dB} per decade to \SIrange{45}{60}{dB}
+above \SI{300}{kHz}. Narrow dips at \SI{76}{kHz} harmonics are bench interference.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{overlay_psrr}
+  \caption{PSRR, one panel per load: simulation (red) and measurement (blue). Open triangles
+  are lower bounds (output near the analyzer noise floor or bench interference).}
+  \label{fig:ovl_psrr}
+\end{figure*}
+
+\subsection{Startup}
+Stepping $\Vin$ from 0 to \SI{1.8}{V}, the output rises in under \SI{0.2}{ms}, overshoots
+for $\sim$\SI{10}{ms}, undershoots to \SI{1.003}{V} at \SI{15.8}{ms} and is within
+1\,\% of its final \SI{1.2155}{V} \SI{33.6}{ms} after its rising edge
+(Fig.~\ref{fig:startup}). This capture has no $\Vin$ trace, so the delay from $\Vin$ to the
+output edge is not included. \todo{recapture with $\Vin$ on CH1 and $\Vbgr$ if possible}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{startup_scope}
+  \caption{Startup. Flat sections at the dashed lines are beyond the scope range.}
+  \label{fig:startup}
+\end{figure}
+
+\subsection{Temperature}
+\todo{$\Vbgr$ and $\Vout$ vs temperature (spec asks for these in the datasheet)}
+
+% ===================================================================================
+\section{Discussion}\label{sec:disc}
+\textbf{DC agreement.} Regulation, dropout and output level match simulation within a few
+percent. The lower measured $\Rout$ (\SI{1.40}{} vs \SI{1.67}{\ohm}) \todo{explain:
+board-level Kelvin sensing? process corner?}. Below dropout the curves diverge only because
+the simulation's ideal current-source load forces the output negative, whereas the bench's
+resistive load draws less current as the output falls.
+
+\textbf{Line-transient spikes.} The simulation applies ideal steps directly at the input pin.
+On the bench the step passes through the BUF634A and the board's input inductance, so the
+fast edge couples into the output through the pass device's capacitance before the slow loop
+can respond; the snubber's reduction of the ringing confirms that the output network shapes
+this response. \todo{quantify with a parasitic-annotated simulation}
+
+\textbf{PSRR trend.} Simulation predicts PSRR falling above $\sim$\SI{25}{kHz}, as expected
+once the loop gain rolls off; the bench shows the opposite. Above the loop bandwidth the
+off-chip \SI{10}{\micro F} output capacitor, with its low impedance, filters the ripple
+increasingly well, giving the observed $\sim$\SI{20}{dB} per decade rise.
+\todo{check which $\Cout$ the PSRR simulation used.} The simulated \SI{1.2}{dB} notch at
+\SI{398}{kHz} (\SI{1.2}{\milli\ampere}) is a single point and is likely a simulation
+artefact.
+
+\textbf{Slow loop.} The load-release overshoot and ringing point to a crossover of
+$\sim$\SIrange{100}{200}{Hz}. \todo{compare with simulated loop bandwidth and phase margin}
+
+Table~\ref{tab:summary} summarizes the results.
+
+\begin{table}[t]
+  \caption{Summary of results ($\Vin = \SI{1.8}{V}$, $\Cout = \SI{10}{\micro F}$)}
+  \label{tab:summary}
+  \centering\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Metric & Simulation & Measured \\
+    \midrule
+    $\Vout$ at \SI{1.2}{\milli\ampere} & \SI{1.219}{V} & \SI{1.219}{V} \\
+    Load regulation & \SI{-1.67}{\milli\volt\per\milli\ampere} & \SI{-1.40}{\milli\volt\per\milli\ampere} \\
+    Line regulation & \SIrange{37.7}{43}{\milli\volt\per\volt} & \SIrange{37}{43}{\milli\volt\per\volt} \\
+    Dropout, \SI{1.2}{} / \SI{24.9}{\milli\ampere} & \SI{0.31}{} / \SI{0.50}{V} & \SI{0.32}{} / \SI{0.47}{V} \\
+    Max load (1\,\% drop) & $\sim$\SI{32}{\milli\ampere} & $\sim$\SI{35}{\milli\ampere} \\
+    Line step, \SI{100}{mV} & $+\SI{4.7}{mV}$ & $+\SI{109}{}$ / $-\SI{83}{mV}$ \\
+    Load release, \SI{20}{} $\to$ \SI{1.2}{\milli\ampere} & --- & $+\SI{580}{mV}$ \\
+    PSRR at \SI{10}{kHz} & \SI{47}{dB} & \SIrange{24}{35}{dB} \\
+    PSRR at \SI{1}{MHz} & \SIrange{23}{41}{dB} & $\geq$\SI{52}{dB} \\
+    Startup (1\,\%) & \todo{} & \SI{33.6}{ms} \\
+    $I_Q$ & \todo{} & \todo{} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ===================================================================================
+\section{Conclusion}
+The LDO regulates as designed: output level, line and load regulation and dropout all agree
+closely with simulation. Its dynamic response is limited by a low loop bandwidth, which
+causes large overshoot on load release and lets board parasitics dominate line steps;
+adding series resistance to the output capacitor is an effective board-level fix.
+\todo{future work: temperature sweep, $I_Q$, higher-bandwidth loop in a respin}
+
+\section*{Acknowledgment}
+\todo{course staff, lab support}
+
+\begin{thebibliography}{1}
+\bibitem{tps7a70} Texas Instruments, ``TPS7A7001 very low input, very low dropout
+  2-A regulator with enable,'' datasheet. \todo{version / URL}
+\bibitem{ads1220} Texas Instruments, ``ADS1220 4-channel, 2-kSPS, low-power, 24-bit ADC
+  with integrated PGA and reference,'' datasheet.
+\end{thebibliography}
+
+\end{document}

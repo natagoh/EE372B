@@ -59,9 +59,9 @@ def grid_axes(nrows, ncols, figsize, sharex=True, sharey=True):
 
 
 def panel_label(ax, text):
-    ax.text(0.03, 0.96, text, transform=ax.transAxes, ha="left", va="top",
-            fontsize=8 if not plot_style.IEEE else 6, color="black",
-            bbox=dict(fc="white", ec="none", pad=1.0))
+    """Load label above the panel (left-aligned title: kept in the IEEE version too)."""
+    ax.set_title(text, loc="left", fontsize=8.5 if not plot_style.IEEE else 6.5,
+                 color="black", pad=3)
 
 
 def source(fig, text):
@@ -103,8 +103,8 @@ def line_regulation(out_dir, show):
     sim = {k: rd(p) for k, p in by_load("line_reg_*ma.csv").items()}
     lab = load_multi(LAB_LINEREG)
     fig, axes = grid_axes(2, 4, (11, 5.6))
-    fig.subplots_adjust(left=0.07, right=0.985, top=0.86, bottom=0.12, wspace=0.08,
-                        hspace=0.12)
+    fig.subplots_adjust(left=0.07, right=0.985, top=0.84, bottom=0.12, wspace=0.2,
+                        hspace=0.28)
     for ax, (i_ma, _, pts) in zip(axes.flat, lab):
         ks, (xs, ys) = nearest(sim, i_ma)
         ax.plot(xs, ys, "-", **SIM_KW)
@@ -144,8 +144,8 @@ def psrr(out_dir, show):
     groups, _ = load_csv(LAB_PSRR)
     classify(groups, True)
     fig, axes = grid_axes(2, 3, (10.5, 6.2))
-    fig.subplots_adjust(left=0.07, right=0.985, top=0.86, bottom=0.11, wspace=0.08,
-                        hspace=0.14)
+    fig.subplots_adjust(left=0.07, right=0.985, top=0.84, bottom=0.11, wspace=0.18,
+                        hspace=0.3)
     for ax, (i_ma, pts) in zip(axes.flat, groups.items()):
         ks, (f, db) = nearest(sim, i_ma)
         ax.plot(f, db, "-", **SIM_KW)
@@ -196,8 +196,8 @@ def line_transient(out_dir, show):
     caps = [c for c in read_multiload(LAB_LINETRAN).values() if not c["note"]]
     caps = [nearest({c["i_ma"]: c for c in caps}, k)[1] for k in sim]   # lab load per sim load
     fig, axes = grid_axes(2, len(sim), (10.5, 6.0), sharey="row")
-    fig.subplots_adjust(left=0.08, right=0.985, top=0.86, bottom=0.11, wspace=0.08,
-                        hspace=0.1)
+    fig.subplots_adjust(left=0.08, right=0.985, top=0.84, bottom=0.11, wspace=0.12,
+                        hspace=0.16)
     t_lo, t_hi = -2.0, 20.0
     for j, ((ks, (tsi, dvi, tso, dvo)), c) in enumerate(zip(sim.items(), caps)):
         t = np.array(c["t"])
@@ -223,8 +223,8 @@ def line_transient(out_dir, show):
     if not plot_style.IEEE:   # IEEE: title goes in the caption
         fig.suptitle("LDO line transient: simulation vs lab", fontsize=13,
                      fontproperties=plot_style.helvetica_bold() if not plot_style.IEEE else None)
-    fig.text(0.5, 0.905, "change from the pre-step level; sim VIN steps are ideal, "
-             "lab edges take ~0.7 ms", ha="center", fontsize=8.5, color=TEXT_2)
+    fig.text(0.5, 0.905, "change from the pre-step level; sim VIN steps are ideal, lab edges take "
+             "~0.7 ms; lab VIN at 4.8/9.6 mA starts below the CH1 range, so its step reads low", ha="center", fontsize=8.5, color=TEXT_2)
     source(fig, "sim: line_tran_*ma_vin/vout.csv; lab: " + os.path.basename(LAB_LINETRAN))
     save_figure(fig, "overlay_line_transient", out_dir, show, tight=False)
 
