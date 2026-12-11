@@ -14,6 +14,10 @@ Inputs (two-column Cadence CSV exports, x then y):
   load_reg_vout.csv           a separate 0.5 mA-step run, ~3.5 mV lower throughout
   psrr_<I>ma.csv              PSRR (dB) vs frequency (Hz)
   line_tran_<I>ma_vin/vout.csv  VIN / VOUT vs time (s), step at t = 0.18 s
+  load_tran_il.csv            load current (A) vs time: 1.2 <-> 20.4 mA, on at 0.21 s, off 0.31 s
+  load_tran_vout_<C>.csv      VOUT vs time for C_OUT = 100n / 1u / 10u / 11u, and _with_esr
+                              (10 uF + 124 ohm series ESR || 100 nF)
+  temp_vout.csv               VOUT (V) vs temperature (C), -25 to 125 C
 The simulated load is an ideal current source, so past the LDO's limit (~36 mA) VOUT
 is forced negative; the load-regulation plot shows 0.65 V and up (same range as lab).
 """
@@ -196,6 +200,113 @@ def line_transient(out_dir, show):
     save_figure(fig, "sim_line_transient", out_dir, show, tight=False)
 
 
+LOAD_TRAN_CASES = [("100n", r"$C_{\mathrm{OUT}}$ = 100 nF"),
+                   ("1u", r"$C_{\mathrm{OUT}}$ = 1 $\mathrm{\mu}$F"),
+                   ("10u", r"$C_{\mathrm{OUT}}$ = 10 $\mathrm{\mu}$F"),
+                   ("11u", r"$C_{\mathrm{OUT}}$ = 11 $\mathrm{\mu}$F"),
+                   ("with_esr", r"10 $\mathrm{\mu}$F + 124 $\Omega$ $\parallel$ 100 nF")]
+LOAD_ON_S = 0.210     # simulated load-on edge (s); release at 0.310 s
+
+
+def load_transient(out_dir, show):
+    """Load step 1.2 <-> 20.4 mA. Top: load current over the whole run (ms). Middle: VOUT
+    over the whole run (ms). Bottom: VOUT zoomed on the load-on and the release edge (us),
+    one colour per C_OUT - the response is over within ~0.1 ms, so at the full time scale
+    every C_OUT is the same square wave."""
+    ti, il = rd(os.path.join(SIM, "load_tran_il.csv"))
+    fig = plt.figure(figsize=(7.5, 8.6), dpi=150)
+    fig.patch.set_facecolor("white")
+    outer = fig.add_gridspec(2, 1, height_ratios=[2.0, 1.5], left=0.13, right=0.97,
+                             top=0.9, bottom=0.08, hspace=0.28)
+    top = outer[0].subgridspec(2, 1, height_ratios=[0.8, 1.2], hspace=0.08)
+    bot = outer[1].subgridspec(1, 2, wspace=0.08)
+    ax1 = fig.add_subplot(top[0])
+    ax_full = fig.add_subplot(top[1], sharex=ax1)
+    ax_on = fig.add_subplot(bot[0])
+    ax_off = fig.add_subplot(bot[1], sharey=ax_on)
+    for ax in (ax1, ax_full, ax_on, ax_off):
+        ax.grid(True, which="major", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+    ax1.plot((ti - LOAD_ON_S) * 1e3, il * 1e3, "-", color=SERIES, lw=1.3)
+    zoom_us = (-5.0, 60.0)
+    colors = ramp_for(len(LOAD_TRAN_CASES), SIM_RAMP)
+    entries, names, files = [], [], []
+    print("\n== load transient (sim, 1.2 <-> 20.4 mA, on at 210 ms, off at 310 ms)")
+    for k, ((key, label), c) in enumerate(zip(LOAD_TRAN_CASES, colors)):
+        p = os.path.join(SIM, f"load_tran_vout_{key}.csv")
+        if not os.path.exists(p):
+            continue
+        t, v = rd(p)
+        ax_full.plot((t - LOAD_ON_S) * 1e3, v, "-", color=c, lw=1.1, zorder=3 + k)
+        for ax, t0 in ((ax_on, LOAD_ON_S), (ax_off, LOAD_ON_S + 0.1)):
+            x = (t - t0) * 1e6
+            m = (x >= -1000) & (x <= 1000)     # xlim crops; keep the sparse points past it
+            ax.plot(x[m], v[m], "-", color=c, lw=1.3, zorder=3 + k)
+        entries.append(Line2D([], [], color=c, lw=1.6))
+        names.append(label)
+        files.append(p)
+        msg = []
+        for t0, kind in ((LOAD_ON_S, "on"), (LOAD_ON_S + 0.1, "off")):
+            pre = v[(t < t0) & (t > t0 - 0.01)].mean()
+            m = (t >= t0) & (t < t0 + 0.09)
+            seg, ts = v[m], t[m]
+            fin = seg[-5:].mean()
+            pk = seg.min() if kind == "on" else seg.max()
+            bad = np.where(np.abs(seg - fin) > 0.001)[0]
+            st = (ts[bad[-1]] - t0) * 1e6 if len(bad) else 0.0
+            msg.append(f"{kind}: {(fin - pre) * 1e3:+.1f} mV step, peak {(pk - pre) * 1e3:+.1f} mV, "
+                       f"within 1 mV after {st:.0f} us")
+        print(f"   {key:9s} " + " | ".join(msg))
+    for ax in (ax_on, ax_off):
+        ax.set_xlim(*zoom_us)
+        ax.xaxis.set_major_locator(MaxNLocator(nbins=4, steps=[1, 2, 5, 10]))
+    ax_off.tick_params(labelleft=False)
+    ax1.yaxis.set_major_locator(MaxNLocator(nbins=4))
+    ax_on.yaxis.set_major_locator(MaxNLocator(nbins=6))
+    ax_on.yaxis.set_major_formatter(tick_format(0.05))
+    ax1.xaxis.set_major_locator(MaxNLocator(nbins=6, steps=[1, 2, 5, 10]))
+    ax_full.yaxis.set_major_locator(MaxNLocator(nbins=4))
+    ax_full.yaxis.set_major_formatter(tick_format(0.05))
+    ax1.tick_params(labelbottom=False)
+    axis_labels(ax1, "", r"$\mathbf{I_{LOAD}}$ (mA)")
+    axis_labels(ax_full, "Time from load-on edge (ms)", r"$\mathbf{V_{OUT}}$ (V)")
+    axis_labels(ax_on, r"Time from load-on edge ($\mathrm{\mu}$s)", r"$\mathbf{V_{OUT}}$ (V)")
+    axis_labels(ax_off, r"Time from release edge ($\mathrm{\mu}$s)", "")
+    fig.align_ylabels((ax1, ax_full, ax_on))
+    title_block(ax1, "LDO load transient (simulation)",
+                r"$I_{\mathrm{LOAD}}$ 1.2 $\leftrightarrow$ 20.4 mA, 100 ms per level, "
+                r"$V_{\mathrm{IN}}$ = 1.8 V")
+    import plot_style
+    # empty space inside the high-load stretch of the I_LOAD panel
+    legend_box(ax1, entries, names, loc="center left", bbox_to_anchor=(0.09, 0.5),
+               **({"fontsize": 4.2, "handlelength": 1.0, "borderpad": 0.25} if plot_style.IEEE else {}))
+    source(fig, files[:1] + ["..."])
+    save_figure(fig, "sim_load_transient", out_dir, show, tight=False)
+
+
+def vout_vs_temp(out_dir, show):
+    p = os.path.join(SIM, "temp_vout.csv")
+    if not os.path.exists(p):
+        return
+    t, v = rd(p)
+    tc = (v.max() - v.min()) / (v.mean() * (t.max() - t.min())) * 1e6
+    fig, ax = new_figure()
+    ax.plot(t, v * 1e3, "-", color=SERIES, lw=1.6)
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=8, steps=[1, 2, 5, 10]))
+    ax.yaxis.set_major_locator(MaxNLocator(nbins=6, steps=[1, 2, 5, 10]))
+    ax.yaxis.set_major_formatter(lambda y, _: f"{y:.0f}")
+    axis_labels(ax, "Temperature (°C)", r"$\mathbf{V_{OUT}}$ (mV)")
+    title_block(ax, "LDO output vs temperature (simulation)",
+                f"{t.min():.0f} to {t.max():.0f} °C; box-method TC {tc:.0f} ppm/°C")
+    legend_box(ax, [Line2D([], [], color=SERIES, lw=1.6)], [r"$V_{\mathrm{OUT}}$, simulated"],
+               loc="lower left")
+    source(fig, [p])
+    save_figure(fig, "sim_vout_vs_temp", out_dir, show)
+    print(f"\n== VOUT vs temperature (sim): {v.min():.4f} .. {v.max():.4f} V over "
+          f"{t.min():.0f} .. {t.max():.0f} C (span {(v.max() - v.min()) * 1e3:.2f} mV), "
+          f"box TC {tc:.1f} ppm/C")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Plot the Cadence simulation exports.")
     ap.add_argument("--out", default=PLOTS_DIR)
@@ -209,6 +320,8 @@ def main():
     line_regulation(args.out, args.show)
     psrr(args.out, args.show)
     line_transient(args.out, args.show)
+    load_transient(args.out, args.show)
+    vout_vs_temp(args.out, args.show)
 
 
 if __name__ == "__main__":

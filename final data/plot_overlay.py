@@ -11,6 +11,9 @@ simulation = red line, lab = blue markers + line (same colour coding as the slid
   overlay_psrr              PSRR vs frequency, one panel per load
   overlay_line_transient    change in VIN / VOUT from the pre-step level vs time from the
                             VIN rising edge, one column per load (lab C_OUT = 10 uF)
+  overlay_*_combined        the same three on ONE set of axes each (single-column size):
+                            sim = red ramp, lab = blue ramp, light -> dark with load; each
+                            legend entry is a red/blue pair for one load
 
 Lab inputs are the same files the lab plots use; sim inputs are ../cadence simulations/.
 """
@@ -22,13 +25,14 @@ import statistics as st
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.legend_handler import HandlerTuple
 from matplotlib.lines import Line2D
 from matplotlib.ticker import EngFormatter, MaxNLocator
 
 import plot_style
 from plot_simulations import SIM, by_load, rd
-from plot_style import (GRID, HERE, PLOTS_DIR, RAMP, SERIES, SIM_SERIES, TEXT_2,
-                        add_style_args, apply_style, axis_labels, legend_box, new_figure,
+from plot_style import (GRID, HERE, PLOTS_DIR, RAMP, SERIES, SIM_RAMP, SIM_SERIES, TEXT_2,
+                        add_style_args, apply_style, axis_labels, legend_box, new_figure, ramp_for,
                         save_figure, tick_format, title_block)
 
 LAB_LOADREG = sorted(glob.glob(os.path.join(HERE, "loadreg_cout_*.csv")))
@@ -70,33 +74,43 @@ def source(fig, text):
 
 # ------------------------------------------------------------------------------------
 def load_regulation(out_dir, show):
+    """One sim trace and one lab trace per C_OUT. The sim exports for the three C_OUT are
+    identical (DC analysis), so the red traces lie on top of each other; different dash
+    patterns keep all three visible."""
     from plot_load_regulation import load_points, series_label
     fig, ax = new_figure()
-    x, y = rd(os.path.join(SIM, "load_reg_vout_10uf.csv"))
-    ax.plot(x * 1e3, y, "-", **SIM_KW)
-    entries, names = [SIM_H], ["Simulation (any C_OUT, DC)"]
-    blues = [RAMP[1], RAMP[2], RAMP[4]]
-    files = sorted(LAB_LOADREG, key=lambda p: series_label(p)[0] or 0)
-    for path, c, m in zip(files, blues, ("o", "s", "^")):
+    files = sorted(LAB_LOADREG, key=lambda p: series_label(p)[0] or 0)     # 1n, 100n, 10u
+    sim_keys = {1e-9: "1nf", 1e-7: "100nf", 1e-5: "10uf"}     # C_OUT (F) -> sim file
+    reds, blues = ramp_for(3, SIM_RAMP), ramp_for(3)
+    dashes = ["-", (0, (5, 2)), (0, (1.5, 1.5))]
+    widths = [2.4, 1.6, 1.2]
+    pairs, names = [], []
+    for k, (path, rc, bc, ls, lw, m) in enumerate(zip(files, reds, blues, dashes, widths,
+                                                       ("o", "s", "^"))):
+        cap, label = series_label(path)
+        cval = min(sim_keys, key=lambda c: abs(np.log10(c / cap)))     # nearest value
+        cval = sim_keys[cval]
+        x, y = rd(os.path.join(SIM, f"load_reg_vout_{cval}.csv"))
+        ax.plot(x * 1e3, y, color=rc, lw=lw, ls=ls, zorder=3 + k)
         _, pts = load_points(path)
-        ax.plot([p["i_ma"] for p in pts], [p["vout"] for p in pts], "-", color=c, lw=0.9,
-                marker=m, ms=3.2, zorder=4)
-        entries.append(Line2D([], [], color=c, lw=0.9, marker=m, ms=3.5))
-        names.append("Lab, " + series_label(path)[1])
-    names = [n.replace("C_OUT", r"$C_{\mathrm{OUT}}$") for n in names]
+        ax.plot([p["i_ma"] for p in pts], [p["vout"] for p in pts], "-", color=bc, lw=0.9,
+                marker=m, ms=3.2, zorder=6 + k)
+        pairs.append((Line2D([], [], color=rc, lw=min(lw, 1.6), ls=ls),
+                      Line2D([], [], color=bc, lw=0.9, marker=m, ms=3)))
+        names.append(label.replace("C_OUT", r"$C_{\mathrm{OUT}}$"))
     ax.set_xlim(0, 41)
     ax.set_ylim(0.65, 1.45)
     ax.xaxis.set_major_locator(MaxNLocator(nbins=6, integer=True))
     ax.yaxis.set_major_formatter(tick_format(0.5))
     axis_labels(ax, r"Load current $\mathbf{I_{LOAD}}$ (mA)", r"$\mathbf{V_{OUT}}$ (V)")
     title_block(ax, "LDO load regulation: simulation vs lab",
-                r"$V_{\mathrm{IN}}$ = 1.8 V; sim load is an ideal current source, "
-                r"$V_{\mathrm{OUT}}$ < 0.65 V not shown")
-    legend_box(ax, entries, names, loc="lower left")
-    source(fig, "sim: load_reg_vout_10uf.csv; lab: " +
-           ", ".join(os.path.basename(p) for p in LAB_LOADREG))
+                r"$V_{\mathrm{IN}}$ = 1.8 V; red = simulation (identical for every "
+                r"$C_{\mathrm{OUT}}$, DC), blue = lab")
+    pair_legend(ax, pairs, names, loc="lower left", title="sim / lab",
+                title_fontsize=8 if not plot_style.IEEE else 5.5)
+    source(fig, "sim: load_reg_vout_{1nf,100nf,10uf}.csv; lab: " +
+           ", ".join(os.path.basename(p) for p in files))
     save_figure(fig, "overlay_load_regulation", out_dir, show)
-
 
 def line_regulation(out_dir, show):
     from plot_line_regulation import load_multi
@@ -229,6 +243,136 @@ def line_transient(out_dir, show):
     save_figure(fig, "overlay_line_transient", out_dir, show, tight=False)
 
 
+# ------------------------------------------------------------------ single-axis versions
+def pair_legend(ax, pairs, labels, loc, **kw):
+    """Legend whose entries are (sim, lab) handle pairs drawn side by side."""
+    import plot_style as ps
+    opts = dict(handler_map={tuple: HandlerTuple(ndivide=None, pad=0.3)},
+                handlelength=2.6 if not ps.IEEE else 2.0)
+    opts.update(kw)
+    leg = ax.legend(pairs, labels, loc=loc, frameon=True, fancybox=False, framealpha=1.0,
+                    fontsize=8 if not ps.IEEE else 5.5, borderpad=0.4, labelspacing=0.3, **opts)
+    leg.get_frame().set_edgecolor("black")
+    leg.get_frame().set_linewidth(0.6 if not ps.IEEE else 0.4)
+    return leg
+
+
+def sim_lab_handles(sc, lc, marker=True):
+    return (Line2D([], [], color=sc, lw=1.5),
+            Line2D([], [], color=lc, lw=1.0, marker="o" if marker else None, ms=2.5))
+
+
+def line_regulation_combined(out_dir, show):
+    from plot_line_regulation import load_multi
+    sim = {k: rd(p) for k, p in by_load("line_reg_*ma.csv").items()}
+    lab = load_multi(LAB_LINEREG)
+    sc, lc = ramp_for(len(lab), SIM_RAMP), ramp_for(len(lab))
+    fig, ax = new_figure()
+    pairs, names = [], []
+    for k, ((i_ma, _, pts), s_c, l_c) in enumerate(zip(lab, sc, lc)):
+        ks, (xs, ys) = nearest(sim, i_ma)
+        ax.plot(xs, ys, "-", color=s_c, lw=1.4, zorder=3)
+        ax.plot([p["vin"] for p in pts], [p["v_out"] for p in pts], "-", color=l_c, lw=0.9,
+                marker="o", ms=1.8, zorder=4)
+        pairs.append(sim_lab_handles(s_c, l_c))
+        names.append(f"{i_ma:.1f} mA")
+    ax.set_xlim(1.0, 1.8)
+    ax.set_ylim(0.6, 1.3)
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=8))
+    ax.yaxis.set_major_formatter(tick_format(0.5))
+    axis_labels(ax, r"Input voltage $\mathbf{V_{IN}}$ (V)", r"$\mathbf{V_{OUT}}$ (V)")
+    title_block(ax, "LDO line regulation: simulation vs lab",
+                "red = simulation, blue = lab, darker = heavier load; "
+                r"$V_{\mathrm{OUT}}$ < 0.6 V not shown")
+    pair_legend(ax, pairs, names, loc="lower right", title="sim / lab",
+                title_fontsize=8 if not plot_style.IEEE else 5.5)
+    source(fig, "sim: line_reg_*ma.csv; lab: " + os.path.basename(LAB_LINEREG))
+    save_figure(fig, "overlay_line_regulation_combined", out_dir, show)
+
+
+def psrr_combined(out_dir, show):
+    from plot_psrr import classify, load_csv
+    sim = {k: rd(p) for k, p in by_load("psrr_*ma.csv").items()}
+    groups, _ = load_csv(LAB_PSRR)
+    classify(groups, True)
+    n = len(groups)
+    sc, lc = ramp_for(n, SIM_RAMP), ramp_for(n)
+    fig, ax = new_figure()
+    pairs, names = [], []
+    for (i_ma, pts), s_c, l_c in zip(groups.items(), sc, lc):
+        ks, (f, db) = nearest(sim, i_ma)
+        ax.plot(f, db, "-", color=s_c, lw=1.4, zorder=3)
+        ok = [p for p in pts if p["kind"] != "failed"]
+        ax.plot([p["f"] for p in ok], [p["psrr"] for p in ok], "-", color=l_c, lw=0.8, zorder=4)
+        lb = [p for p in ok if p["kind"] != "measured"]
+        ax.plot([p["f"] for p in lb], [p["psrr"] for p in lb], "v", ms=2.8, mfc="none",
+                mec=l_c, mew=0.7, zorder=5)
+        pairs.append(sim_lab_handles(s_c, l_c, marker=False))
+        names.append(f"{i_ma:.1f} mA")
+    pairs.append((Line2D([], [], ls="none", marker="v", ms=3.5, mfc="none", mec=SERIES),))
+    names.append("lab lower bound")
+    ax.set_xscale("log")
+    ax.set_xlim(9e3, 1.1e6)
+    ax.set_ylim(0, 70)
+    ax.xaxis.set_major_formatter(EngFormatter(unit="Hz", sep=""))
+    ax.grid(True, which="minor", axis="x", color=GRID, lw=0.4)
+    axis_labels(ax, "Frequency", "PSRR (dB)")
+    title_block(ax, "LDO PSRR: simulation vs lab",
+                "red = simulation, blue = lab, darker = heavier load")
+    pair_legend(ax, pairs, names, loc="lower left", ncol=2, title="sim / lab",
+                title_fontsize=8 if not plot_style.IEEE else 5.5,
+                **({"columnspacing": 0.8} if plot_style.IEEE else {}))
+    source(fig, "sim: psrr_*ma.csv; lab: " + os.path.basename(LAB_PSRR))
+    save_figure(fig, "overlay_psrr_combined", out_dir, show)
+
+
+def line_transient_combined(out_dir, show):
+    from plot_line_transient import read_multiload
+    sim = {}
+    for k, pin in by_load("line_tran_*ma_vin.csv").items():
+        ti, vi = rd(pin)
+        to, vo = rd(pin.replace("_vin.csv", "_vout.csv"))
+        sim[k] = ((ti - ti[0]) * 1e3, vi - vi[0], (to - ti[0]) * 1e3, vo - vo[0])
+    caps = [c for c in read_multiload(LAB_LINETRAN).values() if not c["note"]]
+    caps = [nearest({c["i_ma"]: c for c in caps}, k)[1] for k in sim]
+    n = len(sim)
+    sc, lc = ramp_for(n, SIM_RAMP), ramp_for(n)
+    fig, (axv, axo) = plt.subplots(2, 1, sharex=True, figsize=(7.5, 6.4), dpi=150,
+                                   gridspec_kw={"height_ratios": [1, 1.6]})
+    fig.patch.set_facecolor("white")
+    fig.subplots_adjust(left=0.13, right=0.97, top=0.87, bottom=0.12, hspace=0.1)
+    for ax in (axv, axo):
+        ax.grid(True, which="major", color=GRID, lw=0.8)
+        ax.set_axisbelow(True)
+    t_lo, t_hi = -2.0, 20.0
+    pairs, names = [], []
+    for (ks, (tsi, dvi, tso, dvo)), c, s_c, l_c in zip(sim.items(), caps, sc, lc):
+        t = np.array(c["t"])
+        vin, vout = np.array(c["vin"]), np.array(c["vout"])
+        pre = t < -1
+        m = (t >= t_lo) & (t <= t_hi)
+        axv.plot(t[m], (vin[m] - vin[pre].mean()) * 1e3, "-", color=l_c, lw=0.9, zorder=4)
+        axo.plot(t[m], (vout[m] - vout[pre].mean()) * 1e3, "-", color=l_c, lw=0.9, zorder=4)
+        axv.plot(tsi, dvi * 1e3, "-", color=s_c, lw=1.4, zorder=3)
+        axo.plot(tso, dvo * 1e3, "-", color=s_c, lw=1.4, zorder=5)
+        pairs.append(sim_lab_handles(s_c, l_c, marker=False))
+        names.append(f"{c['i_ma']:.1f} mA")
+    axo.set_xlim(t_lo, t_hi)
+    axo.xaxis.set_major_locator(MaxNLocator(nbins=6, steps=[1, 2, 5, 10]))
+    axv.yaxis.set_major_locator(MaxNLocator(nbins=4))
+    axo.yaxis.set_major_locator(MaxNLocator(nbins=6))
+    axis_labels(axv, "", r"$\Delta \mathbf{V_{IN}}$ (mV)")
+    axis_labels(axo, "Time from VIN rising edge (ms)", r"$\Delta \mathbf{V_{OUT}}$ (mV)")
+    fig.align_ylabels((axv, axo))
+    title_block(axv, "LDO line transient: simulation vs lab",
+                "change from the pre-step level; red = simulation, blue = lab "
+                r"($C_{\mathrm{OUT}}$ = 10 $\mathrm{\mu}$F)")
+    pair_legend(axo, pairs, names, loc="upper right", title="sim / lab",
+                title_fontsize=8 if not plot_style.IEEE else 5.5)
+    source(fig, "sim: line_tran_*ma_vin/vout.csv; lab: " + os.path.basename(LAB_LINETRAN))
+    save_figure(fig, "overlay_line_transient_combined", out_dir, show, tight=False)
+
+
 def main():
     ap = argparse.ArgumentParser(description="Overlay lab results on the simulation.")
     ap.add_argument("--out", default=PLOTS_DIR)
@@ -240,6 +384,9 @@ def main():
     line_regulation(args.out, args.show)
     psrr(args.out, args.show)
     line_transient(args.out, args.show)
+    line_regulation_combined(args.out, args.show)
+    psrr_combined(args.out, args.show)
+    line_transient_combined(args.out, args.show)
 
 
 if __name__ == "__main__":

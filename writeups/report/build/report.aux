@@ -5,43 +5,58 @@
 \@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {II}Chip Overview}{1}{section.2}\protected@file@percent }
 \newlabel{sec:chip}{{II}{1}{Chip Overview}{section.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces QFN32 pinout, top view. The exposed pad (pin 33) connects to VSS.}}{1}{figure.1}\protected@file@percent }
-\newlabel{fig:pinout}{{1}{1}{QFN32 pinout, top view. The exposed pad (pin 33) connects to VSS}{figure.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {III}PCB Design}{1}{section.3}\protected@file@percent }
-\newlabel{sec:pcb}{{III}{1}{PCB Design}{section.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Layout of the LDO chip in TSMC \SI {180}{nm} CMOS, designed in Spring 2026, with block dimensions in \si {\micro \metre }: \SI {750}{} $\times $ \SI {750}{} core, bandgap (BGR) \SI {250}{} $\times $ \SI {315}{}, folded cascode error amplifier \SI {429}{} $\times $ \SI {176}{}, startup circuit \SI {125}{} $\times $ \SI {84}{}, buffer \SI {140}{} $\times $ \SI {80}{}, and a single \SI {26}{} $\times $ \SI {26}{} decoupling capacitor cell labeled for scale.}}{1}{figure.1}\protected@file@percent }
+\newlabel{fig:layout}{{1}{1}{Layout of the LDO chip in TSMC \SI {180}{nm} CMOS, designed in Spring 2026, with block dimensions in \si {\micro \metre }: \SI {750}{} $\times $ \SI {750}{} core, bandgap (BGR) \SI {250}{} $\times $ \SI {315}{}, folded cascode error amplifier \SI {429}{} $\times $ \SI {176}{}, startup circuit \SI {125}{} $\times $ \SI {84}{}, buffer \SI {140}{} $\times $ \SI {80}{}, and a single \SI {26}{} $\times $ \SI {26}{} decoupling capacitor cell labeled for scale}{figure.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces QFN32 pinout, top view. The exposed pad (pin 33) connects to VSS.}}{1}{figure.2}\protected@file@percent }
+\newlabel{fig:pinout}{{2}{1}{QFN32 pinout, top view. The exposed pad (pin 33) connects to VSS}{figure.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}PCB Design}{2}{section.3}\protected@file@percent }
+\newlabel{sec:pcb}{{III}{2}{PCB Design}{section.3}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {IV}Assembly and Power-Up}{2}{section.4}\protected@file@percent }
 \newlabel{sec:assembly}{{IV}{2}{Assembly and Power-Up}{section.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {V}Test Setup and Characterization}{2}{section.5}\protected@file@percent }
-\newlabel{sec:test}{{V}{2}{Test Setup and Characterization}{section.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Setup}{2}{subsection.5.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}DC regulation}{2}{subsection.5.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Load transient}{2}{subsection.5.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Line transient}{2}{subsection.5.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}PSRR}{2}{subsection.5.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-F}}Startup}{2}{subsection.5.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-G}}Temperature}{2}{subsection.5.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion}{2}{section.6}\protected@file@percent }
-\newlabel{sec:disc}{{VI}{2}{Discussion}{section.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Assembled test board (rev 2.2) with the main blocks boxed and labelled.}}{2}{figure.3}\protected@file@percent }
+\newlabel{fig:pcb}{{3}{2}{Assembled test board (rev 2.2) with the main blocks boxed and labelled}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Issues during power-up}{2}{subsection.4.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Board bring-up fixes. (a) Back of the test board: bodge wire added to connect the DC $V_{\mathrm  {IN}}$ input to the LDO's input rail. (b) ADS1220 ADC moved from board~1 with hot air and resoldered onto board~3, tombstoned resistor corrected.}}{2}{figure.4}\protected@file@percent }
+\newlabel{fig:vinwire}{{4}{2}{Board bring-up fixes. (a) Back of the test board: bodge wire added to connect the DC $\Vin $ input to the LDO's input rail. (b) ADS1220 ADC moved from board~1 with hot air and resoldered onto board~3, tombstoned resistor corrected}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Issues during characterization}{2}{subsection.4.2}\protected@file@percent }
+\citation{scripts}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces PSRR bench setup: $V_{\mathrm  {IN}}$ (buffer output) on the oscilloscope, $V_{\mathrm  {OUT}}$ into the spectrum analyzer through the \SI {100}{\micro F} high-pass DC block.}}{3}{figure.5}\protected@file@percent }
+\newlabel{fig:psrrsetup}{{5}{3}{PSRR bench setup: $\Vin $ (buffer output) on the oscilloscope, $\Vout $ into the spectrum analyzer through the \SI {100}{\micro F} high-pass DC block}{figure.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Test Setup and Characterization}{3}{section.5}\protected@file@percent }
+\newlabel{sec:test}{{V}{3}{Test Setup and Characterization}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Setup}{3}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}DC regulation}{3}{subsection.5.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Load regulation at $V_{\mathrm  {IN}}= \SI {1.8}{V}$ for three output capacitors: simulation (red) and measurement (blue). The DC simulation is identical for every $C_{\mathrm  {OUT}}$, so the three red traces coincide (dash patterns keep each visible).}}{3}{figure.6}\protected@file@percent }
+\newlabel{fig:ovl_load}{{6}{3}{Load regulation at $\Vin = \SI {1.8}{V}$ for three output capacitors: simulation (red) and measurement (blue). The DC simulation is identical for every $\Cout $, so the three red traces coincide (dash patterns keep each visible)}{figure.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Load transient}{3}{subsection.5.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Line regulation at seven loads: simulation (red) and measurement (blue), darker for heavier load. Below dropout the simulated output collapses because its load is an ideal current source; the measured resistive load draws less current as $V_{\mathrm  {OUT}}$ falls.}}{4}{figure.7}\protected@file@percent }
+\newlabel{fig:ovl_line}{{7}{4}{Line regulation at seven loads: simulation (red) and measurement (blue), darker for heavier load. Below dropout the simulated output collapses because its load is an ideal current source; the measured resistive load draws less current as $\Vout $ falls}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Output capacitor network with added series ESR: \SI {10}{\micro F} with a \SI {124}{\ohm } series resistor, in parallel with \SI {100}{nF} (\SI {0}{\ohm }).}}{4}{figure.8}\protected@file@percent }
+\newlabel{fig:esr}{{8}{4}{Output capacitor network with added series ESR: \SI {10}{\micro F} with a \SI {124}{\ohm } series resistor, in parallel with \SI {100}{nF} (\SI {0}{\ohm })}{figure.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Load transient, $I_{\mathrm  {LOAD}}$ 1.2 $\leftrightarrow $ \SI {20}{\milli \ampere }. (a) Simulation at \SI {100}{ms} per level: load current and $V_{\mathrm  {OUT}}$ over the whole run, then $V_{\mathrm  {OUT}}$ zoomed on the load-on and release edges (note the \si {\micro \second } scale) for each output-capacitor configuration. (b) Measured load release \SI {20}{} $\to $ \SI {1.2}{\milli \ampere }, $C_{\mathrm  {OUT}}= \SI {10}{\micro F}$.}}{5}{figure.9}\protected@file@percent }
+\newlabel{fig:loadtran}{{9}{5}{Load transient, $I_{\mathrm {LOAD}}$ 1.2 $\leftrightarrow $ \SI {20}{\milli \ampere }. (a) Simulation at \SI {100}{ms} per level: load current and $\Vout $ over the whole run, then $\Vout $ zoomed on the load-on and release edges (note the \si {\micro \second } scale) for each output-capacitor configuration. (b) Measured load release \SI {20}{} $\to $ \SI {1.2}{\milli \ampere }, $\Cout = \SI {10}{\micro F}$}{figure.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Line transient}{5}{subsection.5.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Line transient, \SI {100}{mV} $V_{\mathrm  {IN}}$ step. (a) Simulation, ideal \SI {1.57}{} $\leftrightarrow $ \SI {1.67}{V} square wave at three loads. (b) Measurement with $C_{\mathrm  {OUT}}= \SI {10}{\micro F}$ at seven loads, $V_{\mathrm  {IN}}$ (CH1) and $V_{\mathrm  {OUT}}$ (CH2) in one acquisition. At higher loads the pre-step $V_{\mathrm  {IN}}$ lies below the CH1 range (dashed line), so its low level is cut off. Note the different $V_{\mathrm  {OUT}}$ scales.}}{5}{figure.10}\protected@file@percent }
+\newlabel{fig:ovl_linetran}{{10}{5}{Line transient, \SI {100}{mV} $\Vin $ step. (a) Simulation, ideal \SI {1.57}{} $\leftrightarrow $ \SI {1.67}{V} square wave at three loads. (b) Measurement with $\Cout = \SI {10}{\micro F}$ at seven loads, $\Vin $ (CH1) and $\Vout $ (CH2) in one acquisition. At higher loads the pre-step $\Vin $ lies below the CH1 range (dashed line), so its low level is cut off. Note the different $\Vout $ scales}{figure.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}PSRR}{5}{subsection.5.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces PSRR at five loads: simulation (red) and measurement (blue), darker for heavier load. Open triangles are lower bounds (output near the analyzer noise floor or bench interference).}}{6}{figure.11}\protected@file@percent }
+\newlabel{fig:ovl_psrr}{{11}{6}{PSRR at five loads: simulation (red) and measurement (blue), darker for heavier load. Open triangles are lower bounds (output near the analyzer noise floor or bench interference)}{figure.11}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Startup. Flat sections at the dashed lines are beyond the scope range.}}{6}{figure.12}\protected@file@percent }
+\newlabel{fig:startup}{{12}{6}{Startup. Flat sections at the dashed lines are beyond the scope range}{figure.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-F}}Startup}{6}{subsection.5.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Bandgap reference vs temperature, \SIrange {4.4}{19.6}{\celsius }.}}{6}{figure.13}\protected@file@percent }
+\newlabel{fig:bgrtemp}{{13}{6}{Bandgap reference vs temperature, \SIrange {4.4}{19.6}{\celsius }}{figure.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-G}}Temperature}{6}{subsection.5.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion}{6}{section.6}\protected@file@percent }
+\newlabel{sec:disc}{{VI}{6}{Discussion}{section.6}{}}
 \bibcite{tps7a70}{1}
 \bibcite{ads1220}{2}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Test-board schematic. \textcolor {tired}{\textbf  {[TODO: crop or redraw so it is legible at this size]}}}}{3}{figure.2}\protected@file@percent }
-\newlabel{fig:sch}{{2}{3}{Test-board schematic. \todo {crop or redraw so it is legible at this size}}{figure.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Load regulation at $V_{\mathrm  {IN}}= \SI {1.8}{V}$: simulation (red) and measurement for three output capacitors (blue).}}{3}{figure.3}\protected@file@percent }
-\newlabel{fig:ovl_load}{{3}{3}{Load regulation at $\Vin = \SI {1.8}{V}$: simulation (red) and measurement for three output capacitors (blue)}{figure.3}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{3}{section.7}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Line regulation, one panel per load: simulation (red) and measurement (blue). Below dropout the simulated output collapses because its load is an ideal current source; the measured resistive load draws less current as $V_{\mathrm  {OUT}}$ falls.}}{4}{figure.4}\protected@file@percent }
-\newlabel{fig:ovl_line}{{4}{4}{Line regulation, one panel per load: simulation (red) and measurement (blue). Below dropout the simulated output collapses because its load is an ideal current source; the measured resistive load draws less current as $\Vout $ falls}{figure.4}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Load release \SI {20}{} $\to $ \SI {1.2}{\milli \ampere }, $C_{\mathrm  {OUT}}= \SI {10}{\micro F}$.}}{4}{figure.5}\protected@file@percent }
-\newlabel{fig:loadtran}{{5}{4}{Load release \SI {20}{} $\to $ \SI {1.2}{\milli \ampere }, $\Cout = \SI {10}{\micro F}$}{figure.5}{}}
-\@writefile{toc}{\contentsline {section}{References}{4}{section*.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Summary of results ($V_{\mathrm  {IN}}= \SI {1.8}{V}$, $C_{\mathrm  {OUT}}= \SI {10}{\micro F}$)}}{4}{table.1}\protected@file@percent }
-\newlabel{tab:summary}{{I}{4}{Summary of results ($\Vin = \SI {1.8}{V}$, $\Cout = \SI {10}{\micro F}$)}{table.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Line transient, change from the pre-step level: simulation (red) and measurement with $C_{\mathrm  {OUT}}= \SI {10}{\micro F}$ (blue). At \SI {4.8}{} and \SI {9.6}{\milli \ampere } the measured pre-step $V_{\mathrm  {IN}}$ lies below the scope's CH1 range, so the measured $\Delta V_{\mathrm  {IN}}$ reads low.}}{5}{figure.6}\protected@file@percent }
-\newlabel{fig:ovl_linetran}{{6}{5}{Line transient, change from the pre-step level: simulation (red) and measurement with $\Cout = \SI {10}{\micro F}$ (blue). At \SI {4.8}{} and \SI {9.6}{\milli \ampere } the measured pre-step $\Vin $ lies below the scope's CH1 range, so the measured $\Delta \Vin $ reads low}{figure.6}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces PSRR, one panel per load: simulation (red) and measurement (blue). Open triangles are lower bounds (output near the analyzer noise floor or bench interference).}}{5}{figure.7}\protected@file@percent }
-\newlabel{fig:ovl_psrr}{{7}{5}{PSRR, one panel per load: simulation (red) and measurement (blue). Open triangles are lower bounds (output near the analyzer noise floor or bench interference)}{figure.7}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Startup. Flat sections at the dashed lines are beyond the scope range.}}{6}{figure.8}\protected@file@percent }
-\newlabel{fig:startup}{{8}{6}{Startup. Flat sections at the dashed lines are beyond the scope range}{figure.8}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Bandgap reference vs temperature. Line: cooling sweep; open marker: reading after warming back up.}}{6}{figure.9}\protected@file@percent }
-\newlabel{fig:bgrtemp}{{9}{6}{Bandgap reference vs temperature. Line: cooling sweep; open marker: reading after warming back up}{figure.9}{}}
-\gdef \@abspage@last{6}
+\bibcite{scripts}{3}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Summary of results ($V_{\mathrm  {IN}}= \SI {1.8}{V}$, $C_{\mathrm  {OUT}}= \SI {10}{\micro F}$)}}{7}{table.1}\protected@file@percent }
+\newlabel{tab:summary}{{I}{7}{Summary of results ($\Vin = \SI {1.8}{V}$, $\Cout = \SI {10}{\micro F}$)}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{7}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{7}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Appendix}{7}{section*.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Test-board schematic (rev 2.2).}}{8}{figure.14}\protected@file@percent }
+\newlabel{fig:sch}{{14}{8}{Test-board schematic (rev 2.2)}{figure.14}{}}
+\gdef \@abspage@last{8}

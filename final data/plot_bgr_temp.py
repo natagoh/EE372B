@@ -5,8 +5,7 @@ Plot the bandgap reference vs temperature (bgr_vs_temp.csv: order, temp_c, vbgr_
     python plot_bgr_temp.py          # -> plots/bgr_vs_temp.png/.pdf
     python plot_bgr_temp.py --ieee   # -> plots/ieee/
 
-The cooling sweep (rows in measurement order while the temperature keeps falling) is drawn
-as a line; any later reading after the part warmed back up is an open marker. Prints the box-method temperature coefficient
+All readings are drawn alike and joined in temperature order. Prints the box-method temperature coefficient
 (max - min) / (mean x temperature span) and the least-squares slope.
 """
 
@@ -33,23 +32,16 @@ def main():
         rows = [r for r in csv.DictReader(l for l in fh if not l.startswith("#"))]
     t = np.array([float(r["temp_c"]) for r in rows])
     v = np.array([float(r["vbgr_v"]) for r in rows])
-    n_cool = next((i for i in range(1, len(t)) if t[i] > t[i - 1]), len(t))   # first rise
     span_t = t.max() - t.min()
     tc_box = (v.max() - v.min()) / (v.mean() * span_t) * 1e6
     slope = np.polyfit(t, v, 1)[0]
 
     apply_style(args.show, ieee=args.ieee)
     fig, ax = new_figure()
-    ax.plot(t[:n_cool], v[:n_cool] * 1e3, "-", color=SERIES, lw=1.2, marker="o", ms=5,
-            zorder=4)
+    o = np.argsort(t)                     # all readings alike, joined in temperature order
+    ax.plot(t[o], v[o] * 1e3, "-", color=SERIES, lw=1.2, marker="o", ms=5, zorder=4)
     entries = [Line2D([], [], color=SERIES, lw=1.2, marker="o", ms=5)]
-    names = [r"$V_{\mathrm{BGR}}$, cooling sweep"]
-    if n_cool < len(t):
-        ax.plot(t[n_cool:], v[n_cool:] * 1e3, "o", ms=6, mfc="white", mec=SERIES, mew=1.4,
-                zorder=5)
-        entries.append(Line2D([], [], ls="none", marker="o", ms=6, mfc="white", mec=SERIES,
-                              mew=1.4))
-        names.append("after warming back up")
+    names = [r"$V_{\mathrm{BGR}}$, measured"]
     ax.xaxis.set_major_locator(MaxNLocator(nbins=8, steps=[1, 2, 5, 10]))
     ax.yaxis.set_major_locator(MaxNLocator(nbins=6, steps=[1, 2, 5, 10]))
     ax.yaxis.set_major_formatter(lambda y, _: f"{y:.1f}")

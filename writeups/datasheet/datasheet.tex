@@ -54,7 +54,7 @@
   \item On-chip bandgap reference, \SI{1.223}{V}, brought out on \texttt{BGR\_VREF}
   \item Error-amplifier reference (\texttt{OTA\_VREF}) and output (\texttt{OTA\_OUT})
         pinned out for external reference or monitoring \todo{confirm custom features}
-  \item Stable with \SI{10}{\micro F} output capacitor; optional RC snubber
+  \item Stable with \SI{10}{\micro F} output capacitor; optional added series ESR
   \item 32-pin QFN, \SI{7}{} $\times$ \SI{7}{mm}, \SI{0.65}{mm} pitch
 \end{itemize}
 
@@ -68,11 +68,13 @@
 \secbar{3\quad Description}
 The \partno{} is a linear low-dropout regulator that delivers a fixed \SI{1.22}{V} output
 from a \SIrange{1.5}{1.8}{V} input at load currents up to \SI{25}{\milli\ampere}.
-An on-chip bandgap reference sets the output through an OTA error amplifier driving a
-\todo{PMOS?} pass device. The reference, the error-amplifier reference input and the
+An on-chip bandgap reference sets the output through a folded-cascode OTA error amplifier
+driving a PMOS pass device. The reference, the error-amplifier reference input and the
 error-amplifier output are available on dedicated pins, so the loop can be driven from an
 external reference and its internal nodes observed during bring-up.
-\todo{process node, die area, quiescent current, anything else notable about the design}
+The design is fabricated in TSMC \SI{180}{nm} CMOS with a
+\SI{750}{} $\times$ \SI{750}{\micro\metre} core. Measured quiescent current is \SI{0.97}{\milli\ampere}. \todo{anything else
+notable about the design}
 
 \columnbreak
 
@@ -102,7 +104,7 @@ external reference and its internal nodes observed during bring-up.
   \node[font=\scriptsize] at (7.3,1.15) {\SI{10}{\micro F}};
   \draw (8.6,3.4) to[R, l=$R_{\mathrm{LOAD}}$] (8.6,0) node[ground]{};
   \node[font=\scriptsize, align=center] at (6.7,4.5)
-       {optional snubber for $\Cout$:\\\SI{100}{nF} $\parallel$ (\SI{10}{\micro F} + \SI{124}{\ohm})};
+       {optional series ESR for $\Cout$:\\see Section 8};
 \end{circuitikz}
 \end{center}
 \captionof{figure}{Typical application. \todo{check BGR\_VREF $\to$ OTA\_VREF strap and
@@ -179,7 +181,7 @@ simulation; ``Meas'' is the bench measurement of one part.\par\vspace{0.3em}
   $\Vbgr$ & All loads & \todo{} & 1.223 & V \\
   $\Vbgr$ temp.\ coefficient & \SIrange{4.4}{18.2}{\celsius}, box method & \todo{} & 24 & ppm/\si{\celsius} \\
   & least-squares slope & & +21 (+17 ppm/\si{\celsius}) & \si{\micro\volt\per\celsius} \\
-  $I_Q$ & No load & \todo{} & \todo{} & \si{\micro\ampere} \\
+  $I_Q$ & No load & \todo{} & 0.969 & mA \\
   Max output current & $\Vout$ within 1\,\% of nominal & $\sim$32 & $\sim$35 & mA \\
   Dropout $V_{\mathrm{DO}}$ & 1\,\% drop in $\Vout$, $\Iload = \SI{1.2}{\milli\ampere}$ & 0.31 & 0.32 & V \\
   & $\Iload = \SI{19}{\milli\ampere}$ & 0.39 & 0.39 & V \\
@@ -188,10 +190,11 @@ simulation; ``Meas'' is the bench measurement of one part.\par\vspace{0.3em}
   Load regulation & $\Iload = \SIrange{1.2}{24.9}{\milli\ampere}$ & $-1.67$ & $-1.40$ & mV/mA \\
   Line transient & \SI{100}{mV} $\Vin$ step, \SI{1.57}{} $\leftrightarrow$ \SI{1.67}{V} & $+4.7$ & $+109$ / $-83$ & mV \\
   & settling & 0.5 & $\sim$15 & ms \\
-  Load transient & \SI{1.2}{} $\to$ \SI{20}{\milli\ampere} (load on), dip & --- & $\sim$300 & mV \\
-  & \SI{20}{} $\to$ \SI{1.2}{\milli\ampere} (release), overshoot & --- & +580 & mV \\
-  & release, undershoot / settling & --- & 0.98 V / 30 ms & \\
-  & release, with RC snubber & --- & 1.09 V / 20 ms & \\
+  Load transient & \SI{1.2}{} $\to$ \SI{20}{\milli\ampere} (load on), $\Vout$ minimum & 1.187 & $\sim$0.3 & V \\
+  & load on, recovery & 0.05 & $\sim$15 & ms \\
+  & \SI{20}{} $\to$ \SI{1.2}{\milli\ampere} (release), overshoot & +32 & +580 & mV \\
+  & release, undershoot / settling & --- / 0.05 ms & 0.98 V / 30 ms & \\
+  & release, \SI{124}{\ohm} series ESR & --- / 0.02 ms & 1.09 V / 20 ms & \\
   PSRR & \SI{10}{kHz}, $\Iload = \SI{1.2}{\milli\ampere}$ & 46.7 & 35 & dB \\
   & \SI{10}{kHz}, $\Iload = \SI{19}{\milli\ampere}$ & 46.9 & 24 & dB \\
   & \SI{100}{kHz}, all loads & 41.5--42.5 & 43--48 & dB \\
@@ -244,17 +247,22 @@ otherwise noted. Red curves are simulation, blue are measurement.\normalsize
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\linewidth}\centering
   \includegraphics[width=\linewidth]{bgr_vs_temp}
-  \captionof{figure}{$\Vbgr$ vs temperature, \SIrange{4.4}{19.6}{\celsius}. Open marker:
-  reading after warming back up. \todo{$\Vout$ vs temperature}}
+  \captionof{figure}{$\Vbgr$ vs temperature, \SIrange{4.4}{19.6}{\celsius}. \todo{$\Vout$ vs temperature}}
 \end{minipage}
 
 % ======================================================================= app info
 \secbar{8\quad Application Information}
 \textbf{Output capacitor.} The loop crossover is low ($\sim$\SIrange{100}{200}{Hz},
-from the load-release ringing period). With \SI{10}{\micro F} and no series resistance the
-output rings 3--4 times after a load release; a \SI{100}{nF} $\parallel$
-(\SI{10}{\micro F} + \SI{124}{\ohm}) network (zero at $\sim$\SI{128}{Hz}) removes most of the
-ringing and shortens settling from \SI{30}{} to \SI{20}{ms}.
+from the load-release ringing period). With \SI{10}{\micro F} and no added series resistance
+the output rings 3--4 times after a load release. Adding a \SI{124}{\ohm} series resistor
+(ESR) to the \SI{10}{\micro F} capacitor, with \SI{100}{nF} in parallel
+(Figure~\ref{fig:esr}), places a zero at $\sim$\SI{128}{Hz}; it removes most of the ringing
+and shortens settling from \SI{30}{} to \SI{20}{ms}.
+
+\begin{center}
+  \input{../common/cout_esr}
+  \captionof{figure}{Output capacitor network with added series ESR.}\label{fig:esr}
+\end{center}
 
 \textbf{Minimum load.} With no load the pass device turns off and $\Vout$ floats up to
 $\sim$\SI{1.41}{V}; keep a minimum load of about \SI{1}{\milli\ampere}.

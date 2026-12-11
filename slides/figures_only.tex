@@ -16,6 +16,8 @@
 % slide label: simulation slides are red throughout, lab slides keep the default title colour
 \newcommand{\simlabel}[1]{\textcolor{simred}{#1 \textbar\ \textbf{Simulation}}}
 \newcommand{\lablabel}[1]{#1 \textbar\ \labtag}
+% simulation and lab on the same axes
+\newcommand{\bothlabel}[1]{#1 \textbar\ \simtag\ \textcolor{black}{vs} \labtag}
 
 
 \setbeamerfont{frametitle}{size=\normalsize}
@@ -39,18 +41,24 @@
 \fig{sim_line_regulation}{Line regulation \& dropout}{sim}
 \fig{line_regulation}{Line regulation \& dropout}{lab}
 \fig{line_regulation_all}{Line regulation: V\textsubscript{OUT}, V\textsubscript{BGR}, V\textsubscript{OTA}}{lab}
-% Load transient (lab only)
+% Load transient
+\fig{sim_load_transient}{Load transient}{sim}
 \fig{load_transient}{Load transient (release), C\textsubscript{OUT} = 10\,\textmu F}{lab}
-\fig{load_transient_snubber124}{Load transient (release), RC snubber}{lab}
+\fig{load_transient_snubber124}{Load transient (release), 124\,$\Omega$ series ESR}{lab}
 \fig{load_step_cout}{Load transient vs C\textsubscript{OUT}}{lab}
 \fig{load_step_cout_overlay}{Load transient vs C\textsubscript{OUT}, overlaid}{lab}
 % Line transient
 \fig{sim_line_transient}{Line transient}{sim}
 \fig{line_transient}{Line transient, C\textsubscript{OUT} = 10\,\textmu F}{lab}
 \fig{line_transient_multiload_20261129-173135}{Line transient vs load}{lab}
-\figpair{line_transient_multiload_snubber124}{line_transient_multiload_snubber124_widebw}{Line transient, RC snubber: buffer normal vs wide-bandwidth mode}{lab}
-\fig{line_transient_esr_compare}{Line transient, with vs without RC snubber}{lab}
+\figpair{line_transient_multiload_snubber124}{line_transient_multiload_snubber124_widebw}{Line transient, 124\,$\Omega$ series ESR: buffer normal vs wide-bandwidth mode}{lab}
+\fig{line_transient_esr_compare}{Line transient, with vs without added series ESR}{lab}
 % PSRR
 \fig{sim_psrr}{PSRR}{sim}
 \fig{psrr}{PSRR}{lab}
+% Startup
+\fig{startup_scope}{Startup}{lab}
+% Temperature
+\fig{sim_vout_vs_temp}{V\textsubscript{OUT} vs temperature}{sim}
+\fig{bgr_vs_temp}{V\textsubscript{BGR} vs temperature}{lab}
 \end{document}

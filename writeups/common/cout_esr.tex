@@ -1,0 +1,11 @@
+% Output capacitor network with added series ESR, shared by datasheet.tex and report.tex.
+% 10 uF with a 124 ohm series (ESR) resistor, in parallel with 100 nF (0 ohm ESR).
+\begin{circuitikz}[american, scale=0.8, transform shape, line width=0.6pt]
+  \draw (0,4) node[circ]{} node[left]{$V_{\mathrm{OUT}}$} -- (4.2,4);
+  \draw (1.6,4) node[circ]{} to[C, l_=\SI{10}{\micro F}] (1.6,2.2)
+        to[R, l_=\SI{124}{\ohm}] (1.6,0) node[ground]{};
+  \draw (4.2,4) to[C, l_=\SI{100}{nF}] (4.2,2.2)
+        to[R, l_=\SI{0}{\ohm}] (4.2,0) node[ground]{};
+  \node[font=\scriptsize, align=center] at (1.6,-0.9) {$C_{\mathrm{OUT1}}$ + series ESR};
+  \node[font=\scriptsize, align=center] at (4.2,-0.9) {$C_{\mathrm{OUT2}}$};
+\end{circuitikz}
