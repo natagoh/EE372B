@@ -3,11 +3,12 @@
 % Red \todo{...} marks things still to fill in or confirm.
 \documentclass[conference]{IEEEtran}
 \usepackage[T1]{fontenc}
-\usepackage{cite,amsmath,graphicx,booktabs,xcolor}
+\usepackage{cite,amsmath,graphicx,booktabs,xcolor,tikz}
 \usepackage[detect-all]{siunitx}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{../figures/}}
 \sisetup{per-mode=symbol, range-phrase=--, range-units=single}
+\DeclareSIUnit\ohm{\ensuremath{\Omega}}   % T1 text fonts have no Omega glyph
 
 \definecolor{tired}{HTML}{C00000}
 \newcommand{\todo}[1]{\textcolor{tired}{\textbf{[TODO: #1]}}}
@@ -20,21 +21,25 @@
 \newcommand{\Rout}{R_{\mathrm{OUT}}}
 
 \begin{document}
+\title{Bringup and Characterization of a 1.2V LDO with Folded Cascode Error Amplifier}
 
-\title{Bring-Up and Characterization of a\\1.2-V Low-Dropout Regulator}
-
-\author{\IEEEauthorblockN{\todo{Author names}}
-\IEEEauthorblockA{Department of Electrical Engineering, Stanford University\\
-Stanford, CA, USA}}
+\author{\IEEEauthorblockN{Natasha Goenawan}
+\IEEEauthorblockA{Electrical Engineering\\
+Stanford University\\
+natagoh@stanford.edu}
+\and
+\IEEEauthorblockN{Li Gong}
+\IEEEauthorblockA{Electrical Engineering\\
+Stanford University\\
+l1gong@stanford.edu}}
 
 \maketitle
 
 \begin{abstract}
-We report the bring-up of a custom low-dropout regulator (LDO) with an on-chip bandgap
-reference, packaged in a 32-pin QFN. A purpose-built test board combines the chip with a
-binary-weighted, MOSFET-switched load bank, a 24-bit ADC read by a Raspberry Pi Pico, and a
-buffered input path for line-transient and PSRR tests; bench instruments are scripted in
-Python. From a \SI{1.8}{V} input the regulator delivers \SI{1.219}{V} at
+We report the bringup and characterization of a custom low dropout regulator (LDO) with an on-chip bandgap
+reference (BGR) and folded cascode error amplifier packaged in a 32-pin QFN package. A custom testboard PCB combines the chip with a
+binary weighted nMOS switched load bank, a 24-bit ADC, a Raspberry Pi Pico to support automated scripting and measurement, and a
+buffered input path for line transient and PSRR tests. From a \SI{1.8}{V} input the regulator delivers \SI{1.219}{V} at
 \SI{1.2}{\milli\ampere} and stays in regulation to $\sim$\SI{35}{\milli\ampere}. Measured
 load regulation is \SI{-1.40}{\milli\volt\per\milli\ampere} (simulated $-1.67$), line
 regulation \SIrange{37}{43}{\milli\volt\per\volt} (simulated \SIrange{37.7}{43}{}), and
@@ -47,31 +52,41 @@ off-chip output capacitor, and show that an RC snubber on the output damps the r
 \end{abstract}
 
 \begin{IEEEkeywords}
-low-dropout regulator, bandgap reference, PSRR, silicon bring-up, test automation
+low dropout regulator, bandgap reference, folded cascode, PSRR, silicon bring up, scripted test automation
 \end{IEEEkeywords}
 
 % ===================================================================================
 \section{Introduction}
-\todo{one paragraph: motivation for the chip, what the class flow was (design $\to$
-tape-out $\to$ package $\to$ bring-up), and the goals of the bring-up: verify regulation,
-measure every datasheet parameter, and compare with simulation.} Section~\ref{sec:chip}
-summarizes the chip, Sections~\ref{sec:pcb}--\ref{sec:assembly} the test board and its
-assembly, Section~\ref{sec:test} the measurements, and Section~\ref{sec:disc} the comparison
+In Spring 2026 we designed and laid out a fully custom 1.2V LDO, that is now followed up with physical
+bringup and measurement in Fall 2026, with the goals to 
+verify transient and DC regulation/response, measure every simulated parameter, and compare the results. Section~\ref{sec:chip}
+summarizes the chip, Sections~\ref{sec:pcb}--\ref{sec:assembly} covers the test board and its
+assembly, Section~\ref{sec:test} the lab measurements/methodology, and Section~\ref{sec:disc} the comparison
 with simulation.
 
 % ===================================================================================
 \section{Chip Overview}\label{sec:chip}
-The LDO regulates a \SIrange{1.5}{1.8}{V} input down to a fixed \SI{1.22}{V}. A bandgap
+The LDO we designed regulates a \SIrange{1.5}{1.8}{V} input down to a fixed \SI{1.22}{V}. A bandgap
 reference ($\Vbgr = \SI{1.223}{V}$ measured) sets the output through an OTA error amplifier
-driving a \todo{PMOS} pass device; the measured OTA output falls from \SI{1.23}{V} to
+driving a PMOS pass device; the measured OTA output falls from \SI{1.23}{V} to
 \SI{0.52}{V} as the load rises to \SI{25}{\milli\ampere}, consistent with a PMOS pass device
-whose gate is pulled down for more current. Three internal nodes are pinned out:
-\texttt{BGR\_VREF} (bandgap output), \texttt{OTA\_VREF} (error-amplifier reference input) and
-\texttt{OTA\_OUT} (pass-device gate drive), so the loop can run from an external reference
-and its internal state can be observed. \todo{custom features, process, die photo / layout
-figure, simulated loop bandwidth and phase margin}
+whose gate is pulled down for more current. Three internal nodes are exposed as external pins for debugging:
+\texttt{BGR\_VREF} (bandgap output), \texttt{OTA\_VREF} (error amplifier reference input) and
+\texttt{OTA\_OUT} (pass device gate voltage). The \texttt{BGR\_VREF}, \texttt{OTA\_VREF} pins were added so that the LDO can be configured to optionally run from an external reference
+in case there were any issues with the on chip BGR. 
 
 % ===================================================================================
+The chip is packaged in a \SI{7}{} $\times$ \SI{7}{mm} QFN32 (Fig.~\ref{fig:pinout}).
+Nine VDD and sixteen VSS pins spread the supply current and keep the ground impedance low,
+and four pins are tied together for VOUT.
+
+\begin{figure}[t]
+  \centering
+  \input{../common/qfn32_pinout}
+  \caption{QFN32 pinout, top view. The exposed pad (pin 33) connects to VSS.}
+  \label{fig:pinout}
+\end{figure}
+
 \section{PCB Design}\label{sec:pcb}
 Fig.~\ref{fig:sch} shows the test-board schematic. Its main blocks are:
 \begin{itemize}

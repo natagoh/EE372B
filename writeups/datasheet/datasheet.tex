@@ -117,28 +117,7 @@ its decoupling match the board}}
 \newpage
 \secbar{5\quad Pin Configuration and Functions}
 \begin{center}
-\begin{tikzpicture}[scale=0.42, every node/.style={font=\tiny}]
-  \draw[thick] (0,0) rectangle (10,10);
-  \draw[dashed] (2.6,2.6) rectangle (7.4,7.4);
-  \node at (5,5.6) {\scriptsize EP (33)};
-  \node at (5,4.4) {\scriptsize VSS};
-  \fill (0.7,9.3) circle (0.18);
-  % names by pin number (QFN32: 1-8 left top->bottom, 9-16 bottom, 17-24 right, 25-32 top)
-  \foreach \n/\name in {1/VSS,2/VDD,3/VSS,4/VSS,5/BGR\_VREF,6/VSS,7/VSS,8/VDD}{
-    \pgfmathsetmacro\y{10-1.1*\n+0.1}
-    \draw (-0.6,\y) rectangle (0,\y+0.5); \node[left] at (-0.6,\y+0.25) {\name\ \n}; }
-  \foreach \n/\name in {9/VOUT,10/VOUT,11/VOUT,12/VOUT,13/VSS,14/VDD,15/OTA\_OUT,16/VDD}{
-    \pgfmathsetmacro\x{1.1*(\n-8)-0.6}
-    \draw (\x,-0.6) rectangle (\x+0.5,0);
-    \node[rotate=90, left] at (\x+0.25,-0.6) {\name\ \n}; }
-  \foreach \n/\name in {17/VDD,18/VSS,19/OTA\_VREF,20/VSS,21/VDD,22/VSS,23/VSS,24/VDD}{
-    \pgfmathsetmacro\y{1.1*(\n-16)-0.6}
-    \draw (10,\y) rectangle (10.6,\y+0.5); \node[right] at (10.6,\y+0.25) {\n\ \name}; }
-  \foreach \n/\name in {25/VSS,26/VSS,27/VDD,28/VSS,29/VSS,30/VSS,31/VSS,32/VDD}{
-    \pgfmathsetmacro\x{10-1.1*(\n-24)+0.1}
-    \draw (\x,10) rectangle (\x+0.5,10.6);
-    \node[rotate=90, right] at (\x+0.25,10.6) {\name\ \n}; }
-\end{tikzpicture}\\[0.3em]
+\input{../common/qfn32_pinout}\\[0.3em]
 \small QFN32 (\SI{7}{} $\times$ \SI{7}{mm}), top view
 \end{center}
 \captionof{table}{Pin functions}\small

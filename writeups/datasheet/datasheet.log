@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  10 DEC 2026 03:29
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  11 DEC 2026 00:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -943,15 +943,15 @@ See the caption package documentation for explanation.
 ocal/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc}
 
 {/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc} <
-../figures/load_regulation.pdf>]
+../figures/load_regulation.pdf>] (../common/qfn32_pinout.tex)
 
 Package caption Warning: \setcaptiontype
-(caption)                outside box or environment on input line 144.
+(caption)                outside box or environment on input line 123.
 See the caption package documentation for explanation.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 144.
+(caption)                particular \caption on input line 123.
 See the caption package documentation for explanation.
 
 
@@ -961,44 +961,44 @@ See the caption package documentation for explanation.
 File: ../figures/overlay_load_regulation.pdf Graphic file (type pdf)
 <use ../figures/overlay_load_regulation.pdf>
 Package pdftex.def Info: ../figures/overlay_load_regulation.pdf  used on input 
-line 233.
+line 212.
 (pdftex.def)             Requested size: 251.43036pt x 168.08435pt.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 234.
+(caption)                particular \caption on input line 213.
 See the caption package documentation for explanation.
 
 <../figures/line_regulation.pdf, id=92, 241.40376pt x 161.37477pt>
 File: ../figures/line_regulation.pdf Graphic file (type pdf)
 <use ../figures/line_regulation.pdf>
-Package pdftex.def Info: ../figures/line_regulation.pdf  used on input line 237
+Package pdftex.def Info: ../figures/line_regulation.pdf  used on input line 216
 .
 (pdftex.def)             Requested size: 251.43036pt x 168.08435pt.
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 238.
+(caption)                particular \caption on input line 217.
 See the caption package documentation for explanation.
 
 <../figures/psrr.pdf, id=93, 241.44252pt x 161.74805pt>
 File: ../figures/psrr.pdf Graphic file (type pdf)
 <use ../figures/psrr.pdf>
-Package pdftex.def Info: ../figures/psrr.pdf  used on input line 243.
+Package pdftex.def Info: ../figures/psrr.pdf  used on input line 222.
 (pdftex.def)             Requested size: 251.43036pt x 168.44104pt.
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 244.
+(caption)                particular \caption on input line 223.
 See the caption package documentation for explanation.
 
 <../figures/load_regulation_vbgr.pdf, id=94, 241.11638pt x 161.37477pt>
 File: ../figures/load_regulation_vbgr.pdf Graphic file (type pdf)
 <use ../figures/load_regulation_vbgr.pdf>
 Package pdftex.def Info: ../figures/load_regulation_vbgr.pdf  used on input lin
-e 247.
+e 226.
 (pdftex.def)             Requested size: 251.43036pt x 168.28134pt.
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 248.
+(caption)                particular \caption on input line 227.
 See the caption package documentation for explanation.
 
 
@@ -1007,44 +1007,44 @@ See the caption package documentation for explanation.
 <../figures/load_transient.pdf, id=221, 241.18341pt x 162.10939pt>
 File: ../figures/load_transient.pdf Graphic file (type pdf)
 <use ../figures/load_transient.pdf>
-Package pdftex.def Info: ../figures/load_transient.pdf  used on input line 253.
+Package pdftex.def Info: ../figures/load_transient.pdf  used on input line 232.
 
 (pdftex.def)             Requested size: 251.43036pt x 169.00287pt.
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 254.
+(caption)                particular \caption on input line 233.
 See the caption package documentation for explanation.
 
 <../figures/line_transient.pdf, id=222, 241.40376pt x 219.29135pt>
 File: ../figures/line_transient.pdf Graphic file (type pdf)
 <use ../figures/line_transient.pdf>
-Package pdftex.def Info: ../figures/line_transient.pdf  used on input line 257.
+Package pdftex.def Info: ../figures/line_transient.pdf  used on input line 236.
 
 (pdftex.def)             Requested size: 251.43036pt x 228.40895pt.
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 258.
+(caption)                particular \caption on input line 237.
 See the caption package documentation for explanation.
 
 <../figures/startup_scope.pdf, id=223, 241.40376pt x 161.37477pt>
 File: ../figures/startup_scope.pdf Graphic file (type pdf)
 <use ../figures/startup_scope.pdf>
-Package pdftex.def Info: ../figures/startup_scope.pdf  used on input line 263.
+Package pdftex.def Info: ../figures/startup_scope.pdf  used on input line 242.
 (pdftex.def)             Requested size: 251.43036pt x 168.08435pt.
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 264.
+(caption)                particular \caption on input line 243.
 See the caption package documentation for explanation.
 
 <../figures/bgr_vs_temp.pdf, id=224, 241.37616pt x 162.19972pt>
 File: ../figures/bgr_vs_temp.pdf Graphic file (type pdf)
 <use ../figures/bgr_vs_temp.pdf>
-Package pdftex.def Info: ../figures/bgr_vs_temp.pdf  used on input line 267.
+Package pdftex.def Info: ../figures/bgr_vs_temp.pdf  used on input line 246.
 (pdftex.def)             Requested size: 251.43036pt x 168.95598pt.
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 269.
+(caption)                particular \caption on input line 248.
 See the caption package documentation for explanation.
 
 
@@ -1062,11 +1062,11 @@ Package rerunfilecheck Info: File `datasheet.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 44720 strings out of 473190
- 1096606 string characters out of 5715801
- 1707939 words of memory out of 5000000
- 67524 multiletter control sequences out of 15000+600000
- 601010 words of font info for 79 fonts, out of 8000000 for 9000
+ 44723 strings out of 473190
+ 1096678 string characters out of 5715801
+ 1712938 words of memory out of 5000000
+ 67522 multiletter control sequences out of 15000+600000
+ 603900 words of font info for 81 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,13n,87p,423b,1298s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb
@@ -1087,7 +1087,7 @@ xmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2025/texm
 f-dist/fonts/type1/public/cm-super/sftt1000.pfb></usr/local/texlive/2025/texmf-
 dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/local/texlive/2025/texmf-dist/fo
 nts/type1/urw/helvetic/uhvr8a.pfb>
-Output written on datasheet.pdf (5 pages, 388474 bytes).
+Output written on datasheet.pdf (5 pages, 389264 bytes).
 PDF statistics:
  638 PDF objects out of 1000 (max. 8388607)
  211 compressed objects within 3 object streams
