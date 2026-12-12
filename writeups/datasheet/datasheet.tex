@@ -11,8 +11,8 @@
 \usepackage{tikz}
 \usepackage[american]{circuitikz}
 \usepackage[hidelinks]{hyperref}
-\graphicspath{{../figures/}}
-\sisetup{per-mode=symbol, range-phrase=\mbox{--}, range-units=single}
+\graphicspath{{figures/}}
+\sisetup{per-mode=symbol, range-phrase=--, range-units=single}
 \DeclareSIUnit\ohm{\ensuremath{\Omega}}   % Helvetica (T1) has no Omega glyph
 
 \definecolor{tired}{HTML}{C00000}
@@ -23,7 +23,7 @@
 \newcommand{\Vbgr}{V_{\mathrm{BGR}}}
 \newcommand{\Cout}{C_{\mathrm{OUT}}}
 \newcommand{\Iload}{I_{\mathrm{LOAD}}}
-\newcommand{\partno}{GRP10LDO}
+\newcommand{\partno}{EE372-LDO}
 \newcommand{\secbar}[1]{\par\vspace{0.6em}\noindent\colorbox{band}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\bfseries\large #1}}\par\vspace{0.4em}}
 
 \pagestyle{fancy}\fancyhf{}
@@ -44,7 +44,7 @@
 \begin{multicols}{2}
 \secbar{1\quad Features}
 \begin{itemize}
-  \item Input voltage range: \SIrange{1.5}{1.8}{V} \todo{confirm min $\Vin$ spec}
+  \item Input voltage range: \SIrange{1.52}{1.8}{V}
   \item Fixed output: \SI{1.22}{V} typical (\SI{1.2}{\milli\ampere} load)
   \item Output current: up to \SI{25}{\milli\ampere} in regulation
   \item Dropout: \SI{0.32}{V} at \SI{1.2}{\milli\ampere}, \SI{0.47}{V} at \SI{25}{\milli\ampere}
@@ -52,9 +52,8 @@
   \item Line regulation: \SIrange{37}{43}{\milli\volt\per\volt}
   \item PSRR: \SI{35}{dB} at \SI{10}{kHz}, \SIrange{45}{60}{dB} above \SI{300}{kHz}
   \item On-chip bandgap reference, \SI{1.223}{V}, brought out on \texttt{BGR\_VREF}
-  \item Error-amplifier reference (\texttt{OTA\_VREF}) and output (\texttt{OTA\_OUT})
-        pinned out for external reference or monitoring \todo{confirm custom features}
-  \item Stable with \SI{10}{\micro F} output capacitor; optional added series ESR
+  \item Dedicated \texttt{BGR\_VREF}, \texttt{OTA\_VREF}, and \texttt{OTA\_OUT} pins provide external reference access and internal loop monitoring for characterization and bring-up.
+  \item Stable with \SI{10}{\micro F} output capacitor; optional RC snubber
   \item 32-pin QFN, \SI{7}{} $\times$ \SI{7}{mm}, \SI{0.65}{mm} pitch
 \end{itemize}
 
@@ -67,14 +66,14 @@
 
 \secbar{3\quad Description}
 The \partno{} is a linear low-dropout regulator that delivers a fixed \SI{1.22}{V} output
-from a \SIrange{1.5}{1.8}{V} input at load currents up to \SI{25}{\milli\ampere}.
-An on-chip bandgap reference sets the output through a folded-cascode OTA error amplifier
-driving a PMOS pass device. The reference, the error-amplifier reference input and the
-error-amplifier output are available on dedicated pins, so the loop can be driven from an
-external reference and its internal nodes observed during bring-up.
-The design is fabricated in TSMC \SI{180}{nm} CMOS with a
-\SI{750}{} $\times$ \SI{750}{\micro\metre} core. Measured quiescent current is \SI{0.97}{\milli\ampere}. \todo{anything else
-notable about the design}
+from a \SIrange{1.5}{1.8}{V} input at load currents up to \SI{25}
+{\milli\ampere}.
+An on-chip bandgap reference sets the output through an OTA error amplifier driving a
+high-side PMOS pass device. The regulator is implemented in a \SI{180}{nm} CMOS process
+with a die size of approximately \SI{0.95}{mm} $\times$ \SI{0.95}{mm}. The bandgap
+reference, error-amplifier reference input, and error-amplifier output are available on
+dedicated pins, allowing the loop to be driven from an external reference and internal
+nodes to be monitored during bring-up and characterization.
 
 \columnbreak
 
@@ -85,41 +84,75 @@ notable about the design}
   \draw (0,0) node[ground]{} to[V, invert, l=$\Vin$] (0,3.4) -- (2.2,3.4);
   \draw (1.05,3.4) to[C, l=$C_{\mathrm{IN}}$, *-] (1.05,0) node[ground]{};
   \node[font=\scriptsize] at (1.7,1.15) {\SI{1}{\micro F}};
+
   % chip
   \draw (2.2,1.6) rectangle (5.4,4.2);
   \node[font=\bfseries] at (3.8,3.0) {\partno};
   \node[font=\scriptsize, right] at (2.2,3.4) {VDD};
   \node[font=\scriptsize, left] at (5.4,3.4) {VOUT};
-  % bottom pins: BGR_VREF -> OTA_VREF strap with decoupling, VSS to ground
+
+  % bottom pins
   \node[font=\tiny, above] at (2.75,1.6) {BGR\_VREF};
   \node[font=\tiny, above] at (4.0,1.6) {OTA\_VREF};
   \node[font=\tiny, above] at (5.0,1.6) {VSS};
+
+  % ground connection
   \draw (5.0,1.6) -- (5.0,0.8) node[ground]{};
-  \draw (2.75,1.6) -- (2.75,0.9) -- (4.0,0.9) -- (4.0,1.6);
-  \draw (3.35,0.9) to[C, *-] (3.35,-0.3) node[ground]{};
-  \node[font=\scriptsize, right] at (3.55,0.3) {\SI{100}{nF}};
+
+  % BGR_VREF to OTA_VREF through R48
+  \draw (2.75,1.6) -- (2.75,0.9)
+        to[R, l_=\SI{0}{\ohm}] (4.0,0.9)
+        -- (4.0,1.6);
+
   % output
   \draw (5.4,3.4) -- (8.6,3.4);
   \draw (6.7,3.4) to[C, l=$\Cout$, *-] (6.7,0) node[ground]{};
   \node[font=\scriptsize] at (7.3,1.15) {\SI{10}{\micro F}};
   \draw (8.6,3.4) to[R, l=$R_{\mathrm{LOAD}}$] (8.6,0) node[ground]{};
+
+  % optional output damping network
   \node[font=\scriptsize, align=center] at (6.7,4.5)
-       {optional series ESR for $\Cout$:\\see Section 8};
+       {Optional damping network:\\
+       \SI{100}{nF} $\parallel$
+       (\SI{10}{\micro F} + \SI{124}{\ohm})};
+
 \end{circuitikz}
 \end{center}
-\captionof{figure}{Typical application. \todo{check BGR\_VREF $\to$ OTA\_VREF strap and
-its decoupling match the board}}
+\captionof{figure}{Typical application circuit with the on-chip
+bandgap reference connected to the error-amplifier reference
+input through a \SI{0}{\ohm} resistor.}
 
 \vspace{0.4em}
-\includegraphics[width=\linewidth]{load_regulation}
-\captionof{figure}{Output voltage vs load current, $\Vin = \SI{1.8}{V}$.}
+\includegraphics[width=\linewidth]{load_regulation.pdf}
+\captionof{figure}{Measured output voltage vs load current, $\Vin = \SI{1.8}{V}$.}
 \end{multicols}
 
 % ======================================================================= pins
 \newpage
 \secbar{5\quad Pin Configuration and Functions}
 \begin{center}
-\input{../common/qfn32_pinout}\\[0.3em]
+\begin{tikzpicture}[scale=0.42, every node/.style={font=\tiny}]
+  \draw[thick] (0,0) rectangle (10,10);
+  \draw[dashed] (2.6,2.6) rectangle (7.4,7.4);
+  \node at (5,5.6) {\scriptsize EP (33)};
+  \node at (5,4.4) {\scriptsize VSS};
+  \fill (0.7,9.3) circle (0.18);
+  % names by pin number (QFN32: 1-8 left top->bottom, 9-16 bottom, 17-24 right, 25-32 top)
+  \foreach \n/\name in {1/VSS,2/VDD,3/VSS,4/VSS,5/BGR\_VREF,6/VSS,7/VSS,8/VDD}{
+    \pgfmathsetmacro\y{10-1.1*\n+0.1}
+    \draw (-0.6,\y) rectangle (0,\y+0.5); \node[left] at (-0.6,\y+0.25) {\name\ \n}; }
+  \foreach \n/\name in {9/VOUT,10/VOUT,11/VOUT,12/VOUT,13/VSS,14/VDD,15/OTA\_OUT,16/VDD}{
+    \pgfmathsetmacro\x{1.1*(\n-8)-0.6}
+    \draw (\x,-0.6) rectangle (\x+0.5,0);
+    \node[rotate=90, left] at (\x+0.25,-0.6) {\name\ \n}; }
+  \foreach \n/\name in {17/VDD,18/VSS,19/OTA\_VREF,20/VSS,21/VDD,22/VSS,23/VSS,24/VDD}{
+    \pgfmathsetmacro\y{1.1*(\n-16)-0.6}
+    \draw (10,\y) rectangle (10.6,\y+0.5); \node[right] at (10.6,\y+0.25) {\n\ \name}; }
+  \foreach \n/\name in {25/VSS,26/VSS,27/VDD,28/VSS,29/VSS,30/VSS,31/VSS,32/VDD}{
+    \pgfmathsetmacro\x{10-1.1*(\n-24)+0.1}
+    \draw (\x,10) rectangle (\x+0.5,10.6);
+    \node[rotate=90, right] at (\x+0.25,10.6) {\name\ \n}; }
+\end{tikzpicture}\\[0.3em]
 \small QFN32 (\SI{7}{} $\times$ \SI{7}{mm}), top view
 \end{center}
 \captionof{table}{Pin functions}\small
@@ -135,36 +168,51 @@ its decoupling match the board}}
   OTA\_VREF & 19 & I & Error-amplifier reference input. Connect to BGR\_VREF, or drive
         from an external reference. \\
   OTA\_OUT & 15 & O & Error-amplifier output (pass-device gate drive); monitor only. \\
-  EP & 33 & G & Exposed pad. Connect to VSS. \todo{confirm} \\
-  \bottomrule
+    EP & 33 & G & Exposed pad. Connect to VSS through a \SI{0}{\ohm} resistor (R47). \\    
+    \bottomrule
 \end{tabularx}
-\par\vspace{0.3em}\footnotesize P = power, O = output, I = input, G = ground.
-\todo{check pin functions against the padframe}\normalsize
+\par\vspace{0.3em}
+\footnotesize P = power, O = output, I = input, G = ground.
+\normalsize
 
 % ======================================================================= specs
 \secbar{6\quad Specifications}
 \subsection*{6.1\quad Absolute Maximum Ratings}
 \begin{tabularx}{\linewidth}{@{}X c c c@{}}
-  \toprule Parameter & Min & Max & Unit \\ \midrule
-  Input voltage, VDD to VSS & $-0.3$ & 1.8 & V \\
-  BGR\_VREF, OTA\_VREF, OTA\_OUT, VOUT to VSS & $-0.3$ & $\Vin + 0.3$ & V \\
-  Output current & & \todo{} & mA \\
-  Junction temperature & & \todo{} & \si{\celsius} \\
+  \toprule
+  Parameter & Min & Max & Unit \\
+  \midrule
+  Input voltage, VDD to VSS & --- & --- & V \\
+  BGR\_VREF, OTA\_VREF, OTA\_OUT, VOUT to VSS
+  & --- & --- & V \\
+  Output current & --- & --- & mA \\
+  Junction temperature & --- & --- & \si{\celsius} \\
   \bottomrule
 \end{tabularx}
-\par\footnotesize The input was never taken above \SI{1.8}{V} during bring-up.
-\todo{confirm the process absolute maximum}\normalsize
+\par\footnotesize
+Absolute maximum ratings have not been experimentally established.
+The device was characterized at input voltages up to \SI{1.8}{V}
+and load currents up to approximately \SI{39}{\milli\ampere}.
+Operation beyond the recommended operating conditions is not
+guaranteed.
+\normalsize
 
 \subsection*{6.2\quad Recommended Operating Conditions}
 \begin{tabularx}{\linewidth}{@{}X c c c c@{}}
   \toprule Parameter & Min & Nom & Max & Unit \\ \midrule
   Input voltage $\Vin$ & 1.5 & 1.8 & 1.8 & V \\
-  Output current $\Iload$ & 0 & & 25 & mA \\
+  Output current $\Iload$ & 1.2 & & 25 & mA \\
   Output capacitor $\Cout$ & & 10 & & \si{\micro F} \\
   Input capacitor $C_{\mathrm{IN}}$ & 1 & & & \si{\micro F} \\
-  Ambient temperature & \todo{} & 25 & \todo{} & \si{\celsius} \\
+  Ambient temperature & -25 & 25 & 125 & \si{\celsius} \\
   \bottomrule
 \end{tabularx}
+
+\par\footnotesize The operating temperature range is based on
+nominal simulation with $\Vout$ remaining within 1\,\% of its
+value at \SI{25}{\celsius}. Experimental temperature characterization
+was limited to the bandgap reference over
+\SIrange{4.4}{18.2}{\celsius}.\normalsize
 
 \subsection*{6.3\quad Electrical Characteristics}
 \small At $T_A = \SI{25}{\celsius}$, $\Vin = \SI{1.8}{V}$, $\Cout = \SI{10}{\micro F}$,
@@ -175,32 +223,37 @@ simulation; ``Meas'' is the bench measurement of one part.\par\vspace{0.3em}
   \toprule
   Parameter & Test conditions & Target / Sim & Meas & Unit \\
   \midrule
-  $\Vin$ range & In regulation, $\Iload \leq \SI{25}{\milli\ampere}$ & \todo{} & 1.5--1.8 & V \\
+  $\Vin$ range & In regulation, $\Iload \leq \SI{25}{\milli\ampere}$ & 1.525--1.80 & 1.52--1.80 & V \\
   $\Vout$ & $\Iload = \SI{1.2}{\milli\ampere}$ & 1.219 & 1.219 & V \\
   & No load & --- & 1.41 (floats) & V \\
-  $\Vbgr$ & All loads (sim at \SI{25}{\celsius}) & 1.221 & 1.223 & V \\
-  $\Vbgr$ temp.\ coefficient & \SIrange{4.4}{19.6}{\celsius}, box method & 27 & 24 & ppm/\si{\celsius} \\
-  & least-squares slope & & +21 (+17 ppm/\si{\celsius}) & \si{\micro\volt\per\celsius} \\
-  $I_Q$ & No load (sim: SS, post-layout, $I_{\mathrm{OUT}} = \SI{100}{\micro\ampere}$) & 94.9 & 969 & \si{\micro\ampere} \\
-  Max output current & $\Vout$ within 1\,\% of nominal & $\sim$32 & $\sim$35 & mA \\
+  $\Vbgr$ & All loads & 1.221 & 1.223 & V \\
+$\Vbgr$ temp.\ coefficient &
+\SIrange{4.4}{18.2}{\celsius}, box method &
+26.51 & 24.00 & ppm/\si{\celsius} \\
+& Least-squares slope &
+$-32.1$ ($-26.3$ ppm/\si{\celsius}) &
+$+21$ ($+17$ ppm/\si{\celsius}) &
+\si{\micro\volt\per\celsius} \\
+  $I_Q$ & No load & 73.59 & \todo{} & \si{\micro\ampere} \\
+  Max output current & $\Vin = \SI{1.8}{V}$ & 25 & 25 & mA \\
   Dropout $V_{\mathrm{DO}}$ & 1\,\% drop in $\Vout$, $\Iload = \SI{1.2}{\milli\ampere}$ & 0.31 & 0.32 & V \\
   & $\Iload = \SI{19}{\milli\ampere}$ & 0.39 & 0.39 & V \\
   & $\Iload = \SI{24.9}{\milli\ampere}$ & 0.50 & 0.47 & V \\
-  Line regulation & $\Vin = \SIrange{1.6}{1.8}{V}$, $\Iload \leq \SI{19}{\milli\ampere}$ & 37.7--43 & 37--43 & mV/V \\
+  Line regulation & $\Vin = \SIrange{1.6}{1.8}{V}$, $\Iload \leq \SI{19}{\milli\ampere}$ & 37.7--43.2 & 37--43 & mV/V \\
   Load regulation & $\Iload = \SIrange{1.2}{24.9}{\milli\ampere}$ & $-1.67$ & $-1.40$ & mV/mA \\
   Line transient & \SI{100}{mV} $\Vin$ step, \SI{1.57}{} $\leftrightarrow$ \SI{1.67}{V} & $+4.7$ & $+109$ / $-83$ & mV \\
-  & settling & 0.5 & $\sim$15 & ms \\
-  Load transient & \SI{1.2}{} $\to$ \SI{20}{\milli\ampere} (load on), $\Vout$ minimum & 1.187 & $\sim$0.3 & V \\
-  & load on, recovery & 0.05 & $\sim$15 & ms \\
-  & \SI{20}{} $\to$ \SI{1.2}{\milli\ampere} (release), overshoot & +32 & +580 & mV \\
-  & release, undershoot / settling & --- / 0.05 ms & 0.98 V / 30 ms & \\
-  & release, \SI{124}{\ohm} series ESR & --- / 0.02 ms & 1.09 V / 20 ms & \\
+  & settling & 1.1 & $\sim$15 & ms \\
+  Load transient & \SI{1.2}{} $\to$ \SI{20}{\milli\ampere} (load on), dip & --- & $\sim$300 & mV \\
+  & \SI{20}{} $\to$ \SI{1.2}{\milli\ampere} (release), overshoot & --- & +580 & mV \\
+  & release, undershoot / settling & --- & 0.98 V / 30 ms & \\
+  & release, with RC snubber & --- & 1.09 V / 20 ms & \\
   PSRR & \SI{10}{kHz}, $\Iload = \SI{1.2}{\milli\ampere}$ & 46.7 & 35 & dB \\
   & \SI{10}{kHz}, $\Iload = \SI{19}{\milli\ampere}$ & 46.9 & 24 & dB \\
   & \SI{100}{kHz}, all loads & 41.5--42.5 & 43--48 & dB \\
   & \SI{1}{MHz}, all loads & 22.8--41.0 & $\geq$\,52 & dB \\
-  Startup time & $\Vout$ edge to within 1\,\% of final & 0.47 & 33.6 & ms \\
-  \todo{custom feature} & & & & \\
+  Startup time &
+$\Vin$: 1.3 V $\to$ 1.8 V, within 1\,\% of final $\Vout$ &
+14.53 & 33.6 & ms \\
   \bottomrule
 \end{tabularx}
 \normalsize
@@ -208,74 +261,55 @@ simulation; ``Meas'' is the bench measurement of one part.\par\vspace{0.3em}
 % ======================================================================= curves
 \secbar{7\quad Typical Characteristics}
 \small At $T_A = \SI{25}{\celsius}$, $\Vin = \SI{1.8}{V}$, $\Cout = \SI{10}{\micro F}$ unless
-otherwise noted. Red curves are simulation, blue are measurement.\normalsize
+otherwise noted. Simulation and measurement are distinguished in the legends of comparison plots.\normalsize
 \par\vspace{0.4em}
 \noindent
 \begin{minipage}[t]{0.49\linewidth}\centering
-  \includegraphics[width=\linewidth]{overlay_load_regulation}
+  \includegraphics[width=\linewidth]{overlay_load_regulation.pdf}
   \captionof{figure}{Load regulation, sim vs measured.}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\linewidth}\centering
-  \includegraphics[width=\linewidth]{line_regulation}
-  \captionof{figure}{Line regulation and dropout vs load.}
+  \includegraphics[width=\linewidth]{overlay_line_regulation_combined.pdf}
+  \captionof{figure}{Output voltage vs input voltage at multiple loads, sim vs measured.}
 \end{minipage}
 
 \vspace{0.6em}\noindent
 \begin{minipage}[t]{0.49\linewidth}\centering
-  \includegraphics[width=\linewidth]{psrr}
-  \captionof{figure}{PSRR vs frequency and load. Triangles: lower bounds.}
+  \includegraphics[width=\linewidth]{overlay_psrr_combined.pdf}
+  \captionof{figure}{PSRR vs frequency and load, sim vs measured. Triangles: measured lower bounds.}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\linewidth}\centering
-  \includegraphics[width=\linewidth]{load_regulation_vbgr}
-  \captionof{figure}{Bandgap reference vs load current.}
+  \includegraphics[width=\linewidth]{load_regulation_vbgr.pdf}
+  \captionof{figure}{Measured bandgap reference vs load current.}
 \end{minipage}
 
 \vspace{0.6em}\noindent
 \begin{minipage}[t]{0.49\linewidth}\centering
-  \includegraphics[width=\linewidth]{load_transient}
-  \captionof{figure}{Load release \SI{20}{} $\to$ \SI{1.2}{\milli\ampere}.}
+  \includegraphics[width=\linewidth]{load_transient.pdf}
+  \captionof{figure}{Measured load release, \SI{20}{} $\to$ \SI{1.2}{\milli\ampere}.}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\linewidth}\centering
-  \includegraphics[width=\linewidth]{line_transient}
-  \captionof{figure}{Line transient, \SI{100}{mV} $\Vin$ step.}
+  \includegraphics[width=\linewidth]{overlay_line_transient_combined.pdf}
+  \captionof{figure}{Simulated and measured line transient responses at multiple loads, shown as changes in input and output voltage.}
 \end{minipage}
 
 \vspace{0.6em}\noindent
 \begin{minipage}[t]{0.49\linewidth}\centering
-  \includegraphics[width=\linewidth]{startup_scope}
-  \captionof{figure}{Startup, $\Vout$ (flat sections are beyond the scope range).}
+  \includegraphics[width=\linewidth]{overlay_startup.pdf}
+  \captionof{figure}{Startup, $\Vout$, sim vs measured; aligned at the \SI{1.1}{V} rising crossing.}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\linewidth}\centering
-  \includegraphics[width=\linewidth]{overlay_bgr_temp}
-  \captionof{figure}{$\Vbgr$ vs temperature: simulation (red) and measurement (blue,
-  \SIrange{4.4}{19.6}{\celsius}).}
-\end{minipage}
-
-\vspace{0.6em}\noindent
-\begin{minipage}[t]{0.49\linewidth}\centering
-  \includegraphics[width=\linewidth]{sim_startup}
-  \captionof{figure}{Simulated startup (negative output before startup is an artifact of the
-  ideal current-source load).}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.49\linewidth}\centering
-  \includegraphics[width=\linewidth]{sim_vout_vs_temp}
-  \captionof{figure}{Simulated $\Vout$ vs temperature, \SIrange{-25}{125}{\celsius}
-  (\SI{43}{ppm/\celsius}).}
+  \rule{0pt}{4cm}
+  \captionof{figure}{Bandgap reference voltage vs temperature.}
 \end{minipage}
 
 % ======================================================================= app info
 \secbar{8\quad Application Information}
 \textbf{Output capacitor.} The loop crossover is low ($\sim$\SIrange{100}{200}{Hz},
-from the load-release ringing period). With \SI{10}{\micro F} and no added series resistance
-the output rings 3--4 times after a load release. Adding a \SI{124}{\ohm} series resistor
-(ESR) to the \SI{10}{\micro F} capacitor, with \SI{100}{nF} in parallel
-(Figure~\ref{fig:esr}), places a zero at $\sim$\SI{128}{Hz}; it removes most of the ringing
-and shortens settling from \SI{30}{} to \SI{20}{ms}.
-
-\begin{center}
-  \input{../common/cout_esr}
-  \captionof{figure}{Output capacitor network with added series ESR.}\label{fig:esr}
-\end{center}
+from the load-release ringing period). With \SI{10}{\micro F} and no series resistance the
+output rings 3--4 times after a load release; a \SI{100}{nF} $\parallel$
+(\SI{10}{\micro F} + \SI{124}{\ohm}) network (zero at $\sim$\SI{128}{Hz}) removes most of the
+ringing and shortens settling from \SI{30}{} to \SI{20}{ms}.
 
 \textbf{Minimum load.} With no load the pass device turns off and $\Vout$ floats up to
 $\sim$\SI{1.41}{V}; keep a minimum load of about \SI{1}{\milli\ampere}.
