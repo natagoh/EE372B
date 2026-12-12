@@ -12,7 +12,7 @@
 \usepackage[american]{circuitikz}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{../figures/}}
-\sisetup{per-mode=symbol, range-phrase=--, range-units=single}
+\sisetup{per-mode=symbol, range-phrase=\mbox{--}, range-units=single}
 \DeclareSIUnit\ohm{\ensuremath{\Omega}}   % Helvetica (T1) has no Omega glyph
 
 \definecolor{tired}{HTML}{C00000}
@@ -23,7 +23,7 @@
 \newcommand{\Vbgr}{V_{\mathrm{BGR}}}
 \newcommand{\Cout}{C_{\mathrm{OUT}}}
 \newcommand{\Iload}{I_{\mathrm{LOAD}}}
-\newcommand{\partno}{EE372-LDO}
+\newcommand{\partno}{GRP10LDO}
 \newcommand{\secbar}[1]{\par\vspace{0.6em}\noindent\colorbox{band}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{white}\bfseries\large #1}}\par\vspace{0.4em}}
 
 \pagestyle{fancy}\fancyhf{}
@@ -179,7 +179,7 @@ simulation; ``Meas'' is the bench measurement of one part.\par\vspace{0.3em}
   $\Vout$ & $\Iload = \SI{1.2}{\milli\ampere}$ & 1.219 & 1.219 & V \\
   & No load & --- & 1.41 (floats) & V \\
   $\Vbgr$ & All loads & \todo{} & 1.223 & V \\
-  $\Vbgr$ temp.\ coefficient & \SIrange{4.4}{18.2}{\celsius}, box method & \todo{} & 24 & ppm/\si{\celsius} \\
+  $\Vbgr$ temp.\ coefficient & \SIrange{4.4}{19.6}{\celsius}, box method & \todo{} & 24 & ppm/\si{\celsius} \\
   & least-squares slope & & +21 (+17 ppm/\si{\celsius}) & \si{\micro\volt\per\celsius} \\
   $I_Q$ & No load & \todo{} & 0.969 & mA \\
   Max output current & $\Vout$ within 1\,\% of nominal & $\sim$32 & $\sim$35 & mA \\

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  11 DEC 2026 03:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  11 DEC 2026 19:29
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -620,7 +620,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 28
 )
 \Hy@SectionHShift=\skip57
 )
-Package translations Info: No language package found. I am going to use `english' as default language. on input line 28.
+Package translations Info: No language package found. I am going to use `english' as default language. on input line 36.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count345
@@ -628,24 +628,24 @@ File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
 ) (build/report.aux)
 \openout1 = `report.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
 
 -- Lines per column: 56 (exact).
 (/usr/local/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
@@ -669,26 +669,26 @@ File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 )) (/usr/local/texlive/2025/texmf-dist/tex/latex/translations/translations-basic-dictionary-english.trsl
 File: translations-basic-dictionary-english.trsl (english translation file `translations-basic-dictionary')
 )
-Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 28.
-Package hyperref Info: Link coloring OFF on input line 28.
+Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 36.
+Package hyperref Info: Link coloring OFF on input line 36.
  (build/report.out) (build/report.out)
 \@outlinefile=\write4
 \openout4 = `report.out'.
 
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 49.
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 57.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
-Underfull \hbox (badness 1406) in paragraph at lines 59--61
+Underfull \hbox (badness 1406) in paragraph at lines 67--69
 []\T1/ptm/b/it/9 Index Terms\T1/ptm/b/n/9 ---low dropout reg-u-la-tor, bandgap ref-er-ence,
  []
 
-<../images/chip_layout.png, id=85, 1176.395pt x 1162.3425pt>
+<../images/chip_layout.png, id=93, 1176.395pt x 1162.3425pt>
 File: ../images/chip_layout.png Graphic file (type png)
 <use ../images/chip_layout.png>
-Package pdftex.def Info: ../images/chip_layout.png  used on input line 74.
+Package pdftex.def Info: ../images/chip_layout.png  used on input line 82.
 (pdftex.def)             Requested size: 163.79846pt x 161.84004pt.
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 90.
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 98.
 (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
@@ -699,104 +699,122 @@ File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 
 
  <../images/chip_layout.png>]
-<../images/testboard_rev2.2_labeled.jpg, id=110, 1682.285pt x 1806.75pt>
+<../images/testboard_rev2.2_labeled.jpg, id=119, 1682.285pt x 1806.75pt>
 File: ../images/testboard_rev2.2_labeled.jpg Graphic file (type jpg)
 <use ../images/testboard_rev2.2_labeled.jpg>
-Package pdftex.def Info: ../images/testboard_rev2.2_labeled.jpg  used on input line 136.
+Package pdftex.def Info: ../images/testboard_rev2.2_labeled.jpg  used on input line 144.
 (pdftex.def)             Requested size: 189.0pt x 202.96114pt.
 
 
-<../images/vin_jumper_wire_back.jpg, id=114, 893.3375pt x 656.4525pt>
+<../images/vin_jumper_wire_back.jpg, id=123, 893.3375pt x 656.4525pt>
 File: ../images/vin_jumper_wire_back.jpg Graphic file (type jpg)
 <use ../images/vin_jumper_wire_back.jpg>
-Package pdftex.def Info: ../images/vin_jumper_wire_back.jpg  used on input line 169.
+Package pdftex.def Info: ../images/vin_jumper_wire_back.jpg  used on input line 177.
 (pdftex.def)             Requested size: 134.82092pt x 99.06462pt.
-<../images/adc_ads1220_resoldered.jpg, id=115, 746.79pt x 644.4075pt>
+<../images/adc_ads1220_resoldered.jpg, id=124, 746.79pt x 644.4075pt>
 File: ../images/adc_ads1220_resoldered.jpg Graphic file (type jpg)
 <use ../images/adc_ads1220_resoldered.jpg>
-Package pdftex.def Info: ../images/adc_ads1220_resoldered.jpg  used on input line 173.
+Package pdftex.def Info: ../images/adc_ads1220_resoldered.jpg  used on input line 181.
 (pdftex.def)             Requested size: 112.14185pt x 96.7651pt.
 
 
 [2 <../images/testboard_rev2.2_labeled.jpg> <../images/vin_jumper_wire_back.jpg> <../images/adc_ads1220_resoldered.jpg>]
-<../images/psrr_setup_dc_block.jpg, id=128, 1040.88875pt x 1606.0pt>
+<../images/psrr_setup_dc_block.jpg, id=138, 1040.88875pt x 1606.0pt>
 File: ../images/psrr_setup_dc_block.jpg Graphic file (type jpg)
 <use ../images/psrr_setup_dc_block.jpg>
-Package pdftex.def Info: ../images/psrr_setup_dc_block.jpg  used on input line 210.
+Package pdftex.def Info: ../images/psrr_setup_dc_block.jpg  used on input line 218.
 (pdftex.def)             Requested size: 201.60077pt x 311.04901pt.
 
 
-<../figures/overlay_load_regulation.pdf, id=132, 241.40376pt x 161.37477pt>
+<../figures/overlay_load_regulation.pdf, id=142, 241.40376pt x 161.37477pt>
 File: ../figures/overlay_load_regulation.pdf Graphic file (type pdf)
 <use ../figures/overlay_load_regulation.pdf>
-Package pdftex.def Info: ../figures/overlay_load_regulation.pdf  used on input line 256.
+Package pdftex.def Info: ../figures/overlay_load_regulation.pdf  used on input line 264.
 (pdftex.def)             Requested size: 252.0pt x 168.46602pt.
-<../figures/overlay_line_regulation_combined.pdf, id=133, 241.37483pt x 161.0931pt>
+
+
+[3 <../images/psrr_setup_dc_block.jpg> <../figures/overlay_load_regulation.pdf>]
+<../figures/overlay_line_regulation_combined.pdf, id=214, 241.37483pt x 161.0931pt>
 File: ../figures/overlay_line_regulation_combined.pdf Graphic file (type pdf)
 <use ../figures/overlay_line_regulation_combined.pdf>
-Package pdftex.def Info: ../figures/overlay_line_regulation_combined.pdf  used on input line 265.
+Package pdftex.def Info: ../figures/overlay_line_regulation_combined.pdf  used on input line 306.
 (pdftex.def)             Requested size: 252.0pt x 168.19408pt.
 
+Underfull \hbox (badness 3601) in paragraph at lines 317--324
+\T1/ptm/m/n/10 Fol-low-ing the def-i-ni-tion in [[]2[]], the cur-rent ef-fi-ciency
+ []
 
-[3 <../images/psrr_setup_dc_block.jpg> <../figures/overlay_load_regulation.pdf>] (../common/cout_esr.tex)
 
-<../figures/sim_load_transient.pdf, id=205, 253.15392pt x 265.81213pt>
-File: ../figures/sim_load_transient.pdf Graphic file (type pdf)
-<use ../figures/sim_load_transient.pdf>
-Package pdftex.def Info: ../figures/sim_load_transient.pdf  used on input line 311.
-(pdftex.def)             Requested size: 252.0pt x 264.6109pt.
-<../figures/load_transient.pdf, id=206, 241.18341pt x 162.10939pt>
-File: ../figures/load_transient.pdf Graphic file (type pdf)
-<use ../figures/load_transient.pdf>
-Package pdftex.def Info: ../figures/load_transient.pdf  used on input line 313.
+
+(../common/cout_esr.tex)
+<../figures/load_transient_plain.pdf, id=222, 241.18341pt x 162.10939pt>
+File: ../figures/load_transient_plain.pdf Graphic file (type pdf)
+<use ../figures/load_transient_plain.pdf>
+Package pdftex.def Info: ../figures/load_transient_plain.pdf  used on input line 369.
+(pdftex.def)             Requested size: 252.0pt x 169.38628pt.
+<../figures/load_transient_snubber124_plain.pdf, id=223, 241.18341pt x 162.10939pt>
+File: ../figures/load_transient_snubber124_plain.pdf Graphic file (type pdf)
+<use ../figures/load_transient_snubber124_plain.pdf>
+Package pdftex.def Info: ../figures/load_transient_snubber124_plain.pdf  used on input line 371.
 (pdftex.def)             Requested size: 252.0pt x 169.38628pt.
 
 
 [4 <../figures/overlay_line_regulation_combined.pdf>]
+<../figures/load_step_cout_overlay.pdf, id=294, 241.41756pt x 150.54619pt>
+File: ../figures/load_step_cout_overlay.pdf Graphic file (type pdf)
+<use ../figures/load_step_cout_overlay.pdf>
+Package pdftex.def Info: ../figures/load_step_cout_overlay.pdf  used on input line 384.
+(pdftex.def)             Requested size: 252.0pt x 157.1501pt.
+<../figures/sim_load_transient.pdf, id=295, 253.15392pt x 265.81213pt>
+File: ../figures/sim_load_transient.pdf Graphic file (type pdf)
+<use ../figures/sim_load_transient.pdf>
+Package pdftex.def Info: ../figures/sim_load_transient.pdf  used on input line 394.
+(pdftex.def)             Requested size: 252.0pt x 264.6109pt.
 
-<../figures/sim_line_transient.pdf, id=276, 241.37616pt x 204.2261pt>
+
+<../figures/sim_line_transient.pdf, id=298, 241.37616pt x 204.2261pt>
 File: ../figures/sim_line_transient.pdf Graphic file (type pdf)
 <use ../figures/sim_line_transient.pdf>
-Package pdftex.def Info: ../figures/sim_line_transient.pdf  used on input line 341.
+Package pdftex.def Info: ../figures/sim_line_transient.pdf  used on input line 420.
 (pdftex.def)             Requested size: 252.0pt x 213.2128pt.
-<../figures/line_transient_multiload_20261129-173135.pdf, id=277, 241.40376pt x 204.37852pt>
+<../figures/line_transient_multiload_20261129-173135.pdf, id=299, 241.40376pt x 204.37852pt>
 File: ../figures/line_transient_multiload_20261129-173135.pdf Graphic file (type pdf)
 <use ../figures/line_transient_multiload_20261129-173135.pdf>
-Package pdftex.def Info: ../figures/line_transient_multiload_20261129-173135.pdf  used on input line 343.
+Package pdftex.def Info: ../figures/line_transient_multiload_20261129-173135.pdf  used on input line 422.
 (pdftex.def)             Requested size: 252.0pt x 213.35947pt.
 
 
-[5 <../figures/sim_load_transient.pdf> <../figures/load_transient.pdf> <../figures/sim_line_transient.pdf> <../figures/line_transient_multiload_20261129-173135.pdf>]
-<../figures/overlay_psrr_combined.pdf, id=494, 241.31958pt x 161.46637pt>
+[5 <../figures/load_transient_plain.pdf> <../figures/load_transient_snubber124_plain.pdf> <../figures/load_step_cout_overlay.pdf> <../figures/sim_load_transient.pdf>]
+
+<../figures/overlay_psrr_combined.pdf, id=506, 241.31958pt x 161.46637pt>
 File: ../figures/overlay_psrr_combined.pdf Graphic file (type pdf)
 <use ../figures/overlay_psrr_combined.pdf>
-Package pdftex.def Info: ../figures/overlay_psrr_combined.pdf  used on input line 369.
+Package pdftex.def Info: ../figures/overlay_psrr_combined.pdf  used on input line 467.
 (pdftex.def)             Requested size: 252.0pt x 168.61583pt.
-<../figures/startup_scope.pdf, id=496, 241.40376pt x 161.37477pt>
+<../figures/startup_scope.pdf, id=508, 241.40376pt x 161.37477pt>
 File: ../figures/startup_scope.pdf Graphic file (type pdf)
 <use ../figures/startup_scope.pdf>
-Package pdftex.def Info: ../figures/startup_scope.pdf  used on input line 389.
+Package pdftex.def Info: ../figures/startup_scope.pdf  used on input line 493.
 (pdftex.def)             Requested size: 252.0pt x 168.46602pt.
 
 
-<../figures/bgr_vs_temp.pdf, id=498, 241.37616pt x 162.19972pt>
+[6 <../figures/sim_line_transient.pdf> <../figures/line_transient_multiload_20261129-173135.pdf> <../figures/overlay_psrr_combined.pdf>]
+<../figures/bgr_vs_temp.pdf, id=674, 241.37616pt x 162.19972pt>
 File: ../figures/bgr_vs_temp.pdf Graphic file (type pdf)
 <use ../figures/bgr_vs_temp.pdf>
-Package pdftex.def Info: ../figures/bgr_vs_temp.pdf  used on input line 412.
+Package pdftex.def Info: ../figures/bgr_vs_temp.pdf  used on input line 519.
 (pdftex.def)             Requested size: 252.0pt x 169.33711pt.
 
 
-[6 <../figures/overlay_psrr_combined.pdf> <../figures/startup_scope.pdf> <../figures/bgr_vs_temp.pdf>]
 
-LaTeX Font Warning: Font shape `TS1/ptm/m/sc' undefined
-(Font)              using `TS1/ptm/m/n' instead
-(Font)              for symbol `textmu' on input line 448.
 
-<../figures/schematic.pdf, id=660, 1690.10425pt x 1194.98447pt>
+[7 <../figures/startup_scope.pdf> <../figures/bgr_vs_temp.pdf>]
+<../figures/schematic.pdf, id=782, 1690.10425pt x 1194.98447pt>
 File: ../figures/schematic.pdf Graphic file (type pdf)
 <use ../figures/schematic.pdf>
-Package pdftex.def Info: ../figures/schematic.pdf  used on input line 501.
+Package pdftex.def Info: ../figures/schematic.pdf  used on input line 619.
 (pdftex.def)             Requested size: 1690.10014pt x 1194.98155pt.
+
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -812,33 +830,29 @@ Before submitting the final camera ready copy, remember to:
 
 
 
-[7
+[8
 
-] [8 <../figures/schematic.pdf>] (build/report.aux)
+] [9 <../figures/schematic.pdf>] (build/report.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
-
-
-LaTeX Font Warning: Some font shapes were not available, defaults substituted.
-
 Package rerunfilecheck Info: File `report.out' has not changed.
-(rerunfilecheck)             Checksum: AE2D44EB07E094BF02BDB7918C846314;2178.
+(rerunfilecheck)             Checksum: DC710096650E96A3D12AB475972E3138;2536.
  ) 
 Here is how much of TeX's memory you used:
- 43746 strings out of 473190
- 1077604 string characters out of 5715801
- 1688261 words of memory out of 5000000
- 66510 multiletter control sequences out of 15000+600000
- 688626 words of font info for 158 fonts, out of 8000000 for 9000
+ 43773 strings out of 473190
+ 1078687 string characters out of 5715801
+ 1690239 words of memory out of 5000000
+ 66531 multiletter control sequences out of 15000+600000
+ 675459 words of font info for 155 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,11n,87p,676b,1368s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,11n,87p,677b,1368s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on build/report.pdf (8 pages, 5503374 bytes).
+Output written on build/report.pdf (9 pages, 5556998 bytes).
 PDF statistics:
- 1162 PDF objects out of 1200 (max. 8388607)
- 541 compressed objects within 6 object streams
- 48 named destinations out of 1000 (max. 500000)
- 232 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1284 PDF objects out of 1440 (max. 8388607)
+ 597 compressed objects within 6 object streams
+ 55 named destinations out of 1000 (max. 500000)
+ 258 words of extra memory for PDF output out of 10000 (max. 10000000)
 

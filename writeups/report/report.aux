@@ -9,6 +9,7 @@
 \newlabel{fig:layout}{{1}{1}{Layout of the LDO chip in TSMC \SI {180}{nm} CMOS, designed in Spring 2026, with block dimensions in \si {\micro \metre }: \SI {750}{} $\times $ \SI {750}{} core, bandgap (BGR) \SI {250}{} $\times $ \SI {315}{}, folded cascode error amplifier \SI {429}{} $\times $ \SI {176}{}, startup circuit \SI {125}{} $\times $ \SI {84}{}, buffer \SI {140}{} $\times $ \SI {80}{}, and a single \SI {26}{} $\times $ \SI {26}{} decoupling capacitor cell labeled for scale}{figure.1}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces QFN32 pinout, top view. The exposed pad (pin 33) connects to VSS.}}{1}{figure.2}\protected@file@percent }
 \newlabel{fig:pinout}{{2}{1}{QFN32 pinout, top view. The exposed pad (pin 33) connects to VSS}{figure.2}{}}
+\citation{ads1220}
 \@writefile{toc}{\contentsline {section}{\numberline {III}PCB Design}{2}{section.3}\protected@file@percent }
 \newlabel{sec:pcb}{{III}{2}{PCB Design}{section.3}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {IV}Assembly and Power-Up}{2}{section.4}\protected@file@percent }
@@ -19,44 +20,55 @@
 \@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Board bring-up fixes. (a) Back of the test board: bodge wire added to connect the DC $V_{\mathrm  {IN}}$ input to the LDO's input rail. (b) ADS1220 ADC moved from board~1 with hot air and resoldered onto board~3, tombstoned resistor corrected.}}{2}{figure.4}\protected@file@percent }
 \newlabel{fig:vinwire}{{4}{2}{Board bring-up fixes. (a) Back of the test board: bodge wire added to connect the DC $\Vin $ input to the LDO's input rail. (b) ADS1220 ADC moved from board~1 with hot air and resoldered onto board~3, tombstoned resistor corrected}{figure.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Issues during characterization}{2}{subsection.4.2}\protected@file@percent }
+\citation{slva079}
 \citation{scripts}
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces PSRR bench setup: $V_{\mathrm  {IN}}$ (buffer output) on the oscilloscope, $V_{\mathrm  {OUT}}$ into the spectrum analyzer through the \SI {100}{\micro F} high-pass DC block.}}{3}{figure.5}\protected@file@percent }
 \newlabel{fig:psrrsetup}{{5}{3}{PSRR bench setup: $\Vin $ (buffer output) on the oscilloscope, $\Vout $ into the spectrum analyzer through the \SI {100}{\micro F} high-pass DC block}{figure.5}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {V}Test Setup and Characterization}{3}{section.5}\protected@file@percent }
 \newlabel{sec:test}{{V}{3}{Test Setup and Characterization}{section.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Setup}{3}{subsection.5.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}DC regulation}{3}{subsection.5.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Load regulation at $V_{\mathrm  {IN}}= \SI {1.8}{V}$ for three output capacitors: simulation (red) and measurement (blue). The DC simulation is identical for every $C_{\mathrm  {OUT}}$, so the three red traces coincide (dash patterns keep each visible).}}{3}{figure.6}\protected@file@percent }
-\newlabel{fig:ovl_load}{{6}{3}{Load regulation at $\Vin = \SI {1.8}{V}$ for three output capacitors: simulation (red) and measurement (blue). The DC simulation is identical for every $\Cout $, so the three red traces coincide (dash patterns keep each visible)}{figure.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Load transient}{3}{subsection.5.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Line regulation at seven loads: simulation (red) and measurement (blue), darker for heavier load. Below dropout the simulated output collapses because its load is an ideal current source; the measured resistive load draws less current as $V_{\mathrm  {OUT}}$ falls.}}{4}{figure.7}\protected@file@percent }
-\newlabel{fig:ovl_line}{{7}{4}{Line regulation at seven loads: simulation (red) and measurement (blue), darker for heavier load. Below dropout the simulated output collapses because its load is an ideal current source; the measured resistive load draws less current as $\Vout $ falls}{figure.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Load regulation}{3}{subsection.5.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Load regulation at $V_{\mathrm  {IN}}= \SI {1.8}{V}$ for three output capacitors: simulation (red) and measurement (blue). The DC simulation is practically identical for all $C_{\mathrm  {OUT}}$.}}{3}{figure.6}\protected@file@percent }
+\newlabel{fig:ovl_load}{{6}{3}{Load regulation at $\Vin = \SI {1.8}{V}$ for three output capacitors: simulation (red) and measurement (blue). The DC simulation is practically identical for all $\Cout $}{figure.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Line regulation and dropout}{3}{subsection.5.3}\protected@file@percent }
+\citation{slva079}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Measured and simulated dropout voltage at each load. Error = (measured $-$ simulated) / simulated. The bench sweep steps $V_{\mathrm  {IN}}$ in \SI {10}{mV} increments, so each measured value carries about $\pm $\SI {10}{mV} of quantization.}}{4}{table.1}\protected@file@percent }
+\newlabel{tab:dropout}{{I}{4}{Measured and simulated dropout voltage at each load. Error = (measured $-$ simulated) / simulated. The bench sweep steps $\Vin $ in \SI {10}{mV} increments, so each measured value carries about $\pm $\SI {10}{mV} of quantization}{table.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Line regulation at seven loads: simulation (red) and measurement (blue), darker for heavier load. Below dropout the simulated output collapses because its load is an ideal current source; in practice the measured resistive load draws less current as $V_{\mathrm  {OUT}}$ falls.}}{4}{figure.7}\protected@file@percent }
+\newlabel{fig:ovl_line}{{7}{4}{Line regulation at seven loads: simulation (red) and measurement (blue), darker for heavier load. Below dropout the simulated output collapses because its load is an ideal current source; in practice the measured resistive load draws less current as $\Vout $ falls}{figure.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Quiescent current}{4}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}Load transient}{4}{subsection.5.5}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Output capacitor network with added series ESR: \SI {10}{\micro F} with a \SI {124}{\ohm } series resistor, in parallel with \SI {100}{nF} (\SI {0}{\ohm }).}}{4}{figure.8}\protected@file@percent }
 \newlabel{fig:esr}{{8}{4}{Output capacitor network with added series ESR: \SI {10}{\micro F} with a \SI {124}{\ohm } series resistor, in parallel with \SI {100}{nF} (\SI {0}{\ohm })}{figure.8}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Load transient, $I_{\mathrm  {LOAD}}$ 1.2 $\leftrightarrow $ \SI {20}{\milli \ampere }. (a) Simulation at \SI {100}{ms} per level: load current and $V_{\mathrm  {OUT}}$ over the whole run, then $V_{\mathrm  {OUT}}$ zoomed on the load-on and release edges (note the \si {\micro \second } scale) for each output-capacitor configuration. (b) Measured load release \SI {20}{} $\to $ \SI {1.2}{\milli \ampere }, $C_{\mathrm  {OUT}}= \SI {10}{\micro F}$.}}{5}{figure.9}\protected@file@percent }
-\newlabel{fig:loadtran}{{9}{5}{Load transient, $I_{\mathrm {LOAD}}$ 1.2 $\leftrightarrow $ \SI {20}{\milli \ampere }. (a) Simulation at \SI {100}{ms} per level: load current and $\Vout $ over the whole run, then $\Vout $ zoomed on the load-on and release edges (note the \si {\micro \second } scale) for each output-capacitor configuration. (b) Measured load release \SI {20}{} $\to $ \SI {1.2}{\milli \ampere }, $\Cout = \SI {10}{\micro F}$}{figure.9}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Line transient}{5}{subsection.5.4}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Line transient, \SI {100}{mV} $V_{\mathrm  {IN}}$ step. (a) Simulation, ideal \SI {1.57}{} $\leftrightarrow $ \SI {1.67}{V} square wave at three loads. (b) Measurement with $C_{\mathrm  {OUT}}= \SI {10}{\micro F}$ at seven loads, $V_{\mathrm  {IN}}$ (CH1) and $V_{\mathrm  {OUT}}$ (CH2) in one acquisition. At higher loads the pre-step $V_{\mathrm  {IN}}$ lies below the CH1 range (dashed line), so its low level is cut off. Note the different $V_{\mathrm  {OUT}}$ scales.}}{5}{figure.10}\protected@file@percent }
-\newlabel{fig:ovl_linetran}{{10}{5}{Line transient, \SI {100}{mV} $\Vin $ step. (a) Simulation, ideal \SI {1.57}{} $\leftrightarrow $ \SI {1.67}{V} square wave at three loads. (b) Measurement with $\Cout = \SI {10}{\micro F}$ at seven loads, $\Vin $ (CH1) and $\Vout $ (CH2) in one acquisition. At higher loads the pre-step $\Vin $ lies below the CH1 range (dashed line), so its low level is cut off. Note the different $\Vout $ scales}{figure.10}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}PSRR}{5}{subsection.5.5}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces PSRR at five loads: simulation (red) and measurement (blue), darker for heavier load. Open triangles are lower bounds (output near the analyzer noise floor or bench interference).}}{6}{figure.11}\protected@file@percent }
-\newlabel{fig:ovl_psrr}{{11}{6}{PSRR at five loads: simulation (red) and measurement (blue), darker for heavier load. Open triangles are lower bounds (output near the analyzer noise floor or bench interference)}{figure.11}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Startup. Flat sections at the dashed lines are beyond the scope range.}}{6}{figure.12}\protected@file@percent }
-\newlabel{fig:startup}{{12}{6}{Startup. Flat sections at the dashed lines are beyond the scope range}{figure.12}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-F}}Startup}{6}{subsection.5.6}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Bandgap reference vs temperature, \SIrange {4.4}{19.6}{\celsius }.}}{6}{figure.13}\protected@file@percent }
-\newlabel{fig:bgrtemp}{{13}{6}{Bandgap reference vs temperature, \SIrange {4.4}{19.6}{\celsius }}{figure.13}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-G}}Temperature}{6}{subsection.5.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion}{6}{section.6}\protected@file@percent }
-\newlabel{sec:disc}{{VI}{6}{Discussion}{section.6}{}}
-\bibcite{tps7a70}{1}
-\bibcite{ads1220}{2}
-\bibcite{scripts}{3}
-\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Summary of results ($V_{\mathrm  {IN}}= \SI {1.8}{V}$, $C_{\mathrm  {OUT}}= \SI {10}{\micro F}$)}}{7}{table.1}\protected@file@percent }
-\newlabel{tab:summary}{{I}{7}{Summary of results ($\Vin = \SI {1.8}{V}$, $\Cout = \SI {10}{\micro F}$)}{table.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Measured load release, \SI {20}{} $\to $ \SI {1.2}{\milli \ampere }, at \SI {25}{\micro \second }/sample. (a) $V_{\mathrm  {OUT}}$ rises from \SI {1.189}{V} (heavy load) to a \SI {1.77}{V} peak ($+\SI {580}{mV}$), undershoots to \SI {0.98}{V} and rings for $\sim $\SI {30}{ms} before settling at \SI {1.220}{V}. (b) With the added series ESR: same \SI {1.77}{V} peak ($+\SI {576}{mV}$), but the undershoot stops at \SI {1.09}{V} and the output settles in $\sim $\SI {20}{ms}.}}{5}{figure.9}\protected@file@percent }
+\newlabel{fig:loadtran}{{9}{5}{Measured load release, \SI {20}{} $\to $ \SI {1.2}{\milli \ampere }, at \SI {25}{\micro \second }/sample. (a) $\Vout $ rises from \SI {1.189}{V} (heavy load) to a \SI {1.77}{V} peak ($+\SI {580}{mV}$), undershoots to \SI {0.98}{V} and rings for $\sim $\SI {30}{ms} before settling at \SI {1.220}{V}. (b) With the added series ESR: same \SI {1.77}{V} peak ($+\SI {576}{mV}$), but the undershoot stops at \SI {1.09}{V} and the output settles in $\sim $\SI {20}{ms}}{figure.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Measured load toggling \SI {1.2}{} $\leftrightarrow $ \SI {20}{\milli \ampere } every \SI {100}{ms} for six output-capacitor configurations, aligned on the first load-on edge (\SI {500}{\micro \second }/sample). The flat bottoms at \SI {0.35}{V} in the \SI {1}{nF}--\SI {11}{\micro F} captures are probably the scope's range limit.}}{5}{figure.10}\protected@file@percent }
+\newlabel{fig:loadstepcout}{{10}{5}{Measured load toggling \SI {1.2}{} $\leftrightarrow $ \SI {20}{\milli \ampere } every \SI {100}{ms} for six output-capacitor configurations, aligned on the first load-on edge (\SI {500}{\micro \second }/sample). The flat bottoms at \SI {0.35}{V} in the \SI {1}{nF}--\SI {11}{\micro F} captures are probably the scope's range limit}{figure.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Simulated load transient, $I_{\mathrm  {LOAD}}$ 1.2 $\leftrightarrow $ \SI {20.4}{\milli \ampere } at \SI {100}{ms} per level: load current and $V_{\mathrm  {OUT}}$ over the whole run, then $V_{\mathrm  {OUT}}$ zoomed on the load-on and release edges (note the \si {\micro \second } scale) for each output-capacitor configuration.}}{5}{figure.11}\protected@file@percent }
+\newlabel{fig:simloadtran}{{11}{5}{Simulated load transient, $I_{\mathrm {LOAD}}$ 1.2 $\leftrightarrow $ \SI {20.4}{\milli \ampere } at \SI {100}{ms} per level: load current and $\Vout $ over the whole run, then $\Vout $ zoomed on the load-on and release edges (note the \si {\micro \second } scale) for each output-capacitor configuration}{figure.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-F}}Line transient}{5}{subsection.5.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Line transient, \SI {100}{mV} $V_{\mathrm  {IN}}$ step. (a) Simulation, ideal \SI {1.57}{} $\leftrightarrow $ \SI {1.67}{V} square wave at three loads. (b) Measurement with $C_{\mathrm  {OUT}}= \SI {10}{\micro F}$ at seven loads, $V_{\mathrm  {IN}}$ (CH1) and $V_{\mathrm  {OUT}}$ (CH2) in one acquisition. At higher loads the pre-step $V_{\mathrm  {IN}}$ lies below the CH1 range (dashed line), so its low level is cut off. Note the different $V_{\mathrm  {OUT}}$ scales.}}{6}{figure.12}\protected@file@percent }
+\newlabel{fig:ovl_linetran}{{12}{6}{Line transient, \SI {100}{mV} $\Vin $ step. (a) Simulation, ideal \SI {1.57}{} $\leftrightarrow $ \SI {1.67}{V} square wave at three loads. (b) Measurement with $\Cout = \SI {10}{\micro F}$ at seven loads, $\Vin $ (CH1) and $\Vout $ (CH2) in one acquisition. At higher loads the pre-step $\Vin $ lies below the CH1 range (dashed line), so its low level is cut off. Note the different $\Vout $ scales}{figure.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-G}}PSRR}{6}{subsection.5.7}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces PSRR at five loads: simulation (red) and measurement (blue), darker for heavier load. Open triangles are lower bounds (output near the analyzer noise floor or bench interference).}}{6}{figure.13}\protected@file@percent }
+\newlabel{fig:ovl_psrr}{{13}{6}{PSRR at five loads: simulation (red) and measurement (blue), darker for heavier load. Open triangles are lower bounds (output near the analyzer noise floor or bench interference)}{figure.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-H}}Startup}{6}{subsection.5.8}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Startup. Flat sections at the dashed lines are beyond the scope range.}}{7}{figure.14}\protected@file@percent }
+\newlabel{fig:startup}{{14}{7}{Startup. Flat sections at the dashed lines are beyond the scope range}{figure.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-I}}Temperature}{7}{subsection.5.9}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces Bandgap reference vs package temperature, \SIrange {4.4}{19.6}{\celsius }.}}{7}{figure.15}\protected@file@percent }
+\newlabel{fig:bgrtemp}{{15}{7}{Bandgap reference vs package temperature, \SIrange {4.4}{19.6}{\celsius }}{figure.15}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion}{7}{section.6}\protected@file@percent }
+\newlabel{sec:disc}{{VI}{7}{Discussion}{section.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Simulated and measured results at $V_{\mathrm  {IN}}= \SI {1.8}{V}$ with $C_{\mathrm  {OUT}}= \SI {10}{\micro F}$. Temperature coefficients use the box method; --- marks a quantity that was not simulated or not measured.}}{7}{table.2}\protected@file@percent }
+\newlabel{tab:summary}{{II}{7}{Simulated and measured results at $\Vin = \SI {1.8}{V}$ with $\Cout = \SI {10}{\micro F}$. Temperature coefficients use the box method; --- marks a quantity that was not simulated or not measured}{table.2}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{7}{section.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{References}{7}{section*.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{Appendix}{7}{section*.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Test-board schematic (rev 2.2).}}{8}{figure.14}\protected@file@percent }
-\newlabel{fig:sch}{{14}{8}{Test-board schematic (rev 2.2)}{figure.14}{}}
-\gdef \@abspage@last{8}
+\bibcite{ads1220}{1}
+\bibcite{slva079}{2}
+\bibcite{scripts}{3}
+\bibcite{tps7a70}{4}
+\@writefile{toc}{\contentsline {section}{References}{8}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Appendix}{8}{section*.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces Test-board schematic (rev 2.2).}}{9}{figure.16}\protected@file@percent }
+\newlabel{fig:sch}{{16}{9}{Test-board schematic (rev 2.2)}{figure.16}{}}
+\gdef \@abspage@last{9}

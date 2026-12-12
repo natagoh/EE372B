@@ -96,7 +96,9 @@ def draw_clips(ax, top, bot, x_text):
                     fontsize=7.5, color=TEXT_2)
 
 
-def plot_detail(path, out_dir, show, cout_label=None, name="load_transient"):
+def plot_detail(path, out_dir, show, cout_label=None, name="load_transient", annotate=True):
+    """One load-release capture. annotate=False leaves out the in-plot text (levels, peak,
+    undershoot) - the report version, where the caption carries the numbers."""
     t, v = read_vout(path)
     top, bot = clip_levels(v)
     i0 = next(i for i in range(1, len(v)) if v[i] - v[i - 1] > 0.05)   # step instant
@@ -110,20 +112,10 @@ def plot_detail(path, out_dir, show, cout_label=None, name="load_transient"):
     fig, ax = new_figure()
     ax.plot(x, v, "-", color=SERIES, lw=1.4, zorder=3)
     draw_clips(ax, top, None, x[-1])
-    ax.annotate(f"{before:.3f} V (heavy load)", (x[0], before), xytext=(4, -6),
-                textcoords="offset points", ha="left", va="top", fontsize=8.5)
-    ax.annotate(f"{after:.3f} V (light load)", (x[-1], after), xytext=(0, -8),
-                textcoords="offset points", ha="right", va="top", fontsize=8.5)
-    ax.annotate(f"{v[i_min]:.2f} V", (x[i_min], v[i_min]), xytext=(8, 0),
-                textcoords="offset points", ha="left", va="center", fontsize=8.5)
     i_pk = max(range(i0, len(v)), key=lambda i: v[i])
     import plot_style
-    sep = "\n" if plot_style.IEEE else " "     # two lines at IEEE column width
-    ax.annotate(f"+{(v[i_pk] - before) * 1e3:.0f} mV{sep}(peak {v[i_pk]:.2f} V)",
-                (x[i_pk], v[i_pk]), textcoords="data", ha="left", va="center", fontsize=8.5,
-                # under the plateau, right after the edge: empty in every capture
-                xytext=(x[i0] + 0.6, before + 0.72 * (v[i_pk] - before)))
-
+    if annotate:
+        _annotate_detail(ax, x, v, i0, i_pk, i_min, before, after, plot_style.IEEE)
     span = max(v) - min(v)
     ax.set_ylim(min(v) - 0.08 * span, max(v) + 0.1 * span)
     ax.set_xlim(x[0], x[-1])
@@ -143,6 +135,21 @@ def plot_detail(path, out_dir, show, cout_label=None, name="load_transient"):
     print(f"   overshoot +{(v[i_pk] - before) * 1e3:.0f} mV: peak {v[i_pk]:.4f} V at "
           f"t = {x[i_pk]:.2f} ms")
     print(f"   undershoot to {v[i_min]:.4f} V at t = {x[i_min]:.2f} ms")
+
+
+def _annotate_detail(ax, x, v, i0, i_pk, i_min, before, after, ieee):
+    """Text labels on a load-release plot: the two DC levels, the undershoot, the peak."""
+    ax.annotate(f"{before:.3f} V (heavy load)", (x[0], before), xytext=(4, -6),
+                textcoords="offset points", ha="left", va="top", fontsize=8.5)
+    ax.annotate(f"{after:.3f} V (light load)", (x[-1], after), xytext=(0, -8),
+                textcoords="offset points", ha="right", va="top", fontsize=8.5)
+    ax.annotate(f"{v[i_min]:.2f} V", (x[i_min], v[i_min]), xytext=(8, 0),
+                textcoords="offset points", ha="left", va="center", fontsize=8.5)
+    sep = "\n" if ieee else " "     # two lines at IEEE column width
+    ax.annotate(f"+{(v[i_pk] - before) * 1e3:.0f} mV{sep}(peak {v[i_pk]:.2f} V)",
+                (x[i_pk], v[i_pk]), textcoords="data", ha="left", va="center", fontsize=8.5,
+                # under the plateau, right after the edge: empty in every capture
+                xytext=(x[i0] + 0.6, before + 0.72 * (v[i_pk] - before)))
 
 
 def cout_label(name):
@@ -296,11 +303,14 @@ def main():
     apply_style(args.show, ieee=args.ieee)
 
     plot_detail(args.detail, args.out, args.show)
-    # same plot for each other load-release detail capture
+    plot_detail(args.detail, args.out, args.show, name="load_transient_plain", annotate=False)
+    # same plot for each other load-release detail capture (+ a plain, unannotated copy)
     for fname, (label, name) in DETAIL_CAPTURES.items():
         p = os.path.join(HERE, fname)
         if os.path.exists(p):
             plot_detail(p, args.out, args.show, cout_label=label, name=name)
+            plot_detail(p, args.out, args.show, cout_label=label, name=name + "_plain",
+                        annotate=False)
     paths = [os.path.join(HERE, f) for f in COUT_FILES if os.path.exists(os.path.join(HERE, f))]
     if paths:
         plot_cout(paths, args.out, args.show)

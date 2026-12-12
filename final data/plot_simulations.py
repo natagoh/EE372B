@@ -204,7 +204,7 @@ LOAD_TRAN_CASES = [("100n", r"$C_{\mathrm{OUT}}$ = 100 nF"),
                    ("1u", r"$C_{\mathrm{OUT}}$ = 1 $\mathrm{\mu}$F"),
                    ("10u", r"$C_{\mathrm{OUT}}$ = 10 $\mathrm{\mu}$F"),
                    ("11u", r"$C_{\mathrm{OUT}}$ = 11 $\mathrm{\mu}$F"),
-                   ("with_esr", r"10 $\mathrm{\mu}$F + 124 $\Omega$ $\parallel$ 100 nF")]
+                   ("with_esr", r"(10 $\mathrm{\mu}$F + 124 $\Omega$) $\parallel$ 100 nF")]
 LOAD_ON_S = 0.210     # simulated load-on edge (s); release at 0.310 s
 
 
