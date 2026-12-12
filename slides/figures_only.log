@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  11 DEC 2026 18:07
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  11 DEC 2026 19:36
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1115,34 +1115,54 @@ Package pdftex.def Info: figures/psrr.pdf  used on input line 58.
 [19
 
  <./figures/psrr.pdf>]
-<figures/startup_scope.pdf, id=1278, 241.40376pt x 161.37477pt>
-File: figures/startup_scope.pdf Graphic file (type pdf)
-<use figures/startup_scope.pdf>
-Package pdftex.def Info: figures/startup_scope.pdf  used on input line 60.
-(pdftex.def)             Requested size: 306.4799pt x 204.8772pt.
+<figures/sim_startup.pdf, id=1278, 241.1718pt x 161.37477pt>
+File: figures/sim_startup.pdf Graphic file (type pdf)
+<use figures/sim_startup.pdf>
+Package pdftex.def Info: figures/sim_startup.pdf  used on input line 60.
+(pdftex.def)             Requested size: 306.1854pt x 204.8772pt.
 
 
 [20
 
- <./figures/startup_scope.pdf>]
-<figures/sim_vout_vs_temp.pdf, id=1335, 241.36674pt x 162.19972pt>
-File: figures/sim_vout_vs_temp.pdf Graphic file (type pdf)
-<use figures/sim_vout_vs_temp.pdf>
-Package pdftex.def Info: figures/sim_vout_vs_temp.pdf  used on input line 62.
-(pdftex.def)             Requested size: 304.87134pt x 204.87514pt.
+ <./figures/sim_startup.pdf>]
+<figures/startup_scope.pdf, id=1330, 241.40376pt x 161.37477pt>
+File: figures/startup_scope.pdf Graphic file (type pdf)
+<use figures/startup_scope.pdf>
+Package pdftex.def Info: figures/startup_scope.pdf  used on input line 61.
+(pdftex.def)             Requested size: 306.4799pt x 204.8772pt.
 
 
 [21
 
- <./figures/sim_vout_vs_temp.pdf>]
-<figures/bgr_vs_temp.pdf, id=1384, 241.37616pt x 162.19972pt>
-File: figures/bgr_vs_temp.pdf Graphic file (type pdf)
-<use figures/bgr_vs_temp.pdf>
-Package pdftex.def Info: figures/bgr_vs_temp.pdf  used on input line 63.
-(pdftex.def)             Requested size: 304.88321pt x 204.87514pt.
+ <./figures/startup_scope.pdf>]
+<figures/sim_vout_vs_temp.pdf, id=1387, 241.36674pt x 162.19972pt>
+File: figures/sim_vout_vs_temp.pdf Graphic file (type pdf)
+<use figures/sim_vout_vs_temp.pdf>
+Package pdftex.def Info: figures/sim_vout_vs_temp.pdf  used on input line 63.
+(pdftex.def)             Requested size: 304.87134pt x 204.87514pt.
 
 
 [22
+
+ <./figures/sim_vout_vs_temp.pdf>]
+<figures/sim_vbgr_vs_temp.pdf, id=1436, 241.36674pt x 162.19972pt>
+File: figures/sim_vbgr_vs_temp.pdf Graphic file (type pdf)
+<use figures/sim_vbgr_vs_temp.pdf>
+Package pdftex.def Info: figures/sim_vbgr_vs_temp.pdf  used on input line 64.
+(pdftex.def)             Requested size: 304.87134pt x 204.87514pt.
+
+
+[23
+
+ <./figures/sim_vbgr_vs_temp.pdf>]
+<figures/bgr_vs_temp.pdf, id=1486, 241.37616pt x 162.19972pt>
+File: figures/bgr_vs_temp.pdf Graphic file (type pdf)
+<use figures/bgr_vs_temp.pdf>
+Package pdftex.def Info: figures/bgr_vs_temp.pdf  used on input line 65.
+(pdftex.def)             Requested size: 304.88321pt x 204.87514pt.
+
+
+[24
 
  <./figures/bgr_vs_temp.pdf>]
 \tf@nav=\write6
@@ -1167,10 +1187,10 @@ Package rerunfilecheck Info: File `figures_only.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 21579 strings out of 473190
- 417903 string characters out of 5715801
+ 21607 strings out of 473190
+ 418611 string characters out of 5715801
  777319 words of memory out of 5000000
- 44357 multiletter control sequences out of 15000+600000
+ 44381 multiletter control sequences out of 15000+600000
  563266 words of font info for 52 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  128i,7n,123p,405b,450s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1179,10 +1199,10 @@ Here is how much of TeX's memory you used:
 /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmssbx10.pfb>
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><
 /usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfss1000.pfb>
-Output written on figures_only.pdf (22 pages, 736967 bytes).
+Output written on figures_only.pdf (24 pages, 767082 bytes).
 PDF statistics:
- 1470 PDF objects out of 1728 (max. 8388607)
- 431 compressed objects within 5 object streams
- 45 named destinations out of 1000 (max. 500000)
- 163 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1572 PDF objects out of 1728 (max. 8388607)
+ 466 compressed objects within 5 object streams
+ 49 named destinations out of 1000 (max. 500000)
+ 173 words of extra memory for PDF output out of 10000 (max. 10000000)
 

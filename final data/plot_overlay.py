@@ -373,6 +373,79 @@ def line_transient_combined(out_dir, show):
     save_figure(fig, "overlay_line_transient_combined", out_dir, show, tight=False)
 
 
+def bgr_temp(out_dir, show):
+    """Simulated V_BGR vs temperature (red line) with the bench readings (blue points),
+    over the bench's temperature window."""
+    import csv
+    sp = os.path.join(SIM, "temp_vbgr.csv")
+    lp = os.path.join(HERE, "bgr_vs_temp.csv")
+    if not (os.path.exists(sp) and os.path.exists(lp)):
+        return
+    ts, vs = rd(sp)
+    with open(lp, newline="") as fh:
+        rows = [r for r in csv.DictReader(l for l in fh if not l.startswith("#"))]
+    tl = np.array([float(r["temp_c"]) for r in rows])
+    vl = np.array([float(r["vbgr_v"]) for r in rows])
+    o = np.argsort(tl)
+    fig, ax = new_figure()
+    m = (ts >= -1) & (ts <= 26)
+    ax.plot(ts[m], vs[m] * 1e3, "-", **SIM_KW)
+    ax.plot(tl[o], vl[o] * 1e3, **LAB_KW)
+    ax.set_xlim(0, 25)
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=6, steps=[1, 2, 5, 10]))
+    ax.yaxis.set_major_formatter(lambda y, _: f"{y:.1f}")
+    axis_labels(ax, "Temperature (°C)", r"$\mathbf{V_{BGR}}$ (mV)")
+    title_block(ax, "Bandgap reference vs temperature: simulation vs lab",
+                "lab = package surface temperature; sim = junction temperature")
+    legend_box(ax, [SIM_H, LAB_H], ["Simulation", "Lab"], loc="center right")
+    source(fig, "sim: temp_vbgr.csv; lab: bgr_vs_temp.csv")
+    save_figure(fig, "overlay_bgr_temp", out_dir, show)
+
+
+def startup_overlay(out_dir, show):
+    """Simulated and measured startup on one axis, aligned where VOUT first rises through
+    ALIGN_V (inside the scope's visible range, crossed once by both). The lab capture is
+    clipped at the scope range ends (dashed lines); the simulated output is negative before
+    startup because of the ideal current-source load."""
+    import csv
+    ALIGN_V = 1.1
+    sp = os.path.join(SIM, "start_up.csv")
+    lab = sorted(glob.glob(os.path.join(HERE, "startup_scope_*.csv")), key=os.path.getmtime)
+    if not (os.path.exists(sp) and lab):
+        return
+    ts, vs = rd(sp)
+    with open(lab[-1], newline="") as fh:
+        rows = [r for r in csv.reader(fh) if r and not r[0].startswith("#")][1:]
+    tl = np.array([float(r[0]) for r in rows])
+    vl = np.array([float(r[1]) for r in rows])
+
+    def rise(t, v, start=0):
+        k = next(i for i in range(max(1, start), len(v)) if v[i - 1] < ALIGN_V <= v[i])
+        return t[k - 1] + (ALIGN_V - v[k - 1]) / (v[k] - v[k - 1]) * (t[k] - t[k - 1])
+
+    ups = np.where((vs[1:] >= 0) & (vs[:-1] < 0))[0] + 1          # real startup edge, not
+    xs = (ts - rise(ts, vs, int(ups[-1]))) * 1e3                      # the early bump
+    xl = (tl - rise(tl, vl)) * 1e3
+    lo, hi = vl.min(), vl.max()
+    fig, ax = new_figure()
+    for lvl in (lo, hi):
+        ax.axhline(lvl, color=TEXT_2, lw=0.8, ls="--", zorder=2)
+    ax.plot(xs, vs, "-", color=SIM_SERIES, lw=1.5, zorder=4)
+    ax.plot(xl, vl, "-", color=SERIES, lw=1.1, zorder=3)
+    ax.set_xlim(-15, 45)
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=7, steps=[1, 2, 5, 10]))
+    ax.yaxis.set_major_formatter(tick_format(1.0))
+    axis_labels(ax, rf"Time from $\mathbf{{V_{{OUT}}}}$ rising through {ALIGN_V} V (ms)",
+                r"$\mathbf{V_{OUT}}$ (V)")
+    title_block(ax, "LDO startup: simulation vs lab",
+                f"aligned at the {ALIGN_V} V crossing; lab clipped at the dashed lines")
+    legend_box(ax, [SIM_H, Line2D([], [], color=SERIES, lw=1.1),
+                    Line2D([], [], color=TEXT_2, lw=0.8, ls="--")],
+               ["Simulation", "Lab", "scope range limit"], loc="lower right")
+    source(fig, "sim: start_up.csv; lab: " + os.path.basename(lab[-1]))
+    save_figure(fig, "overlay_startup", out_dir, show)
+
+
 def main():
     ap = argparse.ArgumentParser(description="Overlay lab results on the simulation.")
     ap.add_argument("--out", default=PLOTS_DIR)
@@ -387,6 +460,8 @@ def main():
     line_regulation_combined(args.out, args.show)
     psrr_combined(args.out, args.show)
     line_transient_combined(args.out, args.show)
+    bgr_temp(args.out, args.show)
+    startup_overlay(args.out, args.show)
 
 
 if __name__ == "__main__":

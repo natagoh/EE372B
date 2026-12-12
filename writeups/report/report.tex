@@ -5,7 +5,8 @@
 \usepackage[T1]{fontenc}
 \usepackage{cite,amsmath,graphicx,booktabs,xcolor,tikz}
 \usepackage[american]{circuitikz}
-\usepackage{float}   % [H] placement for the ESR diagram
+\usepackage{float}
+\usepackage{pdfpages}   % appendix B: the figures-only slide deck, pages kept landscape   % [H] placement for the ESR diagram
 \raggedbottom
 % table captions in the same style as figure captions ("Table I.  text", footnotesize,
 % placed under the table) instead of IEEEtran's centred small-caps title above it
@@ -53,12 +54,12 @@ We report the bringup and characterization of a custom low dropout regulator (LD
 reference (BGR) and folded cascode error amplifier packaged in a 32-pin QFN package. A custom testboard PCB combines the chip with a
 binary weighted nMOS switched load bank, a 24-bit ADC, a Raspberry Pi Pico to support automated scripting and measurement, and a
 buffered input path for line transient and PSRR tests. From a \SI{1.8}{V} input the regulator delivers \SI{1.219}{V} at
-\SI{1.2}{\milli\ampere} and stays in regulation to $\sim$\SI{35}{\milli\ampere}. Measured
-load regulation is \SI{-1.40}{\milli\volt\per\milli\ampere} (simulated $-1.67$), line
+\SI{1.2}{\milli\ampere} and stays in regulation to {\boldmath$\sim$}\SI{35}{\milli\ampere}. Measured
+load regulation is \SI{-1.40}{\milli\volt\per\milli\ampere} (simulated \num{-1.67}), line
 regulation \SIrange{37}{43}{\milli\volt\per\volt} (simulated \SIrange{37.7}{43}{}), and
 dropout \SI{0.32}{V} at \SI{1.2}{\milli\ampere} rising to \SI{0.47}{V} at
 \SI{24.9}{\milli\ampere}, all within a few percent of simulation. Dynamic behaviour departs
-from simulation: line-step spikes are $\sim$25$\times$ the simulated \SI{4.7}{mV}, the slow
+from simulation: line-step spikes are {\boldmath$\sim$}25{\boldmath$\times$} the simulated \SI{4.7}{mV}, the slow
 loop produces a \SI{580}{mV} overshoot on load release, and PSRR rises with frequency rather
 than falling. We trace these differences to board-level parasitics, the input buffer and the
 off-chip output capacitor, and show that adding series ESR to the output capacitor damps the ringing.
@@ -244,7 +245,7 @@ temperature so likely not statistically significant in any way, also the scripti
 best software engineering practives
 due to heavy reliance on Claude to figure out the GPIB and RS-232 protocols to communicate with the lab equipment. 
 
-For more plots and data please refer to the appendix. 
+For more plots and data please refer to \hyperref[app:figs]{\textcolor{blue}{Appendix~B}}. 
 
 \subsection{Load regulation}
 \teststim{We used the DC power supply to hold $\Vin$ steady at \SI{1.8}{V} while the Pico steps the load bank through codes
@@ -320,7 +321,10 @@ in~\cite{slva079}, the current efficiency $I_{\mathrm{LOAD}}/(I_{\mathrm{LOAD}} 
 \SI{55}{\percent} at the \SI{1.2}{\milli\ampere} light load, where $I_Q$ is comparable to the
 load current itself. With no load the pass device turns off and $\Vout$ floats up to
 $\sim$\SI{1.41}{V} (Fig.~\ref{fig:ovl_load}), so the no-load $I_Q$ may differ slightly from the
-ground current under load. \todo{simulated $I_Q$ for comparison}
+ground current under load. The post-layout (PEX) simulation predicts
+$I_Q = \SI{94.9}{\micro\ampere}$ (SS corner, $I_{\mathrm{OUT}} = \SI{100}{\micro\ampere}$),
+about ten times lower than measured; the measurement method should be verified before
+attributing this gap to the silicon.
 
 \subsection{Load transient}
 \teststim{$\Vin = \SI{1.8}{V}$ DC; the Pico switches the load resistance between code 1
@@ -366,10 +370,14 @@ milliseconds to recover.
 
 \begin{figure}[H]  % not a float: stays in the Load transient section
   \centering
-  \includegraphics[width=\columnwidth]{load_transient_plain}\\[-0.1em]
-  \footnotesize (a) $\Cout = \SI{10}{\micro F}$\\[0.5em]
-  \includegraphics[width=\columnwidth]{load_transient_snubber124_plain}\\[-0.1em]
-  \footnotesize (b) $\Cout = (\SI{10}{\micro F} + \SI{124}{\ohm}~\text{ESR}) \parallel \SI{100}{nF}$
+  \begin{minipage}[t]{0.495\columnwidth}\centering
+    \includegraphics[width=\linewidth]{load_transient_plain}\\[-0.1em]
+    \footnotesize (a) $\Cout = \SI{10}{\micro F}$
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.495\columnwidth}\centering
+    \includegraphics[width=\linewidth]{load_transient_snubber124_plain}\\[-0.1em]
+    \footnotesize (b) $\Cout = (\SI{10}{\micro F} + \SI{124}{\ohm})$\\$\parallel \SI{100}{nF}$
+  \end{minipage}
   \caption{Measured load release, \SI{20}{} $\to$ \SI{1.2}{\milli\ampere}, at
   \SI{25}{\micro\second}/sample. (a) $\Vout$ rises from \SI{1.189}{V} (heavy load) to a
   \SI{1.77}{V} peak ($+\SI{580}{mV}$), undershoots to \SI{0.98}{V} and rings for
@@ -486,12 +494,20 @@ under \SI{0.2}{ms}, overshoots for $\sim$\SI{10}{ms}, undershoots to \SI{1.003}{
 \SI{15.8}{ms}, and is within 1\,\% of its final \SI{1.2155}{V} \SI{33.6}{ms} after its rising
 edge (Fig.~\ref{fig:startup}). 
 
-\todo{add startup simulation results}
+The simulated power-up (Fig.~\ref{fig:startup}) is far quicker: measured the same way,
+from the output's own rising edge, $\Vout$ reaches 90\,\% of its final \SI{1.2188}{V} in
+\SI{0.21}{ms} and is within 1\,\% after \SI{0.47}{ms}, with no overshoot. The
+$\sim$70$\times$ longer bench settling (\SI{33.6}{ms}) is consistent with the slow loop
+discussed in Section~\ref{sec:disc}. Before the simulated LDO starts regulating, its output is
+pulled to about \SI{-0.77}{V}; as in the DC simulations, this is an artifact of the ideal
+current-source load, not real behavior.
 
-\begin{figure}[t]
+\begin{figure}[H]  % not a float: stays in the Startup section
   \centering
-  \includegraphics[width=\columnwidth]{startup_scope}
-  \caption{Startup. Flat sections at the dashed lines are beyond the scope range.}
+  \includegraphics[width=\columnwidth]{overlay_startup}
+  \caption{Startup: simulation (red) and measurement (blue), aligned where $\Vout$ first rises
+  through \SI{1.1}{V}. The measured trace is clipped at the scope range limits (dashed); the
+  simulated output is negative before startup because of the ideal current-source load.}
   \label{fig:startup}
 \end{figure}
 
@@ -511,13 +527,23 @@ temperature was estimated from the surface of its package with a hand-held multi
 \SI{0.26}{mV} below the \SI{18.2}{\celsius} value, which suggests the package surface and the
 die were not yet at the same temperature. These figures hold only over this narrow
 \SI{15}{\celsius} range and are not directly comparable to a full-range
-(e.g.\ \SIrange{-40}{125}{\celsius}) specification, but given the setup this is as good as it gets. \todo{simulated
-$\Vbgr$ TC for comparison}
+(e.g.\ \SIrange{-40}{125}{\celsius}) specification, but given the setup this is as good as it gets.
+
+Fig.~\ref{fig:bgrtemp} also shows the simulated bandgap. Over the same
+\SIrange{4.4}{19.6}{\celsius} window its box-method TC is \SI{27}{ppm/\celsius}, close to the
+measured \SI{24}{ppm/\celsius}, and over the full simulated \SIrange{-25}{125}{\celsius} range
+it is \SI{43}{ppm/\celsius}. Two differences stand out. The simulated $\Vbgr$ falls with
+temperature (\SI{-33}{\micro\volt\per\celsius} in this window), whereas the measured one rises
+(\SI{+21}{\micro\volt\per\celsius}). And the measured level is about \SI{1.4}{mV} higher than
+simulated (\SI{1.2223}{V} vs \SI{1.2209}{V} near room temperature), an offset of about
+0.1\,\%, well within typical process variation for a bandgap. Given the uncertainty in the
+die temperature, the opposite sign of the slope should be treated with caution.
 
 \begin{figure}[H]  % not a float: stays under the Temperature heading
   \centering
-  \includegraphics[width=\columnwidth]{bgr_vs_temp}
-  \caption{Bandgap reference vs package temperature, \SIrange{4.4}{19.6}{\celsius}.}
+  \includegraphics[width=\columnwidth]{overlay_bgr_temp}
+  \caption{Bandgap reference vs temperature: simulation (red, junction temperature) and
+  measurement (blue, package surface temperature, \SIrange{4.4}{19.6}{\celsius}).}
   \label{fig:bgrtemp}
 \end{figure}
 
@@ -542,10 +568,10 @@ Table~\ref{tab:summary} summarizes the results.
     Load release, \SI{20}{} $\to$ \SI{1.2}{\milli\ampere} & $+\SI{32}{mV}$, \SI{0.05}{ms} & $+\SI{580}{mV}$, \SI{30}{ms} \\
     PSRR at \SI{10}{kHz} & \SI{47}{dB} & \SIrange{24}{35}{dB} \\
     PSRR at \SI{1}{MHz} & \SIrange{23}{41}{dB} & $\geq$\SI{52}{dB} \\
-    Startup (1\,\%, from $\sim$\SI{1.3}{V}) & --- & \SI{33.6}{ms} \\
-    TC, \SIrange{4.4}{19.6}{\celsius} & \SI{27}{ppm/\celsius} ($\Vout$) & \SI{24}{ppm/\celsius} ($\Vbgr$) \\
-    $\Vout$ TC, \SIrange{-25}{125}{\celsius} & \SI{43}{ppm/\celsius} & --- \\
-    $I_Q$ (no load) & --- & \SI{0.969}{\milli\ampere} \\
+    Startup (1\,\%, from $\Vout$ edge) & \SI{0.47}{ms} & \SI{33.6}{ms} \\
+    $\Vbgr$ TC, \SIrange{4.4}{19.6}{\celsius} & \SI{27}{ppm/\celsius} & \SI{24}{ppm/\celsius} \\
+    $\Vbgr$ TC, \SIrange{-25}{125}{\celsius} & \SI{43}{ppm/\celsius} & --- \\
+    $I_Q$ & \SI{94.9}{\micro\ampere} (SS, PEX) & \SI{0.969}{\milli\ampere} \\
     \bottomrule
   \end{tabular}
   \caption{Simulated and measured results at $\Vin = \SI{1.8}{V}$ with
@@ -610,7 +636,7 @@ support with the testboard PCB design, assembly and lab characterization this qu
 
 % ===================================================================================
 \appendix
-\section*{Appendix: Test-Board Schematic}
+\section*{Appendix A: Test-Board Schematic}
 Fig.~\ref{fig:sch} reproduces the complete schematic of the rev~2.2 test board on its own
 page, rotated to fit.
 
@@ -620,6 +646,14 @@ page, rotated to fit.
   \caption{Test-board schematic (rev 2.2).}
   \label{fig:sch}
 \end{figure*}
+
+\section*{Appendix B: Additional Figures}\phantomsection\label{app:figs}
+The pages that follow reproduce every simulation and measurement plot from this work, one per
+page, each labeled with the test and whether it is a simulation or a lab result. They are kept
+in landscape orientation.
+
+\clearpage
+\includepdf[pages=-,fitpaper=true]{figures_only_slides}
 
 
 \end{document}

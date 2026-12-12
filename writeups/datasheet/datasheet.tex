@@ -178,10 +178,10 @@ simulation; ``Meas'' is the bench measurement of one part.\par\vspace{0.3em}
   $\Vin$ range & In regulation, $\Iload \leq \SI{25}{\milli\ampere}$ & \todo{} & 1.5--1.8 & V \\
   $\Vout$ & $\Iload = \SI{1.2}{\milli\ampere}$ & 1.219 & 1.219 & V \\
   & No load & --- & 1.41 (floats) & V \\
-  $\Vbgr$ & All loads & \todo{} & 1.223 & V \\
-  $\Vbgr$ temp.\ coefficient & \SIrange{4.4}{19.6}{\celsius}, box method & \todo{} & 24 & ppm/\si{\celsius} \\
+  $\Vbgr$ & All loads (sim at \SI{25}{\celsius}) & 1.221 & 1.223 & V \\
+  $\Vbgr$ temp.\ coefficient & \SIrange{4.4}{19.6}{\celsius}, box method & 27 & 24 & ppm/\si{\celsius} \\
   & least-squares slope & & +21 (+17 ppm/\si{\celsius}) & \si{\micro\volt\per\celsius} \\
-  $I_Q$ & No load & \todo{} & 0.969 & mA \\
+  $I_Q$ & No load (sim: SS, post-layout, $I_{\mathrm{OUT}} = \SI{100}{\micro\ampere}$) & 94.9 & 969 & \si{\micro\ampere} \\
   Max output current & $\Vout$ within 1\,\% of nominal & $\sim$32 & $\sim$35 & mA \\
   Dropout $V_{\mathrm{DO}}$ & 1\,\% drop in $\Vout$, $\Iload = \SI{1.2}{\milli\ampere}$ & 0.31 & 0.32 & V \\
   & $\Iload = \SI{19}{\milli\ampere}$ & 0.39 & 0.39 & V \\
@@ -199,7 +199,7 @@ simulation; ``Meas'' is the bench measurement of one part.\par\vspace{0.3em}
   & \SI{10}{kHz}, $\Iload = \SI{19}{\milli\ampere}$ & 46.9 & 24 & dB \\
   & \SI{100}{kHz}, all loads & 41.5--42.5 & 43--48 & dB \\
   & \SI{1}{MHz}, all loads & 22.8--41.0 & $\geq$\,52 & dB \\
-  Startup time & $\Vout$ edge to within 1\,\% of final & \todo{} & 33.6 & ms \\
+  Startup time & $\Vout$ edge to within 1\,\% of final & 0.47 & 33.6 & ms \\
   \todo{custom feature} & & & & \\
   \bottomrule
 \end{tabularx}
@@ -246,8 +246,21 @@ otherwise noted. Red curves are simulation, blue are measurement.\normalsize
   \captionof{figure}{Startup, $\Vout$ (flat sections are beyond the scope range).}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\linewidth}\centering
-  \includegraphics[width=\linewidth]{bgr_vs_temp}
-  \captionof{figure}{$\Vbgr$ vs temperature, \SIrange{4.4}{19.6}{\celsius}. \todo{$\Vout$ vs temperature}}
+  \includegraphics[width=\linewidth]{overlay_bgr_temp}
+  \captionof{figure}{$\Vbgr$ vs temperature: simulation (red) and measurement (blue,
+  \SIrange{4.4}{19.6}{\celsius}).}
+\end{minipage}
+
+\vspace{0.6em}\noindent
+\begin{minipage}[t]{0.49\linewidth}\centering
+  \includegraphics[width=\linewidth]{sim_startup}
+  \captionof{figure}{Simulated startup (negative output before startup is an artifact of the
+  ideal current-source load).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+  \includegraphics[width=\linewidth]{sim_vout_vs_temp}
+  \captionof{figure}{Simulated $\Vout$ vs temperature, \SIrange{-25}{125}{\celsius}
+  (\SI{43}{ppm/\celsius}).}
 \end{minipage}
 
 % ======================================================================= app info

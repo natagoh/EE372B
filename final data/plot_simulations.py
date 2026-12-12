@@ -18,6 +18,8 @@ Inputs (two-column Cadence CSV exports, x then y):
   load_tran_vout_<C>.csv      VOUT vs time for C_OUT = 100n / 1u / 10u / 11u, and _with_esr
                               (10 uF + 124 ohm series ESR || 100 nF)
   temp_vout.csv               VOUT (V) vs temperature (C), -25 to 125 C
+  temp_vbgr.csv               bandgap V_BGR (V) vs temperature (C), -25 to 125 C
+  start_up.csv                VOUT (V) vs time (s) at power-up (VIN not exported)
 The simulated load is an ideal current source, so past the LDO's limit (~36 mA) VOUT
 is forced negative; the load-regulation plot shows 0.65 V and up (same range as lab).
 """
@@ -307,6 +309,68 @@ def vout_vs_temp(out_dir, show):
           f"box TC {tc:.1f} ppm/C")
 
 
+def startup(out_dir, show):
+    """Simulated power-up. Only VOUT was exported, so t = 0 is VOUT's own rising edge (its
+    0 V crossing), like the lab capture. Before the LDO regulates, the ideal current-source
+    load drags VOUT negative (~-0.77 V)."""
+    p = os.path.join(SIM, "start_up.csv")
+    if not os.path.exists(p):
+        return
+    t, v = rd(p)
+    fin = float(np.median(v[-20:]))
+    ups = np.where((v[1:] >= 0) & (v[:-1] < 0))[0] + 1
+    k0 = int(ups[-1])          # last rising 0 V crossing = the real startup edge (an earlier
+                               # transient bump near 7 ms also crosses 0 V briefly)
+    x = (t - t[k0]) * 1e3
+    bad = np.where(np.abs(v - fin) > 0.01 * fin)[0]
+    t_set = x[bad[-1] + 1]
+    t90 = x[int(np.argmax((v >= 0.9 * fin) & (x >= 0)))]
+    fig, ax = new_figure()
+    ax.plot(x, v, "-", color=SERIES, lw=1.6)
+    ax.axhspan(fin * 0.99, fin * 1.01, color=SERIES, alpha=0.12, lw=0)
+    ax.set_xlim(x[0], 15)
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=8, steps=[1, 2, 5, 10]))
+    ax.yaxis.set_major_formatter(tick_format(1.0))
+    axis_labels(ax, r"Time from $\mathbf{V_{OUT}}$ rising edge (ms)", r"$\mathbf{V_{OUT}}$ (V)")
+    title_block(ax, "LDO startup (simulation)",
+                f"within 1 % of {fin:.4f} V after {t_set:.2f} ms; negative before startup: "
+                "ideal current-source load")
+    legend_box(ax, [Line2D([], [], color=SERIES, lw=1.6),
+                    Line2D([], [], color=SERIES, alpha=0.3, lw=6)],
+               [r"$V_{\mathrm{OUT}}$, simulated", r"$\pm$1 % of final"], loc="center right")
+    source(fig, [p])
+    save_figure(fig, "sim_startup", out_dir, show)
+    print(f"\n== startup (sim): VOUT rising edge (0 V crossing) at t = {t[k0] * 1e3:.3f} ms; "
+          f"t90 {t90:.3f} ms, within 1 % of {fin:.4f} V after {t_set:.3f} ms; "
+          f"overshoot {(v.max() - fin) * 1e3:+.2f} mV")
+
+
+def vbgr_vs_temp(out_dir, show):
+    p = os.path.join(SIM, "temp_vbgr.csv")
+    if not os.path.exists(p):
+        return
+    t, v = rd(p)
+    box = lambda lo, hi: (lambda vv: (vv.max() - vv.min()) / (vv.mean() * (hi - lo)) * 1e6)(
+        np.interp(np.linspace(lo, hi, 300), t, v))
+    fig, ax = new_figure()
+    ax.plot(t, v * 1e3, "-", color=SERIES, lw=1.6)
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=8, steps=[1, 2, 5, 10]))
+    ax.yaxis.set_major_locator(MaxNLocator(nbins=6, steps=[1, 2, 5, 10]))
+    ax.yaxis.set_major_formatter(lambda y, _: f"{y:.0f}")
+    axis_labels(ax, "Temperature (°C)", r"$\mathbf{V_{BGR}}$ (mV)")
+    title_block(ax, "Bandgap reference vs temperature (simulation)",
+                f"{t.min():.0f} to {t.max():.0f} °C; box-method TC {box(t.min(), t.max()):.0f} ppm/°C")
+    legend_box(ax, [Line2D([], [], color=SERIES, lw=1.6)], [r"$V_{\mathrm{BGR}}$, simulated"],
+               loc="lower left")
+    source(fig, [p])
+    save_figure(fig, "sim_vbgr_vs_temp", out_dir, show)
+    lo, hi = 4.4, 19.6
+    sl = np.polyfit(np.linspace(lo, hi, 50), np.interp(np.linspace(lo, hi, 50), t, v), 1)[0]
+    print(f"\n== V_BGR vs temperature (sim): {np.interp(25, t, v):.6f} V at 25 C; box TC "
+          f"{box(t.min(), t.max()):.1f} ppm/C over {t.min():.0f}..{t.max():.0f} C, "
+          f"{box(lo, hi):.1f} ppm/C over {lo}..{hi} C; slope there {sl * 1e6:+.1f} uV/C")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Plot the Cadence simulation exports.")
     ap.add_argument("--out", default=PLOTS_DIR)
@@ -322,6 +386,8 @@ def main():
     line_transient(args.out, args.show)
     load_transient(args.out, args.show)
     vout_vs_temp(args.out, args.show)
+    startup(args.out, args.show)
+    vbgr_vs_temp(args.out, args.show)
 
 
 if __name__ == "__main__":

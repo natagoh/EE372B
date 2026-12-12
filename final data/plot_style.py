@@ -182,7 +182,7 @@ def source_note(fig, src):
     fig.text(0.01, 0.01, f"source: {os.path.basename(src)}", fontsize=7, color=TEXT_2)
 
 
-def _to_ieee(fig):
+def _to_ieee(fig, width=None):
     """Convert a finished figure to IEEE column format in place: resize to single-column
     (3.5 in) or, for wide multi-panel figures, double-column (7.16 in) width keeping the
     aspect ratio; drop figure-level text (titles, notes, source lines) and subtitles;
@@ -190,7 +190,7 @@ def _to_ieee(fig):
     import matplotlib.text as mtext
     from matplotlib.lines import Line2D
     w, h = fig.get_size_inches()
-    target = 7.16 if w > 8 else 3.5
+    target = width or (7.16 if w > 8 else 3.5)
     k = target / w
     for t in list(fig.texts) + [d for d in _DECOR if d.figure is fig]:
         t.remove()
@@ -208,11 +208,11 @@ def _to_ieee(fig):
     fig.tight_layout()
 
 
-def save_figure(fig, name, out_dir=PLOTS_DIR, show=False, tight=True):
+def save_figure(fig, name, out_dir=PLOTS_DIR, show=False, tight=True, ieee_width=None):
     """Save PNG + PDF. tight=False keeps margins the caller set (multi-panel figures).
     In IEEE mode the figure is converted (_to_ieee) and saved under <out_dir>/ieee/."""
     if IEEE:
-        _to_ieee(fig)
+        _to_ieee(fig, ieee_width)     # ieee_width: e.g. 1.72 in for half-column panels
         out_dir = os.path.join(out_dir, "ieee")
         dpi = 600
     else:

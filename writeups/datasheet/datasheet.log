@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  11 DEC 2026 19:12
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  11 DEC 2026 19:44
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1037,29 +1037,58 @@ Package caption Warning: The option `hypcap=true' will be ignored for this
 (caption)                particular \caption on input line 246.
 See the caption package documentation for explanation.
 
-<../figures/bgr_vs_temp.pdf, id=220, 241.37616pt x 162.19972pt>
-File: ../figures/bgr_vs_temp.pdf Graphic file (type pdf)
-<use ../figures/bgr_vs_temp.pdf>
-Package pdftex.def Info: ../figures/bgr_vs_temp.pdf  used on input line 249.
-(pdftex.def)             Requested size: 251.43036pt x 168.95598pt.
+<../figures/overlay_bgr_temp.pdf, id=220, 241.21884pt x 162.19972pt>
+File: ../figures/overlay_bgr_temp.pdf Graphic file (type pdf)
+<use ../figures/overlay_bgr_temp.pdf>
+Package pdftex.def Info: ../figures/overlay_bgr_temp.pdf  used on input line 24
+9.
+(pdftex.def)             Requested size: 251.43036pt x 169.07477pt.
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 250.
+(caption)                particular \caption on input line 251.
 See the caption package documentation for explanation.
+
+<../figures/sim_startup.pdf, id=221, 241.1718pt x 161.37477pt>
+File: ../figures/sim_startup.pdf Graphic file (type pdf)
+<use ../figures/sim_startup.pdf>
+Package pdftex.def Info: ../figures/sim_startup.pdf  used on input line 256.
+(pdftex.def)             Requested size: 251.43036pt x 168.24933pt.
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 258.
+See the caption package documentation for explanation.
+
+<../figures/sim_vout_vs_temp.pdf, id=222, 241.36674pt x 162.19972pt>
+File: ../figures/sim_vout_vs_temp.pdf Graphic file (type pdf)
+<use ../figures/sim_vout_vs_temp.pdf>
+Package pdftex.def Info: ../figures/sim_vout_vs_temp.pdf  used on input line 26
+1.
+(pdftex.def)             Requested size: 251.43036pt x 168.96587pt.
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 263.
+See the caption package documentation for explanation.
+
+
+Underfull \hbox (badness 1478) in paragraph at lines 263--263
+[]\T1/phv/b/n/9 Figure 12: |[]\T1/phv/m/n/9 Simulated $\OML/cmm/m/it/9 V[]$ \T1
+/phv/m/n/9 vs tem-per-a-ture, [][][][]
+ []
 
 
 
 [4 <../figures/psrr.pdf> <../figures/load_regulation_vbgr.pdf> <../figures/load
 _transient.pdf> <../figures/line_transient.pdf> <../figures/startup_scope.pdf> 
-<../figures/bgr_vs_temp.pdf>] (../common/cout_esr.tex)
+<../figures/overlay_bgr_temp.pdf>] (../common/cout_esr.tex)
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 264.
+(caption)                particular \caption on input line 277.
 See the caption package documentation for explanation.
 
 
 
-[5] (./datasheet.aux)
+[5 <../figures/sim_startup.pdf> <../figures/sim_vout_vs_temp.pdf>]
+(./datasheet.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -1068,10 +1097,10 @@ Package rerunfilecheck Info: File `datasheet.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 44868 strings out of 473190
- 1101289 string characters out of 5715801
+ 44891 strings out of 473190
+ 1102049 string characters out of 5715801
  1713012 words of memory out of 5000000
- 67663 multiletter control sequences out of 15000+600000
+ 67684 multiletter control sequences out of 15000+600000
  603900 words of font info for 81 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,13n,87p,423b,1318s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1092,10 +1121,10 @@ texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2025/te
 xmf-dist/fonts/type1/public/cm-super/sftt1000.pfb></usr/local/texlive/2025/texm
 f-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/local/texlive/2025/texmf-dist/
 fonts/type1/urw/helvetic/uhvr8a.pfb>
-Output written on datasheet.pdf (5 pages, 377094 bytes).
+Output written on datasheet.pdf (5 pages, 406648 bytes).
 PDF statistics:
- 623 PDF objects out of 1000 (max. 8388607)
- 210 compressed objects within 3 object streams
- 21 named destinations out of 1000 (max. 500000)
- 58 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 718 PDF objects out of 1000 (max. 8388607)
+ 238 compressed objects within 3 object streams
+ 23 named destinations out of 1000 (max. 500000)
+ 68 words of extra memory for PDF output out of 10000 (max. 10000000)
 

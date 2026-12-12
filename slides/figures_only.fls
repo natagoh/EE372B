@@ -429,6 +429,10 @@ INPUT ./figures/psrr.pdf
 INPUT ./figures/psrr.pdf
 INPUT ./figures/psrr.pdf
 INPUT ./figures/psrr.pdf
+INPUT ./figures/sim_startup.pdf
+INPUT ./figures/sim_startup.pdf
+INPUT ./figures/sim_startup.pdf
+INPUT ./figures/sim_startup.pdf
 INPUT ./figures/startup_scope.pdf
 INPUT ./figures/startup_scope.pdf
 INPUT ./figures/startup_scope.pdf
@@ -437,6 +441,10 @@ INPUT ./figures/sim_vout_vs_temp.pdf
 INPUT ./figures/sim_vout_vs_temp.pdf
 INPUT ./figures/sim_vout_vs_temp.pdf
 INPUT ./figures/sim_vout_vs_temp.pdf
+INPUT ./figures/sim_vbgr_vs_temp.pdf
+INPUT ./figures/sim_vbgr_vs_temp.pdf
+INPUT ./figures/sim_vbgr_vs_temp.pdf
+INPUT ./figures/sim_vbgr_vs_temp.pdf
 INPUT ./figures/bgr_vs_temp.pdf
 INPUT ./figures/bgr_vs_temp.pdf
 INPUT ./figures/bgr_vs_temp.pdf

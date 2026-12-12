@@ -11,6 +11,8 @@ cd "$(dirname "$0")"
 mkdir -p figures
 cp "../final data/plots/ieee/"*.pdf figures/
 cp ../ee372b-ldo-testbench.pdf figures/schematic.pdf
+# appendix B of the report: the figures-only deck (rebuild it first with ../slides/build.sh)
+cp ../slides/figures_only.pdf figures/figures_only_slides.pdf
 for doc in datasheet report; do
   (cd "$doc" && latexmk -pdf -interaction=nonstopmode -halt-on-error "$doc.tex" >/dev/null) \
     && echo "Built $(pwd)/$doc/$doc.pdf"

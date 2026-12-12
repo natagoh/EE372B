@@ -96,7 +96,8 @@ def draw_clips(ax, top, bot, x_text):
                     fontsize=7.5, color=TEXT_2)
 
 
-def plot_detail(path, out_dir, show, cout_label=None, name="load_transient", annotate=True):
+def plot_detail(path, out_dir, show, cout_label=None, name="load_transient", annotate=True,
+                half=False):
     """One load-release capture. annotate=False leaves out the in-plot text (levels, peak,
     undershoot) - the report version, where the caption carries the numbers."""
     t, v = read_vout(path)
@@ -119,7 +120,9 @@ def plot_detail(path, out_dir, show, cout_label=None, name="load_transient", ann
     span = max(v) - min(v)
     ax.set_ylim(min(v) - 0.08 * span, max(v) + 0.1 * span)
     ax.set_xlim(x[0], x[-1])
-    ax.xaxis.set_major_locator(MaxNLocator(nbins=10))
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=5 if half else 10))
+    if half:
+        ax.yaxis.set_major_locator(MaxNLocator(nbins=4))
     axis_labels(ax, "Time from load step (ms)", r"$\mathbf{V_{OUT}}$ (V)")
     dt_us = (t[1] - t[0]) * 1e3
     title_block(ax, "LDO load transient",
@@ -127,7 +130,8 @@ def plot_detail(path, out_dir, show, cout_label=None, name="load_transient", ann
                 + r", load released (~20 mA $\rightarrow$ ~1.2 mA), scope at "
                 + f"{dt_us:.0f} " + r"$\mathrm{\mu}$s/sample")
     fig.text(0.01, 0.01, f"source: {os.path.basename(path)}", fontsize=7, color=TEXT_2)
-    save_figure(fig, name, out_dir, show)
+    # half=True: IEEE version sized for half a column (side-by-side panels), full-size text
+    save_figure(fig, name, out_dir, show, ieee_width=1.72 if half else None)
 
     print(f"\n== {os.path.basename(path)}")
     print(f"   VOUT before {before:.4f} V (heavy load), after {after:.4f} V (light load), "
@@ -303,14 +307,15 @@ def main():
     apply_style(args.show, ieee=args.ieee)
 
     plot_detail(args.detail, args.out, args.show)
-    plot_detail(args.detail, args.out, args.show, name="load_transient_plain", annotate=False)
+    plot_detail(args.detail, args.out, args.show, name="load_transient_plain", annotate=False,
+                half=True)
     # same plot for each other load-release detail capture (+ a plain, unannotated copy)
     for fname, (label, name) in DETAIL_CAPTURES.items():
         p = os.path.join(HERE, fname)
         if os.path.exists(p):
             plot_detail(p, args.out, args.show, cout_label=label, name=name)
             plot_detail(p, args.out, args.show, cout_label=label, name=name + "_plain",
-                        annotate=False)
+                        annotate=False, half=True)
     paths = [os.path.join(HERE, f) for f in COUT_FILES if os.path.exists(os.path.join(HERE, f))]
     if paths:
         plot_cout(paths, args.out, args.show)
