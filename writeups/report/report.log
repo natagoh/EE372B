@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  11 DEC 2026 19:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  11 DEC 2026 23:46
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1010,26 +1010,20 @@ Package pdftex.def Info: ../figures/overlay_line_regulation_combined.pdf  used
 on input line 307.
 (pdftex.def)             Requested size: 252.0pt x 168.19408pt.
 
-Underfull \hbox (badness 3601) in paragraph at lines 318--328
-\T1/ptm/m/n/10 Fol-low-ing the def-i-ni-tion in [[]2[]], the cur-rent ef-fi-cie
-ncy
- []
-
-
 
 (../common/cout_esr.tex)
 <../figures/load_transient_plain.pdf, id=224, 112.18803pt x 73.89868pt>
 File: ../figures/load_transient_plain.pdf Graphic file (type pdf)
 <use ../figures/load_transient_plain.pdf>
 Package pdftex.def Info: ../figures/load_transient_plain.pdf  used on input lin
-e 374.
+e 377.
 (pdftex.def)             Requested size: 124.73877pt x 82.16605pt.
 <../figures/load_transient_snubber124_plain.pdf, id=225, 112.18803pt x 73.89868
 pt>
 File: ../figures/load_transient_snubber124_plain.pdf Graphic file (type pdf)
 <use ../figures/load_transient_snubber124_plain.pdf>
 Package pdftex.def Info: ../figures/load_transient_snubber124_plain.pdf  used o
-n input line 378.
+n input line 381.
 (pdftex.def)             Requested size: 124.73877pt x 82.16605pt.
 
 
@@ -1038,13 +1032,13 @@ n input line 378.
 File: ../figures/load_step_cout_overlay.pdf Graphic file (type pdf)
 <use ../figures/load_step_cout_overlay.pdf>
 Package pdftex.def Info: ../figures/load_step_cout_overlay.pdf  used on input l
-ine 392.
+ine 395.
 (pdftex.def)             Requested size: 252.0pt x 157.1501pt.
 <../figures/sim_load_transient.pdf, id=298, 253.15392pt x 265.81213pt>
 File: ../figures/sim_load_transient.pdf Graphic file (type pdf)
 <use ../figures/sim_load_transient.pdf>
 Package pdftex.def Info: ../figures/sim_load_transient.pdf  used on input line 
-402.
+405.
 (pdftex.def)             Requested size: 252.0pt x 264.6109pt.
 
 
@@ -1052,7 +1046,7 @@ Package pdftex.def Info: ../figures/sim_load_transient.pdf  used on input line
 File: ../figures/sim_line_transient.pdf Graphic file (type pdf)
 <use ../figures/sim_line_transient.pdf>
 Package pdftex.def Info: ../figures/sim_line_transient.pdf  used on input line 
-428.
+431.
 (pdftex.def)             Requested size: 252.0pt x 213.2128pt.
 <../figures/line_transient_multiload_20261129-173135.pdf, id=302, 241.40376pt x
  204.37852pt>
@@ -1060,7 +1054,7 @@ File: ../figures/line_transient_multiload_20261129-173135.pdf Graphic file (typ
 e pdf)
 <use ../figures/line_transient_multiload_20261129-173135.pdf>
 Package pdftex.def Info: ../figures/line_transient_multiload_20261129-173135.pd
-f  used on input line 430.
+f  used on input line 433.
 (pdftex.def)             Requested size: 252.0pt x 213.35947pt.
 
 
@@ -1072,7 +1066,7 @@ nt.pdf>]
 File: ../figures/overlay_psrr_combined.pdf Graphic file (type pdf)
 <use ../figures/overlay_psrr_combined.pdf>
 Package pdftex.def Info: ../figures/overlay_psrr_combined.pdf  used on input li
-ne 475.
+ne 478.
 (pdftex.def)             Requested size: 252.0pt x 168.61583pt.
 
 
@@ -1081,7 +1075,7 @@ ne 475.
 <../figures/overlay_startup.pdf, id=673, 241.3291pt x 161.37477pt>
 File: ../figures/overlay_startup.pdf Graphic file (type pdf)
 <use ../figures/overlay_startup.pdf>
-Package pdftex.def Info: ../figures/overlay_startup.pdf  used on input line 507
+Package pdftex.def Info: ../figures/overlay_startup.pdf  used on input line 510
 .
 (pdftex.def)             Requested size: 252.0pt x 168.51033pt.
 
@@ -1090,7 +1084,7 @@ Package pdftex.def Info: ../figures/overlay_startup.pdf  used on input line 507
 File: ../figures/overlay_bgr_temp.pdf Graphic file (type pdf)
 <use ../figures/overlay_bgr_temp.pdf>
 Package pdftex.def Info: ../figures/overlay_bgr_temp.pdf  used on input line 54
-4.
+7.
 (pdftex.def)             Requested size: 252.0pt x 169.45839pt.
 
 
@@ -1098,7 +1092,7 @@ Package pdftex.def Info: ../figures/overlay_bgr_temp.pdf  used on input line 54
 <../figures/schematic.pdf, id=785, 1690.10425pt x 1194.98447pt>
 File: ../figures/schematic.pdf Graphic file (type pdf)
 <use ../figures/schematic.pdf>
-Package pdftex.def Info: ../figures/schematic.pdf  used on input line 645.
+Package pdftex.def Info: ../figures/schematic.pdf  used on input line 648.
 (pdftex.def)             Requested size: 1690.10014pt x 1194.98155pt.
 
 
@@ -1111,36 +1105,36 @@ Package pdftex.def Info: ../figures/schematic.pdf  used on input line 645.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf  used on input line
- 656.
+ 659.
 (pdftex.def)             Requested size: 455.24268pt x 256.07405pt.
 <../figures/figures_only_slides.pdf, id=1190, page=1, 455.24379pt x 256.07469pt
 >
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 1>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page1 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.24268pt x 256.07405pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 1>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page1 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 1>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page1 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 1>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page1 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 1>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page1 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [10
 
@@ -1152,19 +1146,19 @@ ut line 656.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 2>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page2 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 2>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page2 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 2>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page2 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [11
 
@@ -1174,19 +1168,19 @@ ut line 656.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 3>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page3 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 3>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page3 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 3>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page3 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [12
 
@@ -1196,19 +1190,19 @@ ut line 656.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 4>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page4 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 4>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page4 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 4>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page4 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [13
 
@@ -1218,19 +1212,19 @@ ut line 656.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 5>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page5 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 5>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page5 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 5>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page5 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [14
 
@@ -1240,19 +1234,19 @@ ut line 656.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 6>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page6 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 6>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page6 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 6>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page6 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [15
 
@@ -1262,19 +1256,19 @@ ut line 656.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 7>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page7 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 7>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page7 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 7>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page7 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [16
 
@@ -1284,19 +1278,19 @@ ut line 656.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 8>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page8 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 8>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page8 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 8>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page8 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [17
 
@@ -1306,19 +1300,19 @@ ut line 656.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 9>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page9 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 9>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page9 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 9>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page9 used on inp
-ut line 656.
+ut line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [18
 
@@ -1328,19 +1322,19 @@ t>
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 10>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page10 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 10>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page10 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 10>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page10 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [19
 
@@ -1350,19 +1344,19 @@ t>
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 11>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page11 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 11>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page11 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 11>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page11 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [20
 
@@ -1372,19 +1366,19 @@ t>
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 12>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page12 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 12>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page12 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 12>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page12 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [21
 
@@ -1394,19 +1388,19 @@ t>
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 13>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page13 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 13>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page13 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 13>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page13 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [22
 
@@ -1416,19 +1410,19 @@ t>
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 14>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page14 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 14>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page14 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 14>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page14 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [23
 
@@ -1438,19 +1432,19 @@ t>
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 15>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page15 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 15>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page15 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 15>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page15 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [24
 
@@ -1460,19 +1454,19 @@ t>
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 16>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page16 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 16>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page16 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 16>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page16 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [25
 
@@ -1482,19 +1476,19 @@ t>
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 17>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page17 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 17>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page17 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 17>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page17 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [26
 
@@ -1504,19 +1498,19 @@ t>
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 18>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page18 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 18>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page18 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 18>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page18 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [27
 
@@ -1526,19 +1520,19 @@ t>
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 19>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page19 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 19>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page19 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 19>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page19 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [28
 
@@ -1548,19 +1542,19 @@ t>
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 20>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page20 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 20>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page20 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 20>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page20 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [29
 
@@ -1570,19 +1564,19 @@ t>
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 21>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page21 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 21>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page21 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 21>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page21 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [30
 
@@ -1592,19 +1586,19 @@ t>
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 22>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page22 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 22>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page22 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 22>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page22 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [31
 
@@ -1614,19 +1608,19 @@ t>
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 23>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page23 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 23>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page23 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 23>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page23 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [32
 
@@ -1636,19 +1630,19 @@ t>
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 24>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page24 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 24>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page24 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 
 
 File: ../figures/figures_only_slides.pdf Graphic file (type pdf)
 <use ../figures/figures_only_slides.pdf, page 24>
 Package pdftex.def Info: ../figures/figures_only_slides.pdf , page24 used on in
-put line 656.
+put line 659.
 (pdftex.def)             Requested size: 455.3677pt x 256.14438pt.
 [33
 
@@ -1705,7 +1699,7 @@ ts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/u
 rw/times/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/
 utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pf
 b>
-Output written on report.pdf (33 pages, 6326665 bytes).
+Output written on report.pdf (33 pages, 6326767 bytes).
 PDF statistics:
  2851 PDF objects out of 2984 (max. 8388607)
  1042 compressed objects within 11 object streams

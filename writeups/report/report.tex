@@ -313,18 +313,18 @@ matches the simulated results to within \SI{30}{mV} (\SI{5.4}{\percent}) at ever
 
 \subsection{Quiescent current}
 \teststim{$\Vin = \SI{1.8}{V}$ DC with the load bank off (code 0, no load).}
-{The current drawn from the input supply. \todo{instrument and how it was connected}}
+{The current drawn from the input supply, found as the voltage across the
+\SI{0.1}{\ohm} ($\pm$\SI{1}{\percent}) $\Vin$ current-sense resistor divided by its nominal value.}
 
-The measured quiescent current is $I_Q = \SI{0.969}{\milli\ampere}$. Following the definition
-in~\cite{slva079}, the current efficiency $I_{\mathrm{LOAD}}/(I_{\mathrm{LOAD}} + I_Q)$ is then
-\SI{96}{\percent} at the \SI{24.9}{\milli\ampere} maximum regulated load, but only
-\SI{55}{\percent} at the \SI{1.2}{\milli\ampere} light load, where $I_Q$ is comparable to the
-load current itself. With no load the pass device turns off and $\Vout$ floats up to
-$\sim$\SI{1.41}{V} (Fig.~\ref{fig:ovl_load}), so the no-load $I_Q$ may differ slightly from the
-ground current under load. The post-layout (PEX) simulation predicts
-$I_Q = \SI{94.9}{\micro\ampere}$ (SS corner, $I_{\mathrm{OUT}} = \SI{100}{\micro\ampere}$),
-about ten times lower than measured; the measurement method should be verified before
-attributing this gap to the silicon.
+The measured quiescent current is $I_Q = \SI{1.308}{\milli\ampere}$. Using the current-efficiency
+definition $I_{\mathrm{LOAD}}/(I_{\mathrm{LOAD}} + I_Q)$ from~\cite{slva079}, this gives
+\SI{95}{\percent} at the \SI{24.9}{\milli\ampere} maximum regulated load but only
+\SI{48}{\percent} at the \SI{1.2}{\milli\ampere} light load, where $I_Q$ exceeds the load current.
+Because the pass device turns off with no load and $\Vout$ floats up to $\sim$\SI{1.41}{V}
+(Fig.~\ref{fig:ovl_load}), the no-load $I_Q$ may differ slightly from the ground current under load.
+
+The post-layout (PEX) simulation predicts $I_Q = \SI{94.9}{\micro\ampere}$ (SS corner,
+$I_{\mathrm{OUT}} = \SI{100}{\micro\ampere}$), roughly \num{14} times lower than measured.
 
 \subsection{Load transient}
 \teststim{$\Vin = \SI{1.8}{V}$ DC; the Pico switches the load resistance between code 1
@@ -571,7 +571,7 @@ Table~\ref{tab:summary} summarizes the results.
     Startup (1\,\%, from $\Vout$ edge) & \SI{0.47}{ms} & \SI{33.6}{ms} \\
     $\Vbgr$ TC, \SIrange{4.4}{19.6}{\celsius} & \SI{27}{ppm/\celsius} & \SI{24}{ppm/\celsius} \\
     $\Vbgr$ TC, \SIrange{-25}{125}{\celsius} & \SI{43}{ppm/\celsius} & --- \\
-    $I_Q$ & \SI{94.9}{\micro\ampere} (SS, PEX) & \SI{0.969}{\milli\ampere} \\
+    $I_Q$ & \SI{94.9}{\micro\ampere} (SS, PEX) & \SI{1.308}{\milli\ampere} \\
     \bottomrule
   \end{tabular}
   \caption{Simulated and measured results at $\Vin = \SI{1.8}{V}$ with
